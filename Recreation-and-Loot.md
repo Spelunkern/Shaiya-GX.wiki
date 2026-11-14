@@ -68,3 +68,49 @@ throwing and picking up the same equipment to reroll it for free.
 Sources: [`newDroppedItem` / mob loot](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go),
 [pickup and player drops](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go),
 [item persistence](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/items.go).
+
+## Targeted custom recreation runes
+
+All variants retain `Special=62`; `ReqVg` selects their extra behavior. The
+ordinary rune uses 0 and retains the full native reroll. Custom rune keys use
+Type 101, TypeID 1–18, sharing the original rune artwork and service effect.
+
+| Stat | Random TypeID / ReqVg | Perfect TypeID / ReqVg |
+|---|---|---|
+| STR | 1 / 101 | 10 / 201 |
+| DEX | 2 / 102 | 11 / 202 |
+| REC | 3 / 103 | 12 / 203 |
+| INT | 4 / 104 | 13 / 204 |
+| WIS | 5 / 105 | 14 / 205 |
+| LUC | 6 / 106 | 15 / 206 |
+| HP | 7 / 107 | 16 / 207 |
+| MP | 8 / 108 | 17 / 208 |
+| SP | 9 / 109 | 18 / 209 |
+
+Random runes roll only their named stat from 1 through `min(ReqWis,99)`.
+Perfect runes set only that stat to this maximum. HP/MP/SP still use hundreds.
+Every other pair, including enchantment, is preserved; socketed lapis survive.
+These are not guaranteed upgrades except for the selected perfect stat.
+
+The original six-stat equipment pool still disallows HP/MP/SP. Adding a stat
+that was zero requires room under `min(Server,poolSize)`; if the item is already
+at its distinct-stat limit, the operation is rejected rather than deleting a
+sibling stat. Updating a stat already present does not need another OJ slot.
+Unknown nonzero ReqVg values are rejected. Refused operations consume nothing.
+Each accepted operation consumes exactly one rune and keeps the remaining stack
+placed. All 18 variants stack to 255 and have dedicated 255-unit mall products.
+
+`tools/update_recreation_content.py` creates the definitions and aligned native
+mall products in explicitly selected offline databases/client data, with backups
+and trial migrations. It updates only Items and ProductList and never copies a
+personal runtime over the seed or rewrites owned item quantities.
+
+## Tooltip limits
+
+Eligible equipment shows light-green `Max OJ X/Y` beneath its description.
+X is `min(ReqWis,99)` for ordinary stat pairs; Y is X multiplied by 100 for
+resource pairs. For example, `Max OJ 13/1300` means at most 13 STR/DEX/etc. or
+1300 HP/MP/SP for an allowed stat. It does not mean 13 distinct attributes.
+The distinct-stat count remains Server and the equipment pool.
+The required enhancement material is displayed once with a text-sized icon
+before its name; that inline icon does not have an independent hover tooltip.

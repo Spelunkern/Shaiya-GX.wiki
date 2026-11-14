@@ -25,8 +25,8 @@ recreation, enchantment and other gems intact. An extraction hammer does not add
 An unenchanted weapon attempts +1 with 90% chance. An unenchanted armor item
 attempts +1 with 99%. The selected lapisia sets the native gold-table entry,
 while the current level and weapon/armor category select the compiled chance.
-Using more required materials consumes more materials but does not increase
-success. Failure never destroys equipment or removes the existing level.
+Each attempt consumes exactly one required material and one lapisia,
+without a quantity selector or confirmation. The chance appears above Enchant. Failure never destroys equipment or removes the existing level.
 
 ## Recreation example
 

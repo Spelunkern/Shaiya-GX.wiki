@@ -14,8 +14,8 @@ Encrypted original SData and plaintext binary tables are supported. Categories
 1–4 are visible tabs; category 0 preserves hidden legacy products. Codes fit
 20 ASCII bytes. Packed item IDs use type * 1000 + type ID.
 
-The local testing catalog retains all 282 products, including the added supplies
-and kits; 198 are visible and every price is zero. Stackable supplies deliver up
+The local testing catalog retains all 300 products, including the added supplies
+and kits; 216 are visible and every price is zero. Stackable supplies deliver up
 to 255 per occupied bundle slot; non-stackable items remain single. Purchase,
 gift and claim storage remain authoritative in SQL. Native inventory icons are
 used when a testing product has no authored mall icon.
@@ -34,3 +34,7 @@ without losing items. It aborts when there is insufficient room or unsupported
 oversized storage. Keep backups before running it. It never replaces a personal
 database with the distributed seed. The normal asset importer copies Cash.SData
 without converting it to CSV.
+
+Lapis and lapisias all have a 255 definition stack limit. Every occupied mall
+bundle slot containing either family delivers 255. The catalog also contains
+18 targeted recreation runes, each delivered as 255; see the recreation guide.

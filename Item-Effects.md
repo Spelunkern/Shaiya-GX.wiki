@@ -78,10 +78,14 @@ Source: `server/internal/world/itemoption.go` and `character.go`.
 
 ## Elements
 
-The equipment's native element and linked gem elements are combined by the
-server. Repeating the same valid element retains it. Introducing a different
-nonzero element cancels the result to neutral. Invalid element values are
-ignored. Element text or a colored icon does not bypass that calculation.
+See [Elements](Elements) for the complete original matrix, tier semantics,
+spells, player/monster paths, temporary effects and verification evidence.
+
+An intrinsic equipment element always wins. Otherwise the first elemental
+lapis in socket order supplies the element. Later elemental lapis stay linked
+but inactive and gray; non-elemental lapis remain active. Invalid element values
+are ignored. This is GX's explicit priority override; different elements no
+longer cancel the equipment to neutral. Element text or a colored icon does not bypass that calculation.
 
 Source: `itemElement` in `server/internal/world/character.go`. Damage interaction
 is handled by combat rules; this page does not invent percentages from item

@@ -44,7 +44,7 @@ or character-mode requirements for forge attempts.
 ## Current hammer values and definition migration
 
 The exact shipped changes, including item keys and matching English descriptions,
-are in `tools/data/forge-item-patches.csv`.
+are in [`tools/data/forge-item-patches.csv`](https://github.com/Spelunkern/Shaiya-GX/blob/main/tools/data/forge-item-patches.csv).
 It includes both Type44 and Type100 variants of numbered linking hammers,
 common/operator hammers, extraction hammers and lapisias. Lapisias now stack to
 255; existing player quantities are not rewritten or automatically merged.
@@ -87,3 +87,10 @@ python3 tools/forge_smoke.py --data "/path/to/client/data" --item-data "/path/to
 
 It uses ports 41800/41810 and refuses to start if either is occupied. Fixture
 accounts and all test mutations belong only to a temporary copy of the seed.
+
+
+Targeted recreation properties are implemented in
+`server/internal/world/recreation_runes.go`. ReqVg 101–109 selects individual
+random stats; 201–209 selects perfect stats. Type101 IDs1–18 use those properties.
+The client now retains native Server to determine eligibility for its Max OJ
+footer. Keep it and ReqWis aligned with SQL. See [Recreation](Recreation-and-Loot).

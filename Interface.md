@@ -445,3 +445,38 @@ and surviving consumable stacks remain after success or failure, with visible
 stack counts and click-to-remove references. Incompatible lapis drops are
 rejected with native SysMsg 62/63/64. Percent/gold information appears only in
 operation confirmations. Recreation runs immediately without confirmation.
+
+## Confirmed equipment switching and HUD geometry
+
+Using a carried equipment item from either action bar submits the same native
+inventory-to-equipment swap as inventory equip. The shortcut remains bound to
+its carried bag/slot. The old equipped item returns to that slot and therefore
+becomes the next item on the shortcut. A refused swap leaves both items and the
+shortcut intact. Server class, level, compatibility and equipment restrictions
+still apply. Repeated input waits for the authoritative inventory reply.
+
+The player frame follows `Game.exe` `0x005097B0`: resource atlas rectangles start
+at root `(70,40)`, `(70,56)`, `(70,72)`, each 128 by 16 pixels, clipped by resource
+ratio with matching UVs. The atlas includes transparent leading padding; moving
+it to the visible colour edge would shift and shrink the fill a second time.
+Values are centred at root X 135, with native Y offsets 41, 58 and 73. Portraits
+use the original 64 by 64 mask at root `(16,26)`, preserving the recovered family,
+class and gender camera. The image is not rescaled into a substitute ellipse.
+
+Quest markers use stable paint order and remain individually present. They no
+longer compete for a changing 8-pixel clustering cell, which could make nearby
+markers jump or alternate between frames.
+
+Character, monster and NPC skin passes explicitly restore depth testing, depth
+writes and the current normal/reversed-depth convention before drawing. A prior
+UI, shadow or transparent emitter pass cannot make the next actor ignore terrain
+or leave its first material without depth writes. The regression includes the
+native Windtail Forest Wood Spirit model (ID 2025) and other Windtail creatures.
+
+## Map-wide quest availability
+
+Quest giver and ready turn-in markers cover the complete map independently of
+NPC visibility range. Their eligibility is cached and refreshed on quest,
+character, relevant inventory, catalog or minimum-time changes; moving the
+camera or player does not rescan every quest. Distant NPCs remain metadata, not
+3D entities. Party and nearby creature-objective positions stay live overlays.

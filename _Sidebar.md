@@ -2,6 +2,9 @@
 
 [Home](Home)
 
+- [Quests and Map](Quests-and-Map)
+- [Stealth and GM Protection](Stealth-and-GM-Protection)
+- [Elements](Elements)
 - [Blacksmith](Blacksmith)
 - [Item Effects](Item-Effects)
 - [GM Commands](GM-Commands)

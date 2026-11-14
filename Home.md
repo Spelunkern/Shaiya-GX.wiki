@@ -4,12 +4,21 @@ The reference for current GX gameplay features, item data, administration and
 operation. GX is a Go client with an integrated authoritative world/login
 server, using original EP5 interface resources and protocol foundations.
 
-**Version scope:** these pages describe current development behavior. A released
+**Version scope:** updated for [gx-v0.1.6](https://github.com/Spelunkern/Shaiya-GX/releases/tag/gx-v0.1.6). These pages describe current development behavior. A released
 binary may predate a documented change. Use matching client/server builds and
 consult release notes when reproducing behavior. Publishing documentation does
 not update executable files, client assets or a running database.
 
 ## Gameplay and items
+
+- [Quests and map markers](Quests-and-Map): map-wide available missions,
+  lightweight NPC metadata and event-driven eligibility caching.
+
+- [Stealth and GM protection](Stealth-and-GM-Protection): authoritative
+  concealment, monster disengagement, original ghost rendering and immunity.
+
+- [Elements](Elements): complete EP5 matrix, item/lapis affinity, PvE/PvP,
+  monster and spell rules, buff lifecycle, detection and native evidence.
 
 - [Blacksmith](Blacksmith): native buttons, continuous attempts, exact gold
   table, linking formulas, hammer values, compiled enhancement tables and cap,

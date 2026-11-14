@@ -100,3 +100,10 @@ free-cost environment override. Enchant rates, cap (default20) and bonuses are
 compiled in `server/internal/world/enchant_rules.go`; ItemEnchant.ini is no
 longer read or required. See the [feature wiki](Home) for exact rules,
 item content fields, extraction, recreation and drop persistence.
+
+## Monster health
+
+Monsters do not regenerate health passively, regardless of the legacy
+`RecoverValue` definition. Returning home preserves their remaining HP. A fresh
+spawn/respawn still starts with its defined maximum health. Explicit healing
+attacks or skill effects retain their own rules; they are not passive recovery.

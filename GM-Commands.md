@@ -8,13 +8,16 @@ SQL in `server/tools/enable_test_gms.sql` can update those named accounts in an
 intentionally selected offline database.
 
 GM characters display a light-blue `(GM)` prefix (`#66CCFF`) beside their white
-world name, visible to themselves and other players. Stored character names are
+world name when visible to the viewer. GMs start invisible and invulnerable;
+ordinary players of both factions cannot see a hidden GM. Other GMs can. Stored character names are
 unchanged. Turbo starts disabled for GM sessions; `/turbo` enables it and multiplies movement speed by
 12, including backward movement, mounts and swimming; server immobilization and
 death still prevent movement.
 
 | Command | Result |
 |---|---|
+| `/char on` / `/char off` | Enable/disable GM invisibility (on by default). |
+| `/attack on` / `/attack off` | Enable/disable immunity to damage and external skill effects, including allied effects; own positive skills remain usable (on by default). |
 | `/iclear` | Permanently deletes the issuing character's carried items (bags 1–5). Equipped items, mounts, other characters and account storage are preserved. |
 | `/turbo` | Toggles the issuing GM's turbo off/on for this session. |
 | `/getitem type id quantity` | Grants the complete quantity, respecting definition stack limits and free bag slots. `/getitem 25 1 200` grants 200 apples in one stack with the current 255 limit. |
@@ -28,7 +31,8 @@ rings, reject blocked/occupied positions, and enter nearby clients' visibility
 immediately. Spawned NPCs follow terrain height on clients. Spawned entities live only in memory and disappear when the world server stops or restarts.
 Maps without a known safe arrival are rejected. Commands are case-insensitive,
 validated on the server, and never broadcast as ordinary chat when handled.
-Finish an active exchange before issuing a GM command.
+Finish an active exchange before issuing inventory, movement or spawn commands.
+The `/char` and `/attack` protection controls remain available during a trade.
 
 The client sends commands through the normal chat request independently of the
 selected UI channel. GX server response `0x7F01` contains self character ID `u32`,
@@ -38,7 +42,8 @@ fields little-endian. GM/turbo bytes must be 0 or 1; turbo requires GM. Ordinary
 response cannot grant server privileges. This extension requires the updated GX
 client and world server; the original client does not implement turbo state.
 
-All command responses, usage hints and validation messages are in English.
+All command responses, usage hints and validation messages are in English and
+use green system-chat style 4 (`#33FF33`), including refusals.
 
 ## Practical examples
 
@@ -80,3 +85,7 @@ spawns but does not reverse already persisted item grants or deletions.
 
 See [Server operations](Server-Operations) before changing account roles or
 selecting a database, and [Item data](Item-Data) for definition identifiers.
+
+See [Stealth and GM protection](Stealth-and-GM-Protection) for visibility,
+combat disengagement, ordinary stealth reveal rules, persistent GM command modes
+and the recovered visual.

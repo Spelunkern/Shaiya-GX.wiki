@@ -16,8 +16,9 @@ Changing service view clears the view's selections.
 
 The only gray hint is the required enhancement material. Lapisias are chosen by
 the player; the window does not suggest one. Success/gold text is not drawn
-permanently in the panel. Link, extract and enhance show a fresh server quote in
-their confirmation. Recreation executes immediately without confirmation.
+permanently in the panel. Link and extract show a fresh server quote in their confirmation. Enhancement
+executes directly and shows its server-quoted success percentage above the
+Enchant button. Recreation also executes immediately without confirmation.
 
 ## Gold
 
@@ -49,7 +50,7 @@ lapis's ReqIg, extraction the selected socketed lapis's ReqIg, and enhancement
 the selected lapisia's ReqIg. Hammer ReqVg does not set the gold cost.
 
 Source: [`lapisiaMoney`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go), with shared
-quote/execution helpers in `forge_quote.go`.
+quote/execution helpers in [`forge_quote.go`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote.go).
 
 ## Linking lapis
 
@@ -99,12 +100,14 @@ its obsolete tendency-dependent cost introduction is omitted. Results use 55/56.
 
 The target must have `Server>0`, a required material in `ReqLuc`, and a target
 family compatible with the lapisia. The material must have packed ID
-`Type*1000+TypeID == equipment.ReqLuc`. Select 1–100 units from the placed stack.
-Each valid attempt consumes one lapisia, the selected material count and gold.
-Increasing material quantity does not alter the chance.
+`Type*1000+TypeID == equipment.ReqLuc`. Each valid attempt consumes exactly one lapisia, one material and gold.
+There is no quantity selector or confirmation. Legacy requests with a larger
+positive material count also consume only one. The server supplies the chance
+for the placed equipment before consumables are selected; this preview does
+not authorize execution.
 
 All probabilities, the maximum level and resulting stat bonuses are **compiled
-Go rules**, in `enchant_rules.go`.
+Go rules**, in [`enchant_rules.go`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go).
 There is no ItemEnchant.ini runtime dependency. Default cap: **+20**.
 
 | Resulting level | Weapon chance | Armor chance | Weapon attack bonus | Armor absorption |
@@ -169,3 +172,24 @@ request extends native 0x0802 with hammer coordinates, socket index and a zero
 reserved byte; its result retains the original packet layout. After either
 outcome the client refreshes both equipment and hammer from the server, including
 failed extraction whose socket state cannot be inferred from the result alone.
+
+## Confirmed result feedback
+
+Linking, extraction, enhancement and recreation play the original
+`ui_rapis001.ogg` success sound or `ui_rapis002.ogg` failure sound once their
+server result has been resolved. Successful operations flash the original
+`Lensflare/flare0.jpg` over the placed equipment for 500 ms, using additive
+blending. A failure clears a previous success flash. Native WAV sources are
+imported as Ogg resources; original game assets remain external to Git.
+
+
+## Client-side tooltip rates
+
+Lapis show a light-green `Base link chance: N%` footer below their original
+description, like the Max OJ equipment footer. The client derives this from
+Item.SData ReqIg as `min(100,max(1,289-8*ReqIg))`; blessing and hammers are excluded
+from this base display. The actual attempt still uses the server quote.
+Linking hammers (`Special=36`, real family26) show `Linking bonus: +N%` from
+ReqVg as added percentage points. Extraction hammers (`Special=58`) show
+`Extraction chance: N%`, clamped0–100. These footers use client definitions only;
+no additional quote request or server mutation is needed to hover an item.

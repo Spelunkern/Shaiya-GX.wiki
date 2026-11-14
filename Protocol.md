@@ -11,3 +11,11 @@ Examples of implemented packet families include character entry/movement, target
 Automatic action approach is client movement prediction. It selects a known nearby target, follows its position and sends an attack or pickup request in reach. Item removal, damage and rewards still require server packets. Manual movement, cancellation or target disappearance cancels approach.
 
 Native addresses and counterpart behavior are cited in source comments. Unknown fields remain explicitly unknown; protocol parity is not inferred from a visually working screen. Integration tests run against isolated GX Server instances with disposable accounts and a temporary database.
+
+GX extension `0x7F02` communicates authorized character concealment (`u32` ID,
+`u8` boolean). Unauthorized viewers receive native `0x0202` leave and no entity
+updates. See [Stealth and GM protection](Stealth-and-GM-Protection).
+
+GX `0x7F04` sends an atomically assembled, chunked map quest-NPC catalog. It
+contains definition keys and X/Z anchors without interactive entity IDs. See
+[Quests and map markers](Quests-and-Map) for layout and cache invalidation.
