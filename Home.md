@@ -1,1 +1,67 @@
-Welcome to the Shaiya-GX wiki!
+# Shaiya GX Wiki
+
+The reference for current GX gameplay features, item data, administration and
+operation. GX is a Go client with an integrated authoritative world/login
+server, using original EP5 interface resources and protocol foundations.
+
+**Version scope:** these pages describe current development behavior. A released
+binary may predate a documented change. Use matching client/server builds and
+consult release notes when reproducing behavior. Publishing documentation does
+not update executable files, client assets or a running database.
+
+## Gameplay and items
+
+- [Blacksmith](Blacksmith): native buttons, continuous attempts, exact gold
+  table, linking formulas, hammer values, compiled enhancement tables and cap,
+  selective extraction, failure protection and original system messages.
+- [Item effects](Item-Effects): passive stats, triggered gem skills, recovery,
+  healing, cooldown groups, utility items, elements, native field overloading and
+  compatible-target tooltips.
+- [Recreation and world loot](Recreation-and-Loot): rune requirements, valid
+  random rolls, attribute pools, Craftname encoding, creation versus pickup and
+  persistence without free rerolls.
+- [Item Mall](Item-Mall): native Cash.SData, SQL ProductList, product bundles,
+  255 stacks, catalog synchronization and migration tooling.
+- [Weapon visual effects](Weapon-Effects): enchant glow tiers, native weapon
+  families, particles and server-confirmed local/remote equipment updates.
+- [Interface reference](Interface): implemented interaction, inventory,
+  controls and recovered original presentation details.
+- [Examples and troubleshooting](Troubleshooting): worked forge examples,
+  rejected items, stale data, retired INI configuration and version differences.
+
+## Administration and content
+
+- [GM commands](GM-Commands): role source, complete command syntax, examples,
+  limits, transactional inventory changes, temporary spawns and protocol details.
+- [Item data and compiled rules](Item-Data): where each setting lives, what
+  requires rebuilding, native target flags, safe content migrations and tests.
+- [Server operations](Server-Operations): GUI/console, LAN setup, seed versus
+  mutable database, persistence, updates, backup and recovery.
+- [Data formats](Data-Formats): loose resources, native tables, PNG/Ogg,
+  external fonts and importing legally obtained original assets.
+
+## Development and distribution
+
+- [Architecture](Architecture): ownership boundaries, rendering, network
+  state, root module and integrated server storage abstraction.
+- [Protocol](Protocol): explicit packet encoding, authoritative decisions,
+  inventory acknowledgment and disposable integration testing.
+- [Building and testing](Building-and-Testing): Linux/Windows prerequisites,
+  native builds, test commands and portable server packaging.
+- [Client portable distribution](Client-Portable): package structure,
+  external assets and fonts, launch behavior and validation.
+
+The client requests actions and presents confirmed state. The world validates
+live inventory, computes chance and cost, consumes resources and persists the
+result. A tooltip, quoted probability or gray material preview cannot grant an
+item or authorize a mutation.
+
+## Documentation maintenance
+
+Editable Markdown sources live under `docs/wiki/` in the development checkout.
+The GitHub Wiki is a separate Git repository, `Shaiya-GX.wiki.git`; changing a
+local Markdown file alone does not publish it. `tools/publish_wiki.py` validates
+page links and exports native Wiki page filenames before an explicit push.
+Keep rules and examples aligned with executable handlers, not only legacy item
+descriptions. Do not publish private runtime files, credentials or original
+proprietary assets as documentation attachments.
