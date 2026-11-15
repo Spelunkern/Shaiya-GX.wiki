@@ -2,6 +2,7 @@
 
 [Home](Home)
 
+- [Obelisks](Obelisks)
 - [Movement Speed](Movement-Speed)
 - [Attack Speed](Attack-Speed)
 - [Quests and Map](Quests-and-Map)
