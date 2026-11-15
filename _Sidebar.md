@@ -2,6 +2,8 @@
 
 [Home](Home)
 
+- [Movement Speed](Movement-Speed)
+- [Attack Speed](Attack-Speed)
 - [Quests and Map](Quests-and-Map)
 - [Stealth and GM Protection](Stealth-and-GM-Protection)
 - [Elements](Elements)
