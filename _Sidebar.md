@@ -2,6 +2,7 @@
 
 [Home](Home)
 
+- [Goddess Blessing](Goddess-Blessing)
 - [Obelisks](Obelisks)
 - [Movement Speed](Movement-Speed)
 - [Attack Speed](Attack-Speed)
