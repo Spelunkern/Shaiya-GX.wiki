@@ -87,7 +87,7 @@ See [Server operations](Server-Operations) before changing account roles or
 selecting a database, and [Item data](Item-Data) for definition identifiers.
 
 See [Stealth and GM protection](Stealth-and-GM-Protection) for visibility,
-combat disengagement, ordinary stealth reveal rules, persistent GM command modes
+combat disengagement, ordinary stealth reveal rules, retired GM controls
 and the recovered visual.
 
 ## Collision diagnostics (local development)
@@ -101,7 +101,8 @@ Gold shows blocking faces, cyan model support surfaces, blue the terrain and
 magenta the player's ellipsoid. Grass, decorative VANI and models without
 collision remain traversable according to the recovered original rules.
 See [Original world collisions](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/collisions.md) for geometry selection,
-native evidence, validation and the subsequent authoritative-server stage.
+native evidence and validation. The server uses versioned geometry and
+authoritative movement checks; see [ground navigation](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/mob-navigation.md).
 
 ## Teleport from a map
 
