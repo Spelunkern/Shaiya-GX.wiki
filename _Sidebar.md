@@ -2,6 +2,8 @@
 
 [Home](Home)
 
+- [Mounts](Mounts)
+- [Fall Damage](Fall-Damage)
 - [Goddess Blessing](Goddess-Blessing)
 - [Obelisks](Obelisks)
 - [Movement Speed](Movement-Speed)
