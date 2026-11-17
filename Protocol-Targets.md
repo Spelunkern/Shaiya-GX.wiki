@@ -14,7 +14,7 @@ Declarations: [packet.CharacterShape](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildCharacterShapeGuild (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L613)
+**S→C serializers:** [buildCharacterShapeGuild (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L605)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303)
 
@@ -24,7 +24,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterShapeGuild — server/internal/world/character.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L613)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L605)
 
 ```go
 func buildCharacterShapeGuild(ch *db.Character, faction uint8, items []db.Item, motion uint8, guildName string) []byte {
