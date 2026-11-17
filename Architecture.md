@@ -37,3 +37,12 @@ The root Go module owns `server/cmd`, `server/internal`, `server/data` and serve
 `gx_login` handles authentication/session handoff; `gx_world` owns maps, entities, combat and persistence. `gx_console` and the Fyne `gx_server` micro app share process control. Build outputs are under `server/build`; runtime, data and logs stay relative to that server installation. Compatibility environment names and database filenames are preserved. The advertised name and micro app title are GX Server.
 
 SQLite is the primary production database, using embedded storage without a separate database service. Storage remains behind `server/internal/db`. The included seed deliberately contains the author's shared test accounts and gameplay state; a mutable copy is created only when absent. Portables attach to GX releases. See [server operations](Server-Operations) and [storage](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/docs/sqlite.md).
+
+## Detailed server reference
+
+The server now has explicit realm/map/session ownership, one cancellable serial
+background scheduler, bounded network/gameplay queues, guarded atomic economy,
+checksummed SQLite migrations, versioned credentials, remote TLS and authenticated
+local diagnostics/shutdown. Read [server architecture](Server-Architecture),
+[all package contracts](Server-Packages), [storage](Server-Storage) and
+[all opcodes](Server-Opcodes) for implementation-level documentation.

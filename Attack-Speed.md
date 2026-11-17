@@ -1,5 +1,10 @@
 # Attack speed
 
+The shared-clock rules below describe GX. The
+[original timing investigation](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/spell-fluidity-research.md) distinguishes
+native execution deadlines, per-skill reuse and animation replacement, and
+records remaining parity gaps. It does not establish faster combo damage.
+
 GX Server derives attack speed from the weapon's native `Items.AttackTime`,
 equipped item bonuses, active lapis, learned weapon masteries and applied ability
 **16**. The final index is clamped to 0–9 after adding all signed modifiers.
@@ -22,7 +27,7 @@ The weapon field is the index itself: subtracting one selects the wrong delay.
 PvE basics, PvP basics, player skills and combos use this table and **one shared
 server-side action timestamp**. Instant skills reserve it on release; prepared
 casts reserve it on start and complete without charging the interval twice.
-Extremely Fast is the fastest tier for all of them: **1000ms**. There is no
+Extremely Fast has a **1000ms** ordinary recovery. There is no
 independent 300ms spell rate. The client buffers only the latest spell intent
 during recovery and stops basic auto-repeat so the queued spell gets its turn.
 Restart requests, target switches, stop/start floods and client speed packets do
@@ -31,6 +36,14 @@ swing according to the new derived interval. Stun, sleep, mounting and active
 cast preparation prohibit normal attacks. Beginning preparation stops an existing
 autoattack; attack speed is published as blocked until preparation ends or is
 cancelled. Spell cooldowns and preparation times retain their own skill rules.
+
+Wind Spin → a distinct spin or instant hostile caster-centred area has an
+explicit exception: after the native first contact (4/30 s), the new skill can
+replace the two-second looping spin and execute early. Own cooldowns and costs
+remain intact; same-spin repetition, buffs, basics and prepared spells retain
+the ordinary rules. The server keeps at most the latest early eligible intent.
+Stinger movement is server-authored and replicated by 0x7F11; ordinary movement
+cannot override it. See [skill timing and effects](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/skill-targeting-and-effects.md).
 
 ## Native item and skill fields
 
@@ -114,19 +127,28 @@ prediction and enforcement.
 
 ## Spell reach and release
 
-The server validates targeted spells both when preparation starts and when the
-spell is released, using the caster and target's current 3D positions. Launch
-reach is `AttackRange + target mob size + 2.3` units; player targets add no mob
-size. Prepared casts receive **2.5 additional units only at release**, allowing
-small target movement without the former 100-unit escape allowance. Instant
-spells use launch reach. The client uses the same launch rule for approach and
-local feedback; the server remains authoritative.
+The server validates targeted spells when preparation starts. Launch reach remains
+`AttackRange + target mob size + 2.3` units in GX, with player targets adding no
+mob size. An accepted prepared cast does **not repeat the distance check at
+release**: the original server's UpdateAttack state 3 resolves the existing
+valid target directly. Moving beyond launch range, or beyond the retired GX
+2.5-unit grace, does not itself cancel that cast. Instant spells still use launch
+reach. Dead, unavailable, protected or no-longer-hostile targets remain invalid.
 
-Both checks require a clear line between actor centers through authored static
-solids, current dynamic geometry and terrain. Walls and intervening floors block
-targeted spells. Area effects use their own exact `ApplyRange` in 3D and check
-visibility from their center, independently of launch reach or release grace.
-These are GX reach rules, not a claim of byte-for-byte native range parity.
+GX retains its geometry checks: walls/floors can block a targeted spell at
+launch or release. Area recipients use exact `ApplyRange` in 3D and visibility
+from the current release center. These geometry and launch-radius rules are GX
+choices; the native launch helper uses horizontal distance and an additional
+movement-dependent allowance. No full native launch/geometry parity is claimed.
+
+Movement interrupts preparation only after the server accepts a locomotion
+packet with its native non-interrupting 0x80 flag clear. Motion-zero idle/height
+refreshes and malformed/rejected updates leave the cast intact. Idle packets
+cannot translate the caster horizontally during preparation. A real interruption restores the published attack speed,
+so the client does not remain stuck with the casting speed sentinel 255.
+
+See [prepared spells and area effects](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/prepared-spells-and-area-effects.md)
+for native evidence and visual routing.
 
 An accepted hit is committed at release; subsequently leaving range does not
 revoke queued damage or a projectile's visual flight. This does not introduce a
