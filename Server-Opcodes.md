@@ -272,7 +272,7 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x7F0F` | [GXTargetEffectsQuery](Protocol-Extensions#opcode-7f0f) | yes | — | — |
 | `0x7F10` | [GXVehicleState](Protocol-Extensions#opcode-7f10) | — | yes | yes |
 | `0x7F11` | [GXSkillDash](Protocol-Extensions#opcode-7f11) | — | yes | yes |
-| `0x7F12` | [Opcode](Protocol-Extensions#opcode-7f12) | yes | — | — |
+| `0x7F12` | [GXEnchantRules, Opcode](Protocol-Extensions#opcode-7f12) | yes | yes | yes |
 | `0xA101` | [LoginHandshake](Protocol-Authentication#opcode-a101) | yes | yes | — |
 | `0xA102` | [LoginRequest](Protocol-Authentication#opcode-a102) | yes | yes | — |
 | `0xA106` | [LoginRequestEx](Protocol-Authentication#opcode-a106) | — | — | — |
@@ -286,6 +286,6 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0xF501` | [GmCommandError](Protocol-Chat#opcode-f501) | — | — | — |
 | `0xF702` | [GmCommandGetItem](Protocol-Chat#opcode-f702) | — | — | — |
 
-Inventory: **275 numeric opcodes**, **468 typed declarations**, **15 families**.
+Inventory: **275 numeric opcodes**, **469 typed declarations**, **15 families**.
 
 Regenerate with `python3 tools/generate_server_reference.py`; verify freshness with `--check`. The generator parses source for both operating systems and tests are excluded from implementation evidence. Source links track main; use Git history when comparing older binaries.
