@@ -16,7 +16,7 @@ Declarations: [packet.ShopBuy](https://github.com/Spelunkern/Shaiya-GX/blob/main
 
 **S→C serializers:** [buildShopBuyResult (server/internal/world/npcquest.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L143)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L749)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L757)
 
 ### Wire layouts and validation
 
@@ -87,7 +87,7 @@ Declarations: [packet.ShopSell](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **S→C serializers:** [buildShopSellResult (server/internal/world/warehouse.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/warehouse.go#L246)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L749)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L757)
 
 ### Wire layouts and validation
 
@@ -157,7 +157,7 @@ Declarations: [packet.WarehouseItemList](https://github.com/Spelunkern/Shaiya-GX
 
 **S→C serializers:** [buildWarehouseItemList (server/internal/world/warehouse.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/warehouse.go#L27)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L989)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L997)
 
 ### Wire layouts and validation
 
@@ -242,7 +242,7 @@ Declarations: [packet.GemAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/
 
 **S→C serializers:** [buildGemAddResult (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L186)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L547)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L555)
 
 ### Wire layouts and validation
 
@@ -335,7 +335,7 @@ Declarations: [packet.GemRemove](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [planGemRemove (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L362)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L523)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L531)
 
 ### Wire layouts and validation
 
@@ -538,7 +538,7 @@ Declarations: [packet.EnchantAdd](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** [buildEnchantResult (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L37)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L493)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L501)
 
 ### Wire layouts and validation
 
@@ -627,7 +627,7 @@ Declarations: [packet.ItemCompose](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [buildComposeResult (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L495)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L474)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L482)
 
 ### Wire layouts and validation
 

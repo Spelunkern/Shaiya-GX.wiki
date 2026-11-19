@@ -18,7 +18,7 @@ Source notes: Guilds (CUser::PacketGuild and the CGuild senders).
 
 **S→C serializers:** [buildGuildCreateFailed (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L285)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L347), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L347), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -67,7 +67,7 @@ Declarations: [packet.GuildDisband](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** [guildResult (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L314)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L368), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L368), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -117,7 +117,7 @@ Declarations: [packet.GuildDisbandAgree](https://github.com/Spelunkern/Shaiya-GX
 
 **S→C serializers:** [guildID32 (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L327)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L375), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L375), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -175,7 +175,7 @@ Declarations: [packet.GuildInvite](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [guildID32 (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L327), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L293), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L293), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -229,7 +229,7 @@ Declarations: [packet.GuildInviteAnswer](https://github.com/Spelunkern/Shaiya-GX
 
 **S→C serializers:** [guildResultID (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L320)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L300), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L300), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -299,7 +299,7 @@ Declarations: [packet.GuildApply](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** [guildResult (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L314), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L244), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L244), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -353,7 +353,7 @@ Declarations: [packet.GuildJoinResult](https://github.com/Spelunkern/Shaiya-GX/b
 
 **S→C serializers:** [buildGuildJoined (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L305)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L307), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L307), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -428,7 +428,7 @@ Declarations: [packet.GuildLeave](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** [guildResult (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L314)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L354), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L354), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -478,7 +478,7 @@ Declarations: [packet.GuildExpel](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** [guildResultID (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L320), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L382), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L382), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -544,7 +544,7 @@ Declarations: [packet.GuildStatus](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [guildStatus (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L183)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L251), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L251), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -622,7 +622,7 @@ Declarations: [packet.GuildListBegin](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** [guildListPackets (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L391)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L152), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L152), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -673,7 +673,7 @@ Declarations: [packet.GuildListEnd](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** [guildListPackets (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L391)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L155), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L155), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -724,7 +724,7 @@ Declarations: [packet.GuildDisbanded](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** [guildID32 (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L327)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L183), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L183), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -764,7 +764,7 @@ Declarations: [packet.GuildOnlineList](https://github.com/Spelunkern/Shaiya-GX/b
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L190), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L190), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -827,7 +827,7 @@ Declarations: [packet.GuildOfflineList](https://github.com/Spelunkern/Shaiya-GX/
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L190), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L190), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -890,7 +890,7 @@ Declarations: [packet.GuildMemberAdded](https://github.com/Spelunkern/Shaiya-GX/
 
 **S→C serializers:** [buildGuildMemberAdded (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L926)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L205), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L205), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -951,7 +951,7 @@ Declarations: [packet.GuildApplicantList](https://github.com/Spelunkern/Shaiya-G
 
 **S→C serializers:** [applicantListPackets (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L241)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L218), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L218), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -1030,7 +1030,7 @@ Declarations: [packet.GuildApplicant](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** [guildApply (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L938)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L229), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L229), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -1109,7 +1109,7 @@ Declarations: [packet.GuildApplicantRemoved](https://github.com/Spelunkern/Shaiy
 
 **S→C serializers:** [guildID32 (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L327)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L238), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L238), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -1149,7 +1149,7 @@ Declarations: [packet.GuildRemark](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [guildRemark (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L1151)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L81), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L81), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -1245,7 +1245,7 @@ Declarations: [packet.GuildCreate](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [buildGuildCreateResult (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L295)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L325), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L325), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -1318,7 +1318,7 @@ Declarations: [packet.GuildCreateAgree](https://github.com/Spelunkern/Shaiya-GX/
 
 **S→C serializers:** [guildCreateRequest (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L545)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L340), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L340), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -1451,7 +1451,7 @@ Declarations: [packet.GuildEtin](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [guildID32 (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L327)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L75), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L75), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -1501,7 +1501,7 @@ Declarations: [packet.GuildRankingNotice](https://github.com/Spelunkern/Shaiya-G
 
 **S→C serializers:** [TickGuildRanking (server/internal/world/grb.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/grb.go#L201)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L95), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L95), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -1591,7 +1591,7 @@ Declarations: [packet.GuildRankingPoints](https://github.com/Spelunkern/Shaiya-G
 
 **S→C serializers:** [grbKill (server/internal/world/grb.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/grb.go#L164)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L101), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L101), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -1674,7 +1674,7 @@ Declarations: [packet.GuildBankResult](https://github.com/Spelunkern/Shaiya-GX/b
 
 **S→C serializers:** [buildGuildBankResult (server/internal/world/guildbank.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildbank.go#L119)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L145), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L145), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -1723,7 +1723,7 @@ Declarations: [packet.GuildBankList](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** [bankListPackets (server/internal/world/guildbank.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildbank.go#L66)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L121), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L121), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -1806,7 +1806,7 @@ Declarations: [packet.GuildList](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [guildListPackets (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L391)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L157), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L157), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -1887,7 +1887,7 @@ Declarations: [packet.GuildNew](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **S→C serializers:** [complete (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L664)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L171), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L171), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -2004,7 +2004,7 @@ Declarations: [packet.GuildBankPlaced](https://github.com/Spelunkern/Shaiya-GX/b
 
 **S→C serializers:** [buildGuildBankSlot (server/internal/world/guildbank.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildbank.go#L100)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L132), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L132), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -2089,7 +2089,7 @@ Declarations: [packet.GuildBankTaken](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** [buildGuildBankSlot (server/internal/world/guildbank.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildbank.go#L100)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L132), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L132), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
@@ -2174,7 +2174,7 @@ Declarations: [packet.GuildRankingList](https://github.com/Spelunkern/Shaiya-GX/
 
 **S→C serializers:** [updateGuildRanking (server/internal/world/grb.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/grb.go#L270)
 
-**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L107), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
+**Client receive reducers:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L107), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L582)
 
 ### Wire layouts and validation
 
