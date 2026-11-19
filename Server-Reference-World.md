@@ -1708,7 +1708,7 @@ Direct GX dependencies: `server/internal/db`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`gemSkillLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemoption.go#L25)<br>`const gemSkillLevel = 100` | See the source definition and the subsystem ownership contract. |
+| [`gemSkillLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemoption.go#L25)<br>`const gemSkillLevel = db.NPCSkillWireLevel` | See the source definition and the subsystem ownership contract. |
 | [`gemArmourOrder`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemoption.go#L28)<br>`var gemArmourOrder` | See the source definition and the subsystem ownership contract. |
 | [`gemSkillsOf`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemoption.go#L30)<br>`func gemSkillsOf(it *db.Item) []*db.SkillDef` | See the source definition and the subsystem ownership contract. |
 | [`weaponGemSkills`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemoption.go#L51)<br>`func weaponGemSkills(items []db.Item) []*db.SkillDef` | weaponGemSkills is AttackItemOption's weapon scan. |
