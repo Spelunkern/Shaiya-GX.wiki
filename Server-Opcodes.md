@@ -78,12 +78,12 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x0510` | [SkillCastStarted](Protocol-Combat#opcode-0510) | — | yes | yes |
 | `0x0511` | [SkillUseNoTarget](Protocol-Combat#opcode-0511) | yes | yes | yes |
 | `0x0512` | [SkillUserDrain](Protocol-Combat#opcode-0512) | — | — | yes |
-| `0x0513` | [SkillPartyMember](Protocol-Combat#opcode-0513) | — | — | yes |
+| `0x0513` | [SkillPartyMember](Protocol-Combat#opcode-0513) | — | yes | yes |
 | `0x0514` | [SkillUserExtraDamage](Protocol-Combat#opcode-0514) | — | yes | yes |
 | `0x0515` | [SkillUserReflectedDamage](Protocol-Combat#opcode-0515) | — | yes | yes |
 | `0x0517` | [SkillUse](Protocol-Combat#opcode-0517) | yes | yes | yes |
 | `0x0518` | [SkillMobDrain](Protocol-Combat#opcode-0518) | — | yes | yes |
-| `0x0519` | [SkillMobOther](Protocol-Combat#opcode-0519) | — | — | yes |
+| `0x0519` | [SkillMobOther](Protocol-Combat#opcode-0519) | — | yes | yes |
 | `0x051A` | [SkillExtraDamage](Protocol-Combat#opcode-051a) | — | yes | yes |
 | `0x051B` | [SkillMobReflectedDamage](Protocol-Combat#opcode-051b) | — | yes | yes |
 | `0x051C` | [CharacterDeathState](Protocol-Combat#opcode-051c) | — | yes | yes |
@@ -273,6 +273,16 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x7F10` | [GXVehicleState](Protocol-Extensions#opcode-7f10) | — | yes | yes |
 | `0x7F11` | [GXSkillDash](Protocol-Extensions#opcode-7f11) | — | yes | yes |
 | `0x7F12` | [GXEnchantRules, Opcode](Protocol-Extensions#opcode-7f12) | yes | yes | yes |
+| `0x7F13` | [GXTeleportStone](Protocol-Extensions#opcode-7f13) | yes | yes | — |
+| `0x7F14` | [GXSummonRune](Protocol-Extensions#opcode-7f14) | yes | yes | — |
+| `0x7F15` | [GXPartyInviteName](Protocol-Extensions#opcode-7f15) | yes | — | — |
+| `0x7F16` | [GXSkillCooldown](Protocol-Extensions#opcode-7f16) | — | yes | yes |
+| `0x7F17` | [GXField](Protocol-Extensions#opcode-7f17) | — | yes | yes |
+| `0x7F18` | [GXTransform](Protocol-Extensions#opcode-7f18) | — | yes | yes |
+| `0x7F19` | [GXTargetHealth](Protocol-Extensions#opcode-7f19) | — | yes | yes |
+| `0x7F1A` | [GXKillNotice](Protocol-Extensions#opcode-7f1a) | — | yes | yes |
+| `0x7F1B` | [GXBlessingSnapshot](Protocol-Extensions#opcode-7f1b) | — | yes | yes |
+| `0x7F1C` | [GXWeather](Protocol-Extensions#opcode-7f1c) | — | yes | yes |
 | `0xA101` | [LoginHandshake](Protocol-Authentication#opcode-a101) | yes | yes | — |
 | `0xA102` | [LoginRequest](Protocol-Authentication#opcode-a102) | yes | yes | — |
 | `0xA106` | [LoginRequestEx](Protocol-Authentication#opcode-a106) | — | — | — |
@@ -286,6 +296,6 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0xF501` | [GmCommandError](Protocol-Chat#opcode-f501) | — | — | — |
 | `0xF702` | [GmCommandGetItem](Protocol-Chat#opcode-f702) | — | — | — |
 
-Inventory: **275 numeric opcodes**, **469 typed declarations**, **15 families**.
+Inventory: **285 numeric opcodes**, **480 typed declarations**, **15 families**.
 
 Regenerate with `python3 tools/generate_server_reference.py`; verify freshness with `--check`. The generator parses source for both operating systems and tests are excluded from implementation evidence. Source links track main; use Git history when comparing older binaries.

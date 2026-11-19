@@ -36,6 +36,34 @@ func DecodeBlessing(p []byte) (BlessingUpdate, error) {
 }
 ```
 
+```go
+type BlessingSnapshot struct {
+	Country                     uint8
+	Entry                       bool
+	Count, Maximum, RemainingMS uint32
+	Bonuses                     [27]uint16
+}
+```
+
+```go
+func DecodeBlessingSnapshot(p []byte) (BlessingSnapshot, error) {
+	r := NewReader(p)
+	country, flags := r.U8(), r.U8()
+	b := BlessingSnapshot{Country: country, Entry: flags == 1, Count: r.U32(), Maximum: r.U32(), RemainingMS: r.U32()}
+	for i := range b.Bonuses {
+		b.Bonuses[i] = r.U16()
+	}
+	if err := r.Err(); err != nil {
+		return b, err
+	}
+	if country > 1 || flags > 1 || b.Maximum == 0 || b.Count > b.Maximum || b.RemainingMS > 600000 ||
+		b.RemainingMS != 0 && b.Count != b.Maximum || r.Remaining() != 0 {
+		return b, fmt.Errorf("invalid blessing snapshot")
+	}
+	return b, nil
+}
+```
+
 </details>
 
 ## buffs
@@ -79,6 +107,116 @@ func DecodeBuffAdd(p []byte) (b ActiveBuff, err error) {
 
 ```go
 func CancelBuffPacket(skill uint16) []byte { return UseSkillPacket(0xff, uint32(skill), true) }
+```
+
+</details>
+
+## chat items
+
+[internal/proto/chat_items.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/chat_items.go#L1)
+
+<details><summary>Types and codecs</summary>
+
+```go
+type ChatItems [MaxChatItems]InventoryItem
+```
+
+```go
+func (items ChatItems) Len() int {
+	for i, item := range items {
+		if item.Type == 0 {
+			return i
+		}
+	}
+	return len(items)
+}
+```
+
+```go
+func WithChatItemSlots(p []byte, slots [][2]uint8) []byte {
+	if len(p) == 0 || len(slots) == 0 || len(slots) > MaxChatItems {
+		return p
+	}
+	p = append(p, chatItemsTag, byte(len(slots)))
+	for _, slot := range slots {
+		p = append(p, slot[:]...)
+	}
+	return p
+}
+```
+
+```go
+func ChatItemSlots(p []byte, textOffset int) ([][2]uint8, bool) {
+	if len(p) <= textOffset {
+		return nil, false
+	}
+	end := textOffset + 1 + int(p[textOffset])
+	if end > len(p) {
+		return nil, false
+	}
+	tail := p[end:]
+	if len(tail) == 0 {
+		return nil, true
+	}
+	if len(tail) < 2 || tail[0] != chatItemsTag {
+		return nil, false
+	}
+	n := int(tail[1])
+	if n < 1 || n > MaxChatItems || len(tail) != 2+n*2 {
+		return nil, false
+	}
+	slots := make([][2]uint8, n)
+	for i := range slots {
+		copy(slots[i][:], tail[2+i*2:4+i*2])
+	}
+	return slots, true
+}
+```
+
+```go
+func WithChatItems(p []byte, items ChatItems) []byte {
+	count := items.Len()
+	if count == 0 {
+		return p
+	}
+	w := NewWriter(0)
+	for _, it := range items[:count] {
+		w.U8(it.Type)
+		w.U8(it.TypeID)
+		w.U16(it.Quality)
+		w.Count(it.Count)
+		for _, gem := range it.Gems {
+			w.U8(gem)
+		}
+		w.Fixed(it.Craft, 21, false)
+	}
+	p = append(p, chatItemsTag, byte(count))
+	return append(p, w.Bytes()[2:]...)
+}
+```
+
+```go
+func readChatItems(r *Reader) (items ChatItems) {
+	if r.Remaining() < 2 || r.U8() != chatItemsTag {
+		return items
+	}
+	n := int(r.U8())
+	if n < 1 || n > MaxChatItems || r.Remaining() != n*32 {
+		return items
+	}
+	for i := 0; i < n; i++ {
+		it := &items[i]
+		it.Type, it.TypeID, it.Quality, it.Count = r.U8(), r.U8(), r.U16(), r.Count()
+		for j := range it.Gems {
+			it.Gems[j] = r.U8()
+		}
+		it.Craft = r.Fixed(21)
+		if it.Type == 0 {
+			return ChatItems{}
+		}
+	}
+	return items
+}
 ```
 
 </details>
@@ -750,6 +888,37 @@ func DecodeFallDamage(p []byte) (v FallDamage, err error) {
 	}
 	r := NewReader(p)
 	v.Target, v.Amount = r.U32(), r.U32()
+	return v, r.Err()
+}
+```
+
+</details>
+
+## field
+
+[internal/proto/field.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/field.go#L1)
+
+<details><summary>Types and codecs</summary>
+
+```go
+type Field struct {
+	Owner   uint32
+	Skill   uint16
+	Level   uint8
+	X, Y, Z float32
+	Seconds uint16
+}
+```
+
+```go
+func DecodeField(p []byte) (v Field, err error) {
+	if len(p) != 23 {
+		return v, fmt.Errorf("invalid GX field length")
+	}
+	r := NewReader(p)
+	v.Owner, v.Skill, v.Level = r.U32(), r.U16(), r.U8()
+	v.X, v.Y, v.Z = r.F32(), r.F32(), r.F32()
+	v.Seconds = r.U16()
 	return v, r.Err()
 }
 ```
@@ -1663,6 +1832,25 @@ func DecodeItemUse(p []byte) (m ItemUseResult, err error) {
 
 </details>
 
+## kill notice
+
+[internal/proto/kill_notice.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/kill_notice.go#L1)
+
+<details><summary>Types and codecs</summary>
+
+```go
+func DecodeKillNotice(p []byte) (string, error) {
+	if len(p) != 23 {
+		return "", fmt.Errorf("invalid GX kill notice length")
+	}
+	r := NewReader(p)
+	name := r.Fixed(21)
+	return name, r.Err()
+}
+```
+
+</details>
+
 ## ladder
 
 [internal/proto/ladder.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/ladder.go#L1)
@@ -2367,6 +2555,14 @@ func PartyLeaderPacket(id uint32) []byte { return idPacket(PartyLeader, id) }
 ```go
 func PartyInviteNamePacket(name string) []byte {
 	w := NewWriter(PartyInviteName)
+	w.Fixed(name, 21, true)
+	return w.Bytes()
+}
+```
+
+```go
+func PartyGlobalInvitePacket(name string) []byte {
+	w := NewWriter(GXPartyInviteName)
 	w.Fixed(name, 21, true)
 	return w.Bytes()
 }
@@ -3284,6 +3480,29 @@ func DecodeShopResult(p []byte) (m ShopResult, err error) {
 
 </details>
 
+## skill cooldown
+
+[internal/proto/skill_cooldown.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/skill_cooldown.go#L1)
+
+<details><summary>Types and codecs</summary>
+
+```go
+type SkillCooldown struct{ Skill, Seconds, Total uint16 }
+```
+
+```go
+func DecodeSkillCooldown(p []byte) (v SkillCooldown, err error) {
+	if len(p) != 8 {
+		return v, fmt.Errorf("invalid GX skill cooldown length")
+	}
+	r := NewReader(p)
+	v.Skill, v.Seconds, v.Total = r.U16(), r.U16(), r.U16()
+	return v, r.Err()
+}
+```
+
+</details>
+
 ## skill dash
 
 [internal/proto/skill_dash.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/skill_dash.go#L1)
@@ -3848,6 +4067,58 @@ func DecodeMaxEnergy(p []byte) (s MaxEnergy, err error) {
 
 </details>
 
+## summon rune
+
+[internal/proto/summon_rune.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/summon_rune.go#L1)
+
+<details><summary>Types and codecs</summary>
+
+```go
+type SummonRuneEvent struct {
+	Action           uint8
+	Caster, Offer    uint32
+	Map, RemainingMS uint16
+	Name, Message    string
+}
+```
+
+```go
+func DecodeSummonRune(p []byte) (v SummonRuneEvent, err error) {
+	r := NewReader(p)
+	v.Action = r.U8()
+	switch v.Action {
+	case SummonCast, SummonCastEnd:
+		v.Caster, v.RemainingMS = r.U32(), r.U16()
+	case SummonOffer:
+		v.Offer, v.Caster, v.Map, v.RemainingMS = r.U32(), r.U32(), r.U16(), r.U16()
+		v.Name = r.Fixed(21)
+	case SummonResult:
+		v.Message = r.Text()
+	}
+	return v, r.Err()
+}
+```
+
+```go
+func SummonAnswerPacket(id uint32, accept bool) []byte {
+	w := NewWriter(GXSummonRune)
+	w.U8(SummonAnswer)
+	w.U32(id)
+	w.Bool(accept)
+	return w.Bytes()
+}
+```
+
+```go
+func SummonCancelPacket() []byte {
+	w := NewWriter(GXSummonRune)
+	w.U8(SummonCancel)
+	return w.Bytes()
+}
+```
+
+</details>
+
 ## target effects
 
 [internal/proto/target_effects.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/target_effects.go#L1)
@@ -3908,6 +4179,107 @@ func DecodeTargetEffectChange(p []byte) (v TargetEffectSnapshot, e TargetEffect,
 		return v, e, fmt.Errorf("invalid target effect kind")
 	}
 	return v, e, r.Err()
+}
+```
+
+</details>
+
+## target health
+
+[internal/proto/target_health.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/target_health.go#L1)
+
+<details><summary>Types and codecs</summary>
+
+```go
+type TargetHealth struct {
+	User    uint32
+	HP, Max uint32
+}
+```
+
+```go
+func DecodeTargetHealth(p []byte) (v TargetHealth, err error) {
+	if len(p) != 14 {
+		return v, fmt.Errorf("invalid GX target health length")
+	}
+	r := NewReader(p)
+	v.User, v.HP, v.Max = r.U32(), r.U32(), r.U32()
+	return v, r.Err()
+}
+```
+
+</details>
+
+## teleport stone
+
+[internal/proto/teleport_stone.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/teleport_stone.go#L1)
+
+<details><summary>Types and codecs</summary>
+
+```go
+type TeleportPoint struct {
+	Saved   bool
+	Map     uint16
+	X, Y, Z float32
+}
+```
+
+```go
+type TeleportStoneResult struct {
+	Action  uint8
+	CastMS  uint16
+	OK      bool
+	Message string
+	Points  [TeleportPointCount]TeleportPoint
+}
+```
+
+```go
+func TeleportStonePacket(action, slot uint8) []byte {
+	w := NewWriter(GXTeleportStone)
+	w.U8(action)
+	w.U8(slot)
+	return w.Bytes()
+}
+```
+
+```go
+func DecodeTeleportStone(p []byte) (out TeleportStoneResult, err error) {
+	r := NewReader(p)
+	out.Action, out.OK, out.Message = r.U8(), r.U8() != 0, r.Text()
+	for i := range out.Points {
+		out.Points[i] = TeleportPoint{Saved: r.U8() != 0, Map: r.U16(), X: r.F32(), Y: r.F32(), Z: r.F32()}
+	}
+	if out.Action == TeleportCasting {
+		out.CastMS = r.U16()
+	}
+	return out, r.Err()
+}
+```
+
+</details>
+
+## transform
+
+[internal/proto/transform.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/transform.go#L1)
+
+<details><summary>Types and codecs</summary>
+
+```go
+type Transform struct {
+	User uint32
+	Mob  uint16
+}
+```
+
+```go
+func DecodeTransform(p []byte) (v Transform, err error) {
+	if len(p) != 8 {
+		return v, fmt.Errorf("invalid GX transform length")
+	}
+	r := NewReader(p)
+	v.User, v.Mob = r.U32(), r.U16()
+	return v, r.Err()
 }
 ```
 
@@ -4018,6 +4390,35 @@ func DecodeWarehouseMove(p []byte) (items [2]InventoryItem, money uint32, hasMon
 		money, hasMoney = r.U32(), true
 	}
 	return items, money, hasMoney, r.Err()
+}
+```
+
+</details>
+
+## weather
+
+[internal/proto/weather.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/weather.go#L1)
+
+<details><summary>Types and codecs</summary>
+
+```go
+type Weather struct {
+	MapID uint16
+	Type  uint8
+}
+```
+
+```go
+func DecodeWeather(p []byte) (Weather, error) {
+	r := NewReader(p)
+	v := Weather{r.U16(), r.U8()}
+	if err := r.Err(); err != nil {
+		return Weather{}, err
+	}
+	if v.Type > WeatherSnow || r.Remaining() != 0 {
+		return Weather{}, fmt.Errorf("invalid weather snapshot")
+	}
+	return v, nil
 }
 ```
 
@@ -4395,6 +4796,7 @@ type Chat struct {
 	Sender    string
 	Text      string
 	Direction uint8
+	Items     ChatItems
 }
 ```
 
@@ -4402,6 +4804,7 @@ type Chat struct {
 func DecodeChatByID(p []byte) (m Chat, err error) {
 	r := NewReader(p)
 	m.SenderID, m.Text = r.U32(), r.Text()
+	m.Items = readChatItems(r)
 	return m, r.Err()
 }
 ```
@@ -4410,6 +4813,7 @@ func DecodeChatByID(p []byte) (m Chat, err error) {
 func DecodeChatByName(p []byte) (m Chat, err error) {
 	r := NewReader(p)
 	m.Sender, m.Text = r.Fixed(21), r.Text()
+	m.Items = readChatItems(r)
 	return m, r.Err()
 }
 ```
@@ -4418,6 +4822,7 @@ func DecodeChatByName(p []byte) (m Chat, err error) {
 func DecodeWhisper(p []byte) (m Chat, err error) {
 	r := NewReader(p)
 	m.Direction, m.Sender, m.Text = r.U8(), r.Fixed(21), r.Text()
+	m.Items = readChatItems(r)
 	return m, r.Err()
 }
 ```

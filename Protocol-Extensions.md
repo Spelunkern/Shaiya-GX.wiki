@@ -18,7 +18,7 @@ Source notes: GXGMState is a GX-only server response: self ID:u32, GM:u8, turbo:
 
 **S→C serializers:** [gmReply (server/internal/world/gm.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L18)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1223)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1281)
 
 ### Wire layouts and validation
 
@@ -91,7 +91,7 @@ Source notes: GXVisibility: character ID:u32, concealed:u8. Sent only to authori
 
 **S→C serializers:** [visibilityPacket (server/internal/world/visibility.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/visibility.go#L25)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1213)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1271)
 
 ### Wire layouts and validation
 
@@ -124,9 +124,9 @@ Declarations: [packet.GXForgeQuote](https://github.com/Spelunkern/Shaiya-GX/blob
 
 Source notes: GXForgeQuote is a read-only preview; execution still validates live inventory.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L260)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L275)
 
-**S→C serializers:** [handleForgeQuote (server/internal/world/forge_quote.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote.go#L103)
+**S→C serializers:** [handleForgeQuote (server/internal/world/forge_quote.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote.go#L105)
 
 **Client receive reducers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -136,7 +136,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>handleForgeQuote — server/internal/world/forge_quote.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote.go#L103)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote.go#L105)
 
 ```go
 func (s *Session) handleForgeQuote(p []byte) {
@@ -199,7 +199,7 @@ Source notes: GXQuestNPCs supplies map metadata, not visible/interactive world e
 
 **S→C serializers:** [questNPCFrames (server/internal/world/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quest_map.go#L50)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L245)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L252)
 
 ### Wire layouts and validation
 
@@ -254,7 +254,7 @@ Declarations: [proto.GXMobEnter](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1340)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1398)
 
 ### Wire layouts and validation
 
@@ -313,7 +313,7 @@ Declarations: [proto.GXMobMove](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1346)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1404)
 
 ### Wire layouts and validation
 
@@ -361,7 +361,7 @@ Declarations: [proto.GXPhysicsClock](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** [sendPhysicsClock (server/internal/world/player_movement.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L371)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1203)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1261)
 
 ### Wire layouts and validation
 
@@ -395,7 +395,7 @@ Declarations: [proto.GXPlayerCorrection](https://github.com/Spelunkern/Shaiya-GX
 
 **S→C serializers:** [correctMovement (server/internal/world/player_movement.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L254)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1193)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1251)
 
 ### Wire layouts and validation
 
@@ -474,7 +474,7 @@ Declarations: [proto.GXGMMapTeleport](https://github.com/Spelunkern/Shaiya-GX/bl
 
 Source notes: GXGMMapTeleport requests an exact map-image coordinate. The server owns Y.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L258)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L273)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -512,7 +512,7 @@ Source notes: GXOJLimits publishes static equipment recreation limits from the s
 
 **S→C serializers:** [sendOJLimits (server/internal/world/oj_limits.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/oj_limits.go#L32)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L234)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L241)
 
 ### Wire layouts and validation
 
@@ -597,7 +597,7 @@ Source notes: GXChestCloakFits supplies the native chest-dependent cloak fit. It
 
 **S→C serializers:** [sendChestCloakFits (server/internal/world/cloak_fits.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/cloak_fits.go#L28)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L217)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L224)
 
 ### Wire layouts and validation
 
@@ -681,7 +681,7 @@ Source notes: GXFallDamage is an additive server notification. Health still uses
 
 **S→C serializers:** [applyFallDamage (server/internal/world/fall_damage.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/fall_damage.go#L18)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L815)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L871)
 
 ### Wire layouts and validation
 
@@ -701,6 +701,7 @@ func (s *Session) applyFallDamage(drop float32) {
 	if damage == 0 {
 		return
 	}
+	s.cancelTravelCast()
 	s.commitMovement()
 	s.cancelMove()
 	s.breakStealth()
@@ -767,11 +768,11 @@ Declarations: [proto.GXLadder](https://github.com/Spelunkern/Shaiya-GX/blob/main
 
 Source notes: GXLadder is additive. Requests contain guide index + mode; notifications also identify the actor. Native movement positions and flags retain their layouts.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L25)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L30)
 
 **S→C serializers:** [buildLadderState (server/internal/world/ladders.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/ladders.go#L11)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L805)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L861)
 
 ### Wire layouts and validation
 
@@ -850,7 +851,7 @@ Source notes: GXSkillFailure supplies a native SysMsg ID without inventing nativ
 
 **S→C serializers:** [sendSkillMessage (server/internal/world/skill_range.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skill_range.go#L50)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L799)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L855)
 
 ### Wire layouts and validation
 
@@ -900,7 +901,7 @@ Declarations: [proto.GXTargetEffectsQuery](https://github.com/Spelunkern/Shaiya-
 
 Source notes: GX requests a selected target's native snapshot; no native request is claimed.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L23)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L28)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -937,7 +938,7 @@ Source notes: Native requests and invitation messages. 0x021C is also the server
 
 **S→C serializers:** [buildVehicleState (server/internal/world/vehicle.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L359)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L376)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L395)
 
 ### Wire layouts and validation
 
@@ -1022,7 +1023,7 @@ Source notes: GXSkillDash is a server-authored Stinger trajectory. Native skill 
 
 **S→C serializers:** [buildSkillDash (server/internal/world/skill_dash.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skill_dash.go#L83)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1187)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1245)
 
 ### Wire layouts and validation
 
@@ -1124,13 +1125,13 @@ func DecodeSkillDash(p []byte) (d SkillDash, err error) {
 
 Declarations: [proto.GXEnchantRules](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/enchant_rules.go#L9), [authwire.Opcode](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/authwire/credentials.go#L12).
 
-Source notes: GXEnchantRules publishes server INI bonuses for authoritative tooltips.
+Source notes: GXEnchantRules publishes server enchant bonuses for authoritative tooltips.
 
 **C→S receive adapters:** [frame (server/cmd/gx_login/main.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/cmd/gx_login/main.go#L224)
 
-**S→C serializers:** [sendEnchantRules (server/internal/world/enchant_rules.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L97)
+**S→C serializers:** [sendEnchantRules (server/internal/world/enchant_rules.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L86)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L228)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L235)
 
 ### Wire layouts and validation
 
@@ -1138,11 +1139,13 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>sendEnchantRules — server/internal/world/enchant_rules.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L97)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L86)
 
 ```go
 func (s *Session) sendEnchantRules() {
-	payload := proto.EnchantRulesPacket(proto.EnchantRules{MaxLevel: enchantConfig.MaxLevel, WeaponBonus: weaponEnchantAttackBonus, ArmorBonus: armorEnchantAbsorption})
+	// The legacy packet has one display bound. Quotes and attempts use
+	// their equipment-specific cap on the server.
+	payload := proto.EnchantRulesPacket(proto.EnchantRules{MaxLevel: max(enchantConfig.WeaponCap, enchantConfig.ArmorCap), WeaponBonus: weaponEnchantAttackBonus, ArmorBonus: armorEnchantAbsorption})
 	w := packet.New(packet.Opcode(proto.GXEnchantRules))
 	w.Bytes(payload[2:])
 	s.send(w.MustFinish(), "GX enchant rules")
@@ -1254,6 +1257,709 @@ func Decode(payload []byte) (string, string, error) {
 	}
 	user, password := string(payload[4:4+u]), string(payload[4+u:])
 	return user, password, Validate(user, password)
+}
+```
+
+</details>
+
+## Opcode 7f13
+
+**`0x7F13` — GXTeleportStone**
+
+Declarations: [proto.GXTeleportStone](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/teleport_stone.go#L4).
+
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L77)
+
+**S→C serializers:** [sendTeleportStone (server/internal/world/teleport_stone.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L50)
+
+**Client receive reducers:** no direct mapping found; inspect source before assuming support or direction.
+
+### Wire layouts and validation
+
+These are the exact source serializers/decoders. Parameter names and assignments identify fields; conditions identify optional variants. Referenced helpers and domain validation remain authoritative at the linked source.
+
+<details><summary>sendTeleportStone — server/internal/world/teleport_stone.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L50)
+
+```go
+func (s *Session) sendTeleportStone(action uint8, ok bool, message string, points [proto.TeleportPointCount]db.TeleportPoint) {
+	w := packet.New(packet.Opcode(proto.GXTeleportStone))
+	w.U8(action)
+	w.Bool(ok)
+	writeChatText(w, message)
+	for _, p := range points {
+		w.Bool(p.Saved)
+		w.U16(p.Map)
+		w.F32(p.X)
+		w.F32(p.Y)
+		w.F32(p.Z)
+	}
+	if action == proto.TeleportCasting {
+		w.U16(uint16(teleportStoneCastDuration / time.Millisecond))
+	}
+	s.send(w.MustFinish(), "recorded points")
+}
+```
+
+</details>
+
+<details><summary>TeleportStonePacket — internal/proto/teleport_stone.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/teleport_stone.go#L27)
+
+```go
+func TeleportStonePacket(action, slot uint8) []byte {
+	w := NewWriter(GXTeleportStone)
+	w.U8(action)
+	w.U8(slot)
+	return w.Bytes()
+}
+```
+
+</details>
+
+## Opcode 7f14
+
+**`0x7F14` — GXSummonRune**
+
+Declarations: [proto.GXSummonRune](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/summon_rune.go#L4).
+
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L75)
+
+**S→C serializers:** [summonResult (server/internal/world/summon_rune.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L58), [publishSummonCast (server/internal/world/summon_rune.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L65), [tickPartySummon (server/internal/world/summon_rune.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L134)
+
+**Client receive reducers:** no direct mapping found; inspect source before assuming support or direction.
+
+### Wire layouts and validation
+
+These are the exact source serializers/decoders. Parameter names and assignments identify fields; conditions identify optional variants. Referenced helpers and domain validation remain authoritative at the linked source.
+
+<details><summary>summonResult — server/internal/world/summon_rune.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L58)
+
+```go
+func (s *Session) summonResult(message string) {
+	w := packet.New(packet.Opcode(proto.GXSummonRune))
+	w.U8(proto.SummonResult)
+	writeChatText(w, message)
+	s.send(w.MustFinish(), "party summon result")
+}
+```
+
+</details>
+
+<details><summary>publishSummonCast — server/internal/world/summon_rune.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L65)
+
+```go
+func (s *Session) publishSummonCast(active bool) {
+	w := packet.New(packet.Opcode(proto.GXSummonRune))
+	if active {
+		w.U8(proto.SummonCast)
+	} else {
+		w.U8(proto.SummonCastEnd)
+	}
+	w.U32(s.char.ID)
+	ms := uint16(0)
+	if active {
+		ms = uint16(summonCastTime / time.Millisecond)
+	}
+	w.U16(ms)
+	s.broadcastNear(w.MustFinish(), "party summon cast", true)
+}
+```
+
+</details>
+
+<details><summary>tickPartySummon — server/internal/world/summon_rune.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L134)
+
+```go
+func (s *Session) tickPartySummon(now time.Time) {
+	if s.summonCastEnd.IsZero() {
+		return
+	}
+	if s.char == nil || s.player == nil || s.dead || s.char.CurrentHP == 0 || s.actionBlocked() || s.inCombat() {
+		s.cancelPartySummon()
+		return
+	}
+	if now.Before(s.summonCastEnd) {
+		return
+	}
+	s.summonCastEnd = time.Time{}
+	s.publishSummonCast(false)
+	group, targets := partySummonTargets(s.player)
+	if len(targets) == 0 || !teleportStoneField(s.char.MapID) {
+		s.summonResult("There are no party members to summon.")
+		return
+	}
+
+	offer := partySummonOffer{summonOfferSerial.Add(1), s.player, group, now.Add(summonOfferTime)}
+	w := packet.New(packet.Opcode(proto.GXSummonRune))
+	w.U8(proto.SummonOffer)
+	w.U32(offer.id)
+	w.U32(s.char.ID)
+	w.U16(realMap(s.char.MapID))
+	w.U16(uint16(summonOfferTime / time.Millisecond))
+	w.FixedString(s.char.Name, 21)
+	frame := w.MustFinish()
+	sent := false
+	for _, p := range targets {
+		if !p.IsAlive() || p.Faction() != s.faction {
+			continue
+		}
+		p.mailMu.Lock()
+		p.summonOffer = &offer
+		p.mailMu.Unlock()
+		_ = p.Send(frame, "party summon offer")
+		sent = true
+	}
+	if !sent {
+		s.summonResult("There are no party members to summon.")
+	}
+}
+```
+
+</details>
+
+<details><summary>SummonAnswerPacket — internal/proto/summon_rune.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/summon_rune.go#L35)
+
+```go
+func SummonAnswerPacket(id uint32, accept bool) []byte {
+	w := NewWriter(GXSummonRune)
+	w.U8(SummonAnswer)
+	w.U32(id)
+	w.Bool(accept)
+	return w.Bytes()
+}
+```
+
+</details>
+
+<details><summary>SummonCancelPacket — internal/proto/summon_rune.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/summon_rune.go#L43)
+
+```go
+func SummonCancelPacket() []byte {
+	w := NewWriter(GXSummonRune)
+	w.U8(SummonCancel)
+	return w.Bytes()
+}
+```
+
+</details>
+
+## Opcode 7f15
+
+**`0x7F15` — GXPartyInviteName**
+
+Declarations: [packet.GXPartyInviteName](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L328), [proto.GXPartyInviteName](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/party.go#L107).
+
+Source notes: GXPartyInviteName is the global /party <name> invitation request. GXPartyInviteName is the GX /party <name> request: the party invitation of 0x0B09 without the proximity or same-map requirement. The target still receives the native 0x0B09 prompt.
+
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L118)
+
+**S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
+
+**Client receive reducers:** no direct mapping found; inspect source before assuming support or direction.
+
+### Wire layouts and validation
+
+These are the exact source serializers/decoders. Parameter names and assignments identify fields; conditions identify optional variants. Referenced helpers and domain validation remain authoritative at the linked source.
+
+<details><summary>PartyGlobalInvitePacket — internal/proto/party.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/party.go#L109)
+
+```go
+func PartyGlobalInvitePacket(name string) []byte {
+	w := NewWriter(GXPartyInviteName)
+	w.Fixed(name, 21, true)
+	return w.Bytes()
+}
+```
+
+</details>
+
+## Opcode 7f16
+
+**`0x7F16` — GXSkillCooldown**
+
+Declarations: [proto.GXSkillCooldown](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/skill_cooldown.go#L10).
+
+Source notes: GXSkillCooldown tells the client that a skill's reuse timer has started by itself: skill uint16, remaining seconds uint16, total seconds uint16. Total is what a full timer bar represents; 0 keeps the current one. A Potential triggering, a cooldown shortened by a cooldown reduction and a reduction applied to a timer that is already running all use it.
+
+**C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
+
+**S→C serializers:** [sendSkillCooldown (server/internal/world/cooldown_reduction.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/cooldown_reduction.go#L33)
+
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L818)
+
+### Wire layouts and validation
+
+These are the exact source serializers/decoders. Parameter names and assignments identify fields; conditions identify optional variants. Referenced helpers and domain validation remain authoritative at the linked source.
+
+<details><summary>sendSkillCooldown — server/internal/world/cooldown_reduction.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/cooldown_reduction.go#L33)
+
+```go
+func (s *Session) sendSkillCooldown(skillID, remaining, total uint16) {
+	w := packet.New(packet.Opcode(proto.GXSkillCooldown))
+	w.U16(skillID)
+	w.U16(remaining)
+	w.U16(total)
+	s.send(w.MustFinish(), "GX skill reuse")
+}
+```
+
+</details>
+
+<details><summary>DecodeSkillCooldown — internal/proto/skill_cooldown.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/skill_cooldown.go#L14)
+
+```go
+func DecodeSkillCooldown(p []byte) (v SkillCooldown, err error) {
+	if len(p) != 8 {
+		return v, fmt.Errorf("invalid GX skill cooldown length")
+	}
+	r := NewReader(p)
+	v.Skill, v.Seconds, v.Total = r.U16(), r.U16(), r.U16()
+	return v, r.Err()
+}
+```
+
+```go
+type SkillCooldown struct{ Skill, Seconds, Total uint16 }
+```
+
+</details>
+
+## Opcode 7f17
+
+**`0x7F17` — GXField**
+
+Declarations: [proto.GXField](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/field.go#L9).
+
+Source notes: GXField announces a field left on the ground (Fire Bush's curtain of fire) to the users around it: owner uint32, skill uint16, level uint8, position x, y, z float32 and the seconds it lasts uint16. The client shows the field's area effect there until it ends. Traps are not announced: they are invisible.
+
+**C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
+
+**S→C serializers:** [skillField (server/internal/world/trap.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L35)
+
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L849)
+
+### Wire layouts and validation
+
+These are the exact source serializers/decoders. Parameter names and assignments identify fields; conditions identify optional variants. Referenced helpers and domain validation remain authoritative at the linked source.
+
+<details><summary>skillField — server/internal/world/trap.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L35)
+
+```go
+func (s *Session) skillField(k db.CharacterSkill, def *db.SkillDef, stats CharacterStats, completed ...bool) {
+	if def.TypeDetail != detailTrap && def.TypeDetail != detailFireBush {
+		s.log.Printf("GX Server World rejected skill use: field detail %d not modeled skill_id=%d", def.TypeDetail, k.SkillID)
+		return
+	}
+	ch := s.char
+	s.startCooldown(k, def, len(completed) > 0 && completed[0])
+	sp, mp := s.skillCosts(def, &stats)
+	s.spendDelta(mp, sp)
+	s.persist()
+	s.send(buildSkillUsedSpMp(sp, mp), "0x050C skill used sp/mp")
+	s.broadcastNear(buildSkillUseResult(packet.SkillUseNoTarget, 0, ch.ID, 0, k.SkillID, k.Level, 0, 0, 0), "0x0511 trap placed", true)
+	t := placedTrap{mapID: ch.MapID, x: ch.PosX, y: ch.PosY, z: ch.PosZ, def: def,
+		endsAt: time.Now().Add(time.Duration(def.KeepSeconds) * time.Second)}
+	if def.TypeDetail == detailFireBush {
+		t.nextHit = time.Now()
+		// Everybody around sees the curtain of fire; a trap is invisible and is not announced.
+		w := packet.New(packet.Opcode(proto.GXField))
+		w.U32(ch.ID)
+		w.U16(k.SkillID)
+		w.U8(k.Level)
+		w.F32(ch.PosX)
+		w.F32(ch.PosY)
+		w.F32(ch.PosZ)
+		w.U16(uint16(min(def.KeepSeconds, 65535)))
+		sendNear(ch.MapID, ch.PosX, ch.PosZ, CombatRadius, w.MustFinish(), "GX field placed")
+	}
+	s.traps = append(s.traps, t)
+	s.log.Printf("GX Server World trap placed skill_id=%d level=%d radius=%d seconds=%d", k.SkillID, k.Level, def.ApplyRange, def.KeepSeconds)
+}
+```
+
+</details>
+
+<details><summary>DecodeField — internal/proto/field.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/field.go#L19)
+
+```go
+func DecodeField(p []byte) (v Field, err error) {
+	if len(p) != 23 {
+		return v, fmt.Errorf("invalid GX field length")
+	}
+	r := NewReader(p)
+	v.Owner, v.Skill, v.Level = r.U32(), r.U16(), r.U8()
+	v.X, v.Y, v.Z = r.F32(), r.F32(), r.F32()
+	v.Seconds = r.U16()
+	return v, r.Err()
+}
+```
+
+```go
+type Field struct {
+	Owner   uint32
+	Skill   uint16
+	Level   uint8
+	X, Y, Z float32
+	Seconds uint16
+}
+```
+
+</details>
+
+## Opcode 7f18
+
+**`0x7F18` — GXTransform**
+
+Declarations: [proto.GXTransform](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/transform.go#L9).
+
+Source notes: GXTransform tells the users around a character that it looks like a monster (Degeneration) or is back to normal: character id uint32 and the monster type uint16, 0 when the transformation ends. The server also repeats it for every transformed character that enters a user's view.
+
+**C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
+
+**S→C serializers:** [buildTransform (server/internal/world/degeneration.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/degeneration.go#L43)
+
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L836)
+
+### Wire layouts and validation
+
+These are the exact source serializers/decoders. Parameter names and assignments identify fields; conditions identify optional variants. Referenced helpers and domain validation remain authoritative at the linked source.
+
+<details><summary>buildTransform — server/internal/world/degeneration.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/degeneration.go#L43)
+
+```go
+func buildTransform(user uint32, mob uint16) []byte {
+	w := packet.New(packet.Opcode(proto.GXTransform))
+	w.U32(user)
+	w.U16(mob)
+	return w.MustFinish()
+}
+```
+
+</details>
+
+<details><summary>DecodeTransform — internal/proto/transform.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/transform.go#L16)
+
+```go
+func DecodeTransform(p []byte) (v Transform, err error) {
+	if len(p) != 8 {
+		return v, fmt.Errorf("invalid GX transform length")
+	}
+	r := NewReader(p)
+	v.User, v.Mob = r.U32(), r.U16()
+	return v, r.Err()
+}
+```
+
+```go
+type Transform struct {
+	User uint32
+	Mob  uint16
+}
+```
+
+</details>
+
+## Opcode 7f19
+
+**`0x7F19` — GXTargetHealth**
+
+Declarations: [proto.GXTargetHealth](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/target_health.go#L8).
+
+Source notes: GXTargetHealth gives the HP of the user the client has selected (the native protocol only tells the HP of party members): character id, current and maximum HP, all uint32. The server repeats it whenever it changes.
+
+**C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
+
+**S→C serializers:** [sendTargetHealth (server/internal/world/target_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/target_effects.go#L90)
+
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L830)
+
+### Wire layouts and validation
+
+These are the exact source serializers/decoders. Parameter names and assignments identify fields; conditions identify optional variants. Referenced helpers and domain validation remain authoritative at the linked source.
+
+<details><summary>sendTargetHealth — server/internal/world/target_effects.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/target_effects.go#L90)
+
+```go
+func (s *Session) sendTargetHealth(p *ConnectedPlayer) {
+	ch := p.Snapshot()
+	p.mu.Lock()
+	st := StatsFor(&ch, GetEquipmentStats(p.items))
+	p.mu.Unlock()
+	now := [3]uint32{ch.ID, st.CurrentHP, st.MaxHP}
+	if now == s.targetHealthSent {
+		return
+	}
+	s.targetHealthSent = now
+	w := packet.New(packet.Opcode(proto.GXTargetHealth))
+	w.U32(now[0])
+	w.U32(now[1])
+	w.U32(now[2])
+	s.send(w.MustFinish(), "GX selected user HP")
+}
+```
+
+</details>
+
+<details><summary>DecodeTargetHealth — internal/proto/target_health.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/target_health.go#L15)
+
+```go
+func DecodeTargetHealth(p []byte) (v TargetHealth, err error) {
+	if len(p) != 14 {
+		return v, fmt.Errorf("invalid GX target health length")
+	}
+	r := NewReader(p)
+	v.User, v.HP, v.Max = r.U32(), r.U32(), r.U32()
+	return v, r.Err()
+}
+```
+
+```go
+type TargetHealth struct {
+	User    uint32
+	HP, Max uint32
+}
+```
+
+</details>
+
+## Opcode 7f1a
+
+**`0x7F1A` — GXKillNotice**
+
+Declarations: [proto.GXKillNotice](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/kill_notice.go#L7).
+
+Source notes: GXKillNotice tells a user that it killed another player: the victim's name (21 bytes). The client says it in red with SysMsg 8, "Killed <t>".
+
+**C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
+
+**S→C serializers:** [notifyKill (server/internal/world/pvpdeath.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L243)
+
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L824)
+
+### Wire layouts and validation
+
+These are the exact source serializers/decoders. Parameter names and assignments identify fields; conditions identify optional variants. Referenced helpers and domain validation remain authoritative at the linked source.
+
+<details><summary>notifyKill — server/internal/world/pvpdeath.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L243)
+
+```go
+func (s *Session) notifyKill(killer *ConnectedPlayer) {
+	w := packet.New(packet.Opcode(proto.GXKillNotice))
+	w.FixedString(s.char.Name, 21)
+	killer.Send(w.MustFinish(), "GX kill notice")
+}
+```
+
+</details>
+
+<details><summary>DecodeKillNotice — internal/proto/kill_notice.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/kill_notice.go#L9)
+
+```go
+func DecodeKillNotice(p []byte) (string, error) {
+	if len(p) != 23 {
+		return "", fmt.Errorf("invalid GX kill notice length")
+	}
+	r := NewReader(p)
+	name := r.Fixed(21)
+	return name, r.Err()
+}
+```
+
+</details>
+
+## Opcode 7f1b
+
+**`0x7F1B` — GXBlessingSnapshot**
+
+Declarations: [proto.GXBlessingSnapshot](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/blessing.go#L29).
+
+Source notes: GXBlessingSnapshot carries the server's presentation data independently of the native count packets. Entry snapshots restore the timer without a burst.
+
+**C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
+
+**S→C serializers:** [blessingSnapshotLocked (server/internal/world/killcount.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L305)
+
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L287)
+
+### Wire layouts and validation
+
+These are the exact source serializers/decoders. Parameter names and assignments identify fields; conditions identify optional variants. Referenced helpers and domain validation remain authoritative at the linked source.
+
+<details><summary>blessingSnapshotLocked — server/internal/world/killcount.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L305)
+
+```go
+func blessingSnapshotLocked(c uint8, entry bool) []byte {
+	if c >= uint8(len(kcWorld)) {
+		return nil
+	}
+	world := kcWorld[c]
+	maximum := kcMaxKill()
+	count := min(world.count, maximum)
+	var remaining uint32
+	if !world.resetAt.IsZero() {
+		remaining = uint32(max(time.Until(world.resetAt).Milliseconds(), 0))
+	}
+	w := packet.New(packet.Opcode(proto.GXBlessingSnapshot))
+	w.U8(c)
+	var flags uint8
+	if entry {
+		flags = 1
+	}
+	w.U8(flags)
+	w.U32(count)
+	w.U32(maximum)
+	w.U32(remaining)
+	// The native tooltip selects by count. Actual stats keep debit hysteresis.
+	index := kcTierFor(count)
+	for typ := 1; typ < kcTypes; typ++ {
+		var value uint16
+		if index >= 0 {
+			value = uint16(kcTiers[index].Status[typ])
+		}
+		w.U16(value)
+	}
+	return w.MustFinish()
+}
+```
+
+</details>
+
+<details><summary>DecodeBlessingSnapshot — internal/proto/blessing.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/blessing.go#L38)
+
+```go
+func DecodeBlessingSnapshot(p []byte) (BlessingSnapshot, error) {
+	r := NewReader(p)
+	country, flags := r.U8(), r.U8()
+	b := BlessingSnapshot{Country: country, Entry: flags == 1, Count: r.U32(), Maximum: r.U32(), RemainingMS: r.U32()}
+	for i := range b.Bonuses {
+		b.Bonuses[i] = r.U16()
+	}
+	if err := r.Err(); err != nil {
+		return b, err
+	}
+	if country > 1 || flags > 1 || b.Maximum == 0 || b.Count > b.Maximum || b.RemainingMS > 600000 ||
+		b.RemainingMS != 0 && b.Count != b.Maximum || r.Remaining() != 0 {
+		return b, fmt.Errorf("invalid blessing snapshot")
+	}
+	return b, nil
+}
+```
+
+```go
+type BlessingSnapshot struct {
+	Country                     uint8
+	Entry                       bool
+	Count, Maximum, RemainingMS uint32
+	Bonuses                     [27]uint16
+}
+```
+
+</details>
+
+## Opcode 7f1c
+
+**`0x7F1C` — GXWeather**
+
+Declarations: [proto.GXWeather](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/weather.go#L5).
+
+**C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
+
+**S→C serializers:** [updateWeather (server/internal/world/weather.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/weather.go#L30)
+
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L281)
+
+### Wire layouts and validation
+
+These are the exact source serializers/decoders. Parameter names and assignments identify fields; conditions identify optional variants. Referenced helpers and domain validation remain authoritative at the linked source.
+
+<details><summary>updateWeather — server/internal/world/weather.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/weather.go#L30)
+
+```go
+func (s *Session) updateWeather(now time.Time, force bool) {
+	if s.char == nil || s.awaitingMapLoad || (!force && now.Before(s.weatherCheck)) {
+		return
+	}
+	s.weatherCheck = now.Add(time.Second)
+	current := weatherAt(mapConfig.Zones[realMap(s.char.MapID)], weatherStarted, now)
+	if now.Before(s.weatherOverrideUntil) {
+		current = s.weatherOverride
+	}
+	if current == s.lastWeather && !force {
+		return
+	}
+	s.lastWeather = current
+	w := packet.New(packet.Opcode(proto.GXWeather))
+	w.U16(s.char.MapID)
+	w.U8(current)
+	s.send(w.MustFinish(), "GX local weather")
+}
+```
+
+</details>
+
+<details><summary>DecodeWeather — internal/proto/weather.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/weather.go#L18)
+
+```go
+func DecodeWeather(p []byte) (Weather, error) {
+	r := NewReader(p)
+	v := Weather{r.U16(), r.U8()}
+	if err := r.Err(); err != nil {
+		return Weather{}, err
+	}
+	if v.Type > WeatherSnow || r.Remaining() != 0 {
+		return Weather{}, fmt.Errorf("invalid weather snapshot")
+	}
+	return v, nil
+}
+```
+
+```go
+type Weather struct {
+	MapID uint16
+	Type  uint8
 }
 ```
 

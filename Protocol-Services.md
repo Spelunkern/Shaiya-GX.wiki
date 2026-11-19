@@ -12,11 +12,11 @@ Client codecs operate on opcode + body; server packet.Writer emits length + opco
 
 Declarations: [packet.ShopBuy](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L72), [proto.ShopBuy](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L56).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L90)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L99)
 
-**S→C serializers:** [buildShopBuyResult (server/internal/world/npcquest.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L202)
+**S→C serializers:** [buildShopBuyResult (server/internal/world/npcquest.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L143)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L730)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L749)
 
 ### Wire layouts and validation
 
@@ -24,7 +24,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildShopBuyResult — server/internal/world/npcquest.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L202)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L143)
 
 ```go
 func buildShopBuyResult(result, bag, slot, itemType, typeID uint8, count uint16, money uint32) []byte {
@@ -83,11 +83,11 @@ type ShopResult struct {
 
 Declarations: [packet.ShopSell](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L138), [proto.ShopSell](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L123).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L88)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L97)
 
 **S→C serializers:** [buildShopSellResult (server/internal/world/warehouse.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/warehouse.go#L246)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L730)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L749)
 
 ### Wire layouts and validation
 
@@ -157,7 +157,7 @@ Declarations: [packet.WarehouseItemList](https://github.com/Spelunkern/Shaiya-GX
 
 **S→C serializers:** [buildWarehouseItemList (server/internal/world/warehouse.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/warehouse.go#L27)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L933)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L989)
 
 ### Wire layouts and validation
 
@@ -238,11 +238,11 @@ type WarehouseList struct {
 
 Declarations: [packet.GemAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L208), [proto.GemAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L196).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L76)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L85)
 
-**S→C serializers:** [buildGemAddResult (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L189)
+**S→C serializers:** [buildGemAddResult (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L186)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L528)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L547)
 
 ### Wire layouts and validation
 
@@ -250,7 +250,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildGemAddResult — server/internal/world/crafting.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L189)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L186)
 
 ```go
 func buildGemAddResult(result, gBag, gSlot uint8, gCount uint16, iBag, iSlot, pos, gemID uint8, money uint32) []byte {
@@ -331,11 +331,11 @@ type GemAddResult struct {
 
 Declarations: [packet.GemRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L209), [proto.GemRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L197).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L78)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L87)
 
-**S→C serializers:** [planGemRemove (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L365)
+**S→C serializers:** [planGemRemove (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L362)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L504)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L523)
 
 ### Wire layouts and validation
 
@@ -343,7 +343,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>planGemRemove — server/internal/world/crafting.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L365)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L362)
 
 ```go
 func (s *Session) planGemRemove(p []byte) {
@@ -534,11 +534,11 @@ type GemRemoveResult struct {
 
 Declarations: [packet.EnchantAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L206), [proto.EnchantAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L194).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L74)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L83)
 
 **S→C serializers:** [buildEnchantResult (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L37)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L474)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L493)
 
 ### Wire layouts and validation
 
@@ -623,11 +623,11 @@ type EnchantResult struct {
 
 Declarations: [packet.ItemCompose](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L207), [proto.ItemCompose](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L195).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L80)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L89)
 
-**S→C serializers:** [buildComposeResult (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L498)
+**S→C serializers:** [buildComposeResult (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L495)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L455)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L474)
 
 ### Wire layouts and validation
 
@@ -635,7 +635,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildComposeResult — server/internal/world/crafting.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L498)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L495)
 
 ```go
 func buildComposeResult(result, bag, slot uint8, craft string) []byte {

@@ -2,6 +2,8 @@
 
 [Home](Home)
 
+- [Map Rules](Map-Rules)
+- [GX Studio](GX-Studio)
 - [Mounts](Mounts)
 - [Fall Damage](Fall-Damage)
 - [Goddess Blessing](Goddess-Blessing)

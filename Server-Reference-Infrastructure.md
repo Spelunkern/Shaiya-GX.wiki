@@ -41,11 +41,11 @@ Package ai executes the authoritative mob policies in modern, pure-Go Lua.
 | [`Close`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/ai/runtime.go#L170)<br>`func (v *VM) Close()` | See the source definition and the subsystem ownership contract. |
 | [`module`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/ai/runtime.go#L171)<br>`func (v *VM) module(name string) (rt.Value, error)` | See the source definition and the subsystem ownership contract. |
 | [`call`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/ai/runtime.go#L199)<br>`func (v *VM) call(fn rt.Value, args ...rt.Value) (result rt.Value, err error)` | See the source definition and the subsystem ownership contract. |
-| [`luaValue`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/ai/runtime.go#L203)<br>`func luaValue(value any) (rt.Value, error)` | See the source definition and the subsystem ownership contract. |
-| [`Actor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/ai/runtime.go#L226)<br>`type Actor` | See the source definition and the subsystem ownership contract. |
-| [`NewActor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/ai/runtime.go#L231)<br>`func (v *VM) NewActor(id uint8, host Host) (*Actor, error)` | See the source definition and the subsystem ownership contract. |
-| [`Event`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/ai/runtime.go#L247)<br>`func (a *Actor) Event(host Host, event string, args ...any) error` | See the source definition and the subsystem ownership contract. |
-| [`AcquiresProximity`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/ai/runtime.go#L265)<br>`func (p *Program) AcquiresProximity(id uint8) bool` | See the source definition and the subsystem ownership contract. |
+| [`luaValue`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/ai/runtime.go#L212)<br>`func luaValue(value any) (rt.Value, error)` | See the source definition and the subsystem ownership contract. |
+| [`Actor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/ai/runtime.go#L235)<br>`type Actor` | See the source definition and the subsystem ownership contract. |
+| [`NewActor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/ai/runtime.go#L240)<br>`func (v *VM) NewActor(id uint8, host Host) (*Actor, error)` | See the source definition and the subsystem ownership contract. |
+| [`Event`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/ai/runtime.go#L256)<br>`func (a *Actor) Event(host Host, event string, args ...any) error` | See the source definition and the subsystem ownership contract. |
+| [`AcquiresProximity`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/ai/runtime.go#L274)<br>`func (p *Program) AcquiresProximity(id uint8) bool` | See the source definition and the subsystem ownership contract. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -247,6 +247,24 @@ back to .local/runtime.env for local overrides. SQLite needs no credentials.
 | [`resolvePaths`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/config/config.go#L130)<br>`func resolvePaths(root string)` | Launchers and direct binaries resolve storage/data against their checkout. |
 | [`sqliteURIPath`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/config/config.go#L142)<br>`func sqliteURIPath(path string) string` | A Windows drive is part of the URI path, never its authority. Without the leading slash net/url emits file://C:/..., which SQLite rejects. |
 | [`FallDamageEnabled`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/config/config.go#L150)<br>`func FallDamageEnabled() bool` | FallDamageEnabled defaults to the GX landing rule; an explicit false opts out. |
+
+### gameini.go
+
+[server/internal/config/gameini.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/config/gameini.go#L1)
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`GameINI`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/config/gameini.go#L9)<br>`type GameINI` | See the source definition and the subsystem ownership contract. |
+| [`blockComment`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/config/gameini.go#L11)<br>`var blockComment` | See the source definition and the subsystem ownership contract. |
+| [`ReadGameINI`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/config/gameini.go#L15)<br>`func ReadGameINI(path string) (GameINI, error)` | ReadGameINI parses the original server's ini dialect: [SECTION], key = value, with ;, // and /* */ comments. Section and key names are upper-cased. |
+
+<details><summary>Type definitions and owned fields</summary>
+
+```go
+type GameINI map[string]map[string]string
+```
+
+</details>
 
 ### policy.go
 
@@ -875,6 +893,7 @@ Direct GX dependencies: `internal/itemstack`, `internal/proto`, `internal/textwi
 | [`NewReader`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L322)<br>`func NewReader(p []byte) *proto.Reader` | See the source definition and the subsystem ownership contract. |
 | [`BaseOpcode`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L323)<br>`func BaseOpcode(v uint16) Opcode` | See the source definition and the subsystem ownership contract. |
 | [`GXForgeQuote`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L325)<br>`const GXForgeQuote = 0x7F03` | See the source definition and the subsystem ownership contract. |
+| [`GXPartyInviteName`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L328)<br>`const GXPartyInviteName = 0x7F15` | GXPartyInviteName is the global /party <name> invitation request. |
 
 <details><summary>Type definitions and owned fields</summary>
 

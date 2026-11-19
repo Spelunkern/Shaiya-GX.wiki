@@ -58,7 +58,7 @@ editing definitions; this is a flat amount, not a percentage or life steal.
 
 Recreation adds its separately stored values. Weapon enchantment adds its total
 attack bonus for the current level; armor enchantment adds flat absorption.
-Those bonuses come from ItemEnchant.ini and are totals, not sums of preceding levels.
+The attack and defense enchant tables in `PS_GameDefs` store the total bonus at each level.
 
 The effective combat totals are calculated on the server. Tooltip descriptions
 are not a substitute for confirmed stat packets. In particular, a numeric native
@@ -257,3 +257,28 @@ server-authoritative. Equipment and active lapis `AttackTime` also contribute
 to [Attack speed](Attack-Speed); weapons supply the native base index.
 See [Movement speed](Movement-Speed) for tiers, caps,
 consumables and the original running effect.
+
+
+## Teleportation Stone
+
+Using a Special 39 stone opens the classic Recorded Point window. Every
+character has four slots, with foreground buttons on each row. Use **Store
+the Mark** to save the current location and **Move** on a recorded row to
+travel. The window uses the external `waypoint.png`, `way_button.png`,
+`talk1_close_button.png` and `gatekeeper_button.png` interface textures. Saving and replacing points costs nothing. Successful travel consumes
+one stone. Travel has the original five-second cast. Movement, damage,
+other character actions and Escape interrupt the cast before the stone is spent.
+Dungeons and instanced zones are excluded, and portal-gated fields
+must have an eligible entrance. Points survive logout and are local to the
+character.
+
+
+## Party Member Summon Rune
+
+A Special 31 rune is consumed when its five-second cast starts. Damage,
+movement, or another character action can interrupt it. A completed cast
+offers a 60-second summon to party members. In raids, members summon their own
+group, and the raid leader can summon the entire raid.
+The classic confirmation names the summoner and shows the origin map in yellow.
+Accepting moves the recipient immediately to the summoner's current position,
+subject to map access and the party membership still being valid.

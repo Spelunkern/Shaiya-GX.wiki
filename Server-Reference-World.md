@@ -10,7 +10,7 @@ Every production Go file is listed, including OS-specific alternatives. Signatur
 
 Authoritative realm, sessions, maps, actors, game rules, protocol adapters and commit-before-publication application actions.
 
-Tests: [absorption_skill_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/absorption_skill_test.go), [absorption_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/absorption_test.go), [attack_movement_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/attack_movement_test.go), [attack_speed_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/attack_speed_test.go), [blessing_lifecycle_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/blessing_lifecycle_test.go), [character_enchant_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character_enchant_test.go), [chat_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat_test.go), [cloak_fits_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/cloak_fits_test.go), [combat_integration_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat_integration_test.go), [drop_oj_limits_integration_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drop_oj_limits_integration_test.go), [drop_oj_limits_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drop_oj_limits_test.go), [durability_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/durability_test.go), [elements_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/elements_test.go), [enchant_ini_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_ini_test.go), [equipment_rejection_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/equipment_rejection_test.go), [fall_damage_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/fall_damage_test.go), [forge_quote_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote_test.go), [forge_rules_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_rules_test.go), [free_mall_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/free_mall_test.go), [gem_safety_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gem_safety_test.go), [gm_map_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_map_test.go), [gm_set_stats_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_set_stats_test.go), [gm_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_test.go), [grb_integration_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/grb_integration_test.go), [guild_integration_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_integration_test.go), [healing_delta_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/healing_delta_test.go), [inventory_operation_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory_operation_test.go), [isolation_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/isolation_test.go), [jump_motion_regression_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/jump_motion_regression_test.go), [killcount_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount_test.go), [ladders_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/ladders_test.go), [lapis_debuff_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/lapis_debuff_test.go), [lapis_mob_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/lapis_mob_test.go), [mailbox_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mailbox_test.go), [mapitems_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mapitems_test.go), [miss_feedback_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/miss_feedback_test.go), [mob_ai_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_ai_test.go), [mob_navigation_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_navigation_test.go), [mob_quest_drop_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_quest_drop_test.go), [mob_respawn_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_respawn_test.go), [npc_probe_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npc_probe_test.go), [oj_limits_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/oj_limits_test.go), [persistence_audit_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/persistence_audit_test.go), [phase_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/phase_test.go), [player_movement_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement_test.go), [player_speed_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_speed_test.go), [player_state_fixes_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_state_fixes_test.go), [protocol_layout_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol_layout_test.go), [pvp_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp_test.go), [pvpreward_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpreward_test.go), [quest_integration_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quest_integration_test.go), [quest_map_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quest_map_test.go), [recreation_runes_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/recreation_runes_test.go), [relic_boot_integration_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relic_boot_integration_test.go), [relic_config_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relic_config_test.go), [relics_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics_test.go), [rules_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rules_test.go), [runtime_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/runtime_test.go), [skill_cadence_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skill_cadence_test.go), [skill_dash_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skill_dash_test.go), [skill_failure_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skill_failure_test.go), [skill_range_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skill_range_test.go), [spin_combo_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/spin_combo_test.go), [stack_counts_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/stack_counts_test.go), [target_effects_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/target_effects_test.go), [vehicle_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle_test.go), [visibility_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/visibility_test.go), [worldcal_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/worldcal_test.go).
+Tests: [absorption_skill_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/absorption_skill_test.go), [absorption_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/absorption_test.go), [attack_movement_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/attack_movement_test.go), [attack_speed_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/attack_speed_test.go), [blessing_lifecycle_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/blessing_lifecycle_test.go), [character_enchant_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character_enchant_test.go), [chat_items_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat_items_test.go), [chat_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat_test.go), [cloak_fits_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/cloak_fits_test.go), [combat_integration_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat_integration_test.go), [cooldown_reduction_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/cooldown_reduction_test.go), [degeneration_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/degeneration_test.go), [detection_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/detection_test.go), [drop_oj_limits_integration_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drop_oj_limits_integration_test.go), [drop_oj_limits_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drop_oj_limits_test.go), [durability_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/durability_test.go), [elements_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/elements_test.go), [enchant_ini_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_ini_test.go), [equipment_rejection_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/equipment_rejection_test.go), [experience_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/experience_test.go), [fall_damage_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/fall_damage_test.go), [firethorn_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/firethorn_test.go), [forge_quote_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote_test.go), [forge_rules_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_rules_test.go), [free_mall_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/free_mall_test.go), [gem_safety_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gem_safety_test.go), [gm_map_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_map_test.go), [gm_set_stats_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_set_stats_test.go), [gm_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_test.go), [grb_integration_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/grb_integration_test.go), [guild_integration_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_integration_test.go), [healing_delta_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/healing_delta_test.go), [healthassist_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/healthassist_test.go), [inventory_operation_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory_operation_test.go), [isolation_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/isolation_test.go), [itemboxes_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemboxes_test.go), [jump_motion_regression_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/jump_motion_regression_test.go), [killcount_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount_test.go), [ladders_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/ladders_test.go), [lapis_debuff_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/lapis_debuff_test.go), [lapis_mob_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/lapis_mob_test.go), [mailbox_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mailbox_test.go), [map_rules_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/map_rules_test.go), [mapitems_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mapitems_test.go), [miss_feedback_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/miss_feedback_test.go), [mob_ai_leak_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_ai_leak_test.go), [mob_ai_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_ai_test.go), [mob_navigation_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_navigation_test.go), [mob_quest_drop_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_quest_drop_test.go), [mob_respawn_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_respawn_test.go), [npc_probe_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npc_probe_test.go), [oj_limits_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/oj_limits_test.go), [party_global_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party_global_test.go), [persistence_audit_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/persistence_audit_test.go), [phase_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/phase_test.go), [player_movement_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement_test.go), [player_speed_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_speed_test.go), [player_state_fixes_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_state_fixes_test.go), [potential_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/potential_test.go), [previous_skill_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/previous_skill_test.go), [protocol_layout_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol_layout_test.go), [pvp_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp_test.go), [pvpreward_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpreward_test.go), [quest_integration_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quest_integration_test.go), [quest_map_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quest_map_test.go), [recreation_runes_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/recreation_runes_test.go), [relic_boot_integration_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relic_boot_integration_test.go), [relic_config_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relic_config_test.go), [relics_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics_test.go), [rules_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rules_test.go), [runtime_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/runtime_test.go), [sacrifice_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/sacrifice_test.go), [skill_cadence_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skill_cadence_test.go), [skill_dash_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skill_dash_test.go), [skill_failure_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skill_failure_test.go), [skill_range_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skill_range_test.go), [spin_combo_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/spin_combo_test.go), [stack_counts_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/stack_counts_test.go), [summon_rune_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune_test.go), [target_effects_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/target_effects_test.go), [taunt_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/taunt_test.go), [teleport_stone_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone_test.go), [trap_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap_test.go), [vehicle_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle_test.go), [visibility_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/visibility_test.go), [worldcal_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/worldcal_test.go), [worlddrops_test.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/worlddrops_test.go).
 
 ### abilities.go
 
@@ -22,7 +22,7 @@ Direct GX dependencies: `server/internal/db`.
 |---|---|
 | [`addSigned`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/abilities.go#L6)<br>`func addSigned(u uint32, v int32) uint32` | addSigned adds a signed change to an unsigned stat, flooring at 0. |
 | [`applyAbility`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/abilities.go#L16)<br>`func applyAbility(e *EquipmentStats, effect, kind uint8, value int32) bool` | applyAbility is CUser::SetSkillAbility (0x00485e00) for the abilities that change combat stats. Debuffs (effect 3) do not raise maximum pools. It reports whether the ability type is one it models. |
-| [`applyPassives`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/abilities.go#L81)<br>`func applyPassives(e *EquipmentStats, skills []db.CharacterSkill)` | applyPassives is CUser::InitPassive / AddSkillPassive (0x00489a80) over the learned skills in load order. Weapon masteries keep a per-type table and each one adds the table's running total for the equipped weapon, as the original does. |
+| [`applyPassives`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/abilities.go#L83)<br>`func applyPassives(e *EquipmentStats, skills []db.CharacterSkill)` | applyPassives is CUser::InitPassive / AddSkillPassive (0x00489a80) over the learned skills in load order. Weapon masteries keep a per-type table and each one adds the table's running total for the equipped weapon, as the original does. |
 
 ### attack_movement.go
 
@@ -72,49 +72,49 @@ Direct GX dependencies: `internal/element`, `internal/itemtype`, `server/interna
 | [`satSub`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L57)<br>`func satSub(a, b uint32) uint32` | See the source definition and the subsystem ownership contract. |
 | [`satMul`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L64)<br>`func satMul(a, b uint32) uint32` | See the source definition and the subsystem ownership contract. |
 | [`EquipmentStats`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L73)<br>`type EquipmentStats` | EquipmentStats aggregates equipped items, gems and craft bonuses. |
-| [`CategoryMods`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L110)<br>`type CategoryMods` | CategoryMods are SetSkillAbility's per-category additions. |
-| [`itemElement`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L114)<br>`func itemElement(it *db.Item, d *db.ItemDef) uint8` | itemElement applies GX precedence: intrinsic element, otherwise the first elemental lapis in socket order. Later elemental lapis do not add an affinity. |
-| [`activeLapis`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L133)<br>`func activeLapis(it *db.Item, definition *db.ItemDef) [6]*db.ItemDef` | activeLapis keeps all non-elemental lapis but excludes every inactive elemental lapis from stats, recovery, speed and triggered-item effects. |
-| [`gemItemType`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L156)<br>`const gemItemType = 30` | See the source definition and the subsystem ownership contract. |
-| [`specialRecoverGem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L159)<br>`const specialRecoverGem = 16` | specialRecoverGem is the gem Special that turns its pools into recovery. |
-| [`IsWeaponItemType`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L162)<br>`func IsWeaponItemType(t uint8) bool` | IsWeaponItemType: Type 1-15 and 45-65. |
-| [`IsArmorItemType`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L165)<br>`func IsArmorItemType(t uint8) bool` | IsArmorItemType: Type 16-21, 31-36 and 66-92. |
-| [`CraftStats`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L171)<br>`type CraftStats` | CraftStats is the decoded 20-digit Craftname: str dex rec int wis luc hp/100 mp/100 sp/100 enchant, two digits each. |
-| [`ParseCraftName`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L177)<br>`func ParseCraftName(name string) (CraftStats, bool)` | See the source definition and the subsystem ownership contract. |
-| [`pos16`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L194)<br>`func pos16(v int16) uint32` | See the source definition and the subsystem ownership contract. |
-| [`isAccessoryType`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L196)<br>`func isAccessoryType(t uint8) bool` | See the source definition and the subsystem ownership contract. |
-| [`addItemDef`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L199)<br>`func (e *EquipmentStats) addItemDef(itemType uint8, d *db.ItemDef)` | addItemDef adds full item effects; legacy stored quality never reduces stats. |
-| [`realType`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L221)<br>`func realType(t uint8) uint8` | realType is GetItemRType (0x004bdad0): item types grouped by family. |
-| [`GetEquipmentStats`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L224)<br>`func GetEquipmentStats(items []db.Item) EquipmentStats` | GetEquipmentStats sums every bag-0 item, its gems and craft bonuses. |
-| [`CharacterStats`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L288)<br>`type CharacterStats` | CharacterStats derives maximum pools from stats/equipment. Current pools are absolute durable values; bonuses must never be re-added on every read. |
-| [`StatsFor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L322)<br>`func StatsFor(ch *db.Character, e EquipmentStats) CharacterStats` | See the source definition and the subsystem ownership contract. |
-| [`recoverBaseSitting`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L369)<br>`const recoverBaseSitting = 28` | InitEquipment's base recovery: 28 per pool sitting, 4 standing, 0 in combat. |
-| [`recoverBaseStanding`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L370)<br>`const recoverBaseStanding = 4` | InitEquipment's base recovery: 28 per pool sitting, 4 standing, 0 in combat. |
-| [`recoveryAmount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L373)<br>`func recoveryAmount(value, maxValue uint32, special uint8) uint32` | See the source definition and the subsystem ownership contract. |
-| [`charID`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L380)<br>`func charID(ch *db.Character) uint32` | See the source definition and the subsystem ownership contract. |
-| [`charName`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L387)<br>`func charName(ch *db.Character) string` | See the source definition and the subsystem ownership contract. |
-| [`charPos`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L394)<br>`func charPos(ch *db.Character) (float32, float32, float32)` | See the source definition and the subsystem ownership contract. |
-| [`buildCharacterDetails`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L406)<br>`func buildCharacterDetails(ch *db.Character, s *CharacterStats) []byte` | buildCharacterDetails (0x0105), per the client's reader (0x0058dbd0): stat point, skill point (u16), max HP, MP, SP (u32), direction (u16), then eleven u32 and the 25-byte guild name. The three exp fields are the cumulative exp at the level's start, the total for the next level and the current total; their order is not yet confirmed in game. |
-| [`buildAdditionalStats`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L446)<br>`func buildAdditionalStats(s *CharacterStats) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildStatsReset`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L455)<br>`func buildStatsReset(statPoint, str, rec, intel, wis, dex, luc uint16) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildCurrentHitpoints`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L464)<br>`func buildCurrentHitpoints(s *CharacterStats) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildMaxHPMPSP`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L472)<br>`func buildMaxHPMPSP(ch *db.Character, s *CharacterStats) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildMaxEnergy`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L482)<br>`func buildMaxEnergy(ch *db.Character, hitpointType uint8, value uint32) []byte` | buildMaxEnergy (0x050B): hitpointType 0 hp, 1 sp, 2 mp. |
-| [`buildCharacterEnteredMap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L491)<br>`func buildCharacterEnteredMap(ch *db.Character, isAdmin, firstLoad bool) []byte` | buildCharacterEnteredMap: marker 0 already present, 1 own first load, 2 admin. |
-| [`buildCharacterEnteredMapGuild`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L495)<br>`func buildCharacterEnteredMapGuild(ch *db.Character, isAdmin, firstLoad bool, guildID uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildCharacterMapPosition`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L515)<br>`func buildCharacterMapPosition(ch *db.Character) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildCharacterMove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L530)<br>`func buildCharacterMove(ch *db.Character, motion uint8, direction uint16) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildCharacterMotion`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L542)<br>`func buildCharacterMotion(characterID uint32, motion uint8) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildLeaveWorldAck`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L549)<br>`func buildLeaveWorldAck(characterID uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`equippedItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L555)<br>`func equippedItem(items []db.Item, slot uint8) *db.Item` | See the source definition and the subsystem ownership contract. |
-| [`enchantLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L564)<br>`func enchantLevel(it *db.Item) uint8` | See the source definition and the subsystem ownership contract. |
-| [`buildCharacterEquipment`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L571)<br>`func buildCharacterEquipment(ch *db.Character, items []db.Item, slot uint8) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildChangeAppearance`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L593)<br>`func buildChangeAppearance(characterID uint32, hair, face, height, sex uint8) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildCharacterShape`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L601)<br>`func buildCharacterShape(ch *db.Character, faction uint8, items []db.Item, motion uint8) []byte` | buildCharacterShape (0x0303). The persistent motion is 1 only for sitting. |
-| [`buildCharacterShapeGuild`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L605)<br>`func buildCharacterShapeGuild(ch *db.Character, faction uint8, items []db.Item, motion uint8, guildName string) []byte` | See the source definition and the subsystem ownership contract. |
-| [`statPackets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L638)<br>`func statPackets(ch *db.Character, s *CharacterStats) []labeled` | See the source definition and the subsystem ownership contract. |
-| [`buildEmptyCharacterListSlot`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L649)<br>`func buildEmptyCharacterListSlot(slot uint8) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildCharacterListSlot`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L656)<br>`func buildCharacterListSlot(ch *db.Character, items []db.Item) []byte` | See the source definition and the subsystem ownership contract. |
+| [`CategoryMods`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L111)<br>`type CategoryMods` | CategoryMods are SetSkillAbility's per-category additions. |
+| [`itemElement`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L115)<br>`func itemElement(it *db.Item, d *db.ItemDef) uint8` | itemElement applies GX precedence: intrinsic element, otherwise the first elemental lapis in socket order. Later elemental lapis do not add an affinity. |
+| [`activeLapis`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L134)<br>`func activeLapis(it *db.Item, definition *db.ItemDef) [6]*db.ItemDef` | activeLapis keeps all non-elemental lapis but excludes every inactive elemental lapis from stats, recovery, speed and triggered-item effects. |
+| [`gemItemType`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L157)<br>`const gemItemType = 30` | See the source definition and the subsystem ownership contract. |
+| [`specialRecoverGem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L160)<br>`const specialRecoverGem = 16` | specialRecoverGem is the gem Special that turns its pools into recovery. |
+| [`IsWeaponItemType`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L163)<br>`func IsWeaponItemType(t uint8) bool` | IsWeaponItemType: Type 1-15 and 45-65. |
+| [`IsArmorItemType`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L166)<br>`func IsArmorItemType(t uint8) bool` | IsArmorItemType: Type 16-21, 31-36 and 66-92. |
+| [`CraftStats`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L172)<br>`type CraftStats` | CraftStats is the decoded 20-digit Craftname: str dex rec int wis luc hp/100 mp/100 sp/100 enchant, two digits each. |
+| [`ParseCraftName`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L178)<br>`func ParseCraftName(name string) (CraftStats, bool)` | See the source definition and the subsystem ownership contract. |
+| [`pos16`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L195)<br>`func pos16(v int16) uint32` | See the source definition and the subsystem ownership contract. |
+| [`isAccessoryType`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L197)<br>`func isAccessoryType(t uint8) bool` | See the source definition and the subsystem ownership contract. |
+| [`addItemDef`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L200)<br>`func (e *EquipmentStats) addItemDef(itemType uint8, d *db.ItemDef)` | addItemDef adds full item effects; legacy stored quality never reduces stats. |
+| [`realType`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L222)<br>`func realType(t uint8) uint8` | realType is GetItemRType (0x004bdad0): item types grouped by family. |
+| [`GetEquipmentStats`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L225)<br>`func GetEquipmentStats(items []db.Item) EquipmentStats` | GetEquipmentStats sums every bag-0 item, its gems and craft bonuses. |
+| [`CharacterStats`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L289)<br>`type CharacterStats` | CharacterStats derives maximum pools from stats/equipment. Current pools are absolute durable values; bonuses must never be re-added on every read. |
+| [`StatsFor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L325)<br>`func StatsFor(ch *db.Character, e EquipmentStats) CharacterStats` | See the source definition and the subsystem ownership contract. |
+| [`recoverBaseSitting`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L372)<br>`const recoverBaseSitting = 28` | InitEquipment's base recovery: 28 per pool sitting, 4 standing, 0 in combat. |
+| [`recoverBaseStanding`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L373)<br>`const recoverBaseStanding = 4` | InitEquipment's base recovery: 28 per pool sitting, 4 standing, 0 in combat. |
+| [`recoveryAmount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L376)<br>`func recoveryAmount(value, maxValue uint32, special uint8) uint32` | See the source definition and the subsystem ownership contract. |
+| [`charID`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L383)<br>`func charID(ch *db.Character) uint32` | See the source definition and the subsystem ownership contract. |
+| [`charName`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L390)<br>`func charName(ch *db.Character) string` | See the source definition and the subsystem ownership contract. |
+| [`charPos`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L397)<br>`func charPos(ch *db.Character) (float32, float32, float32)` | See the source definition and the subsystem ownership contract. |
+| [`buildCharacterDetails`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L409)<br>`func buildCharacterDetails(ch *db.Character, s *CharacterStats) []byte` | buildCharacterDetails (0x0105), per the client's reader (0x0058dbd0): stat point, skill point (u16), max HP, MP, SP (u32), direction (u16), then eleven u32 and the 25-byte guild name. The three exp fields are the cumulative exp at the level's start, the total for the next level and the current total; their order is not yet confirmed in game. |
+| [`buildAdditionalStats`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L449)<br>`func buildAdditionalStats(s *CharacterStats) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildStatsReset`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L458)<br>`func buildStatsReset(statPoint, str, rec, intel, wis, dex, luc uint16) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildCurrentHitpoints`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L467)<br>`func buildCurrentHitpoints(s *CharacterStats) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildMaxHPMPSP`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L475)<br>`func buildMaxHPMPSP(ch *db.Character, s *CharacterStats) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildMaxEnergy`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L485)<br>`func buildMaxEnergy(ch *db.Character, hitpointType uint8, value uint32) []byte` | buildMaxEnergy (0x050B): hitpointType 0 hp, 1 sp, 2 mp. |
+| [`buildCharacterEnteredMap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L494)<br>`func buildCharacterEnteredMap(ch *db.Character, isAdmin, firstLoad bool) []byte` | buildCharacterEnteredMap: marker 0 already present, 1 own first load, 2 admin. |
+| [`buildCharacterEnteredMapGuild`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L498)<br>`func buildCharacterEnteredMapGuild(ch *db.Character, isAdmin, firstLoad bool, guildID uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildCharacterMapPosition`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L518)<br>`func buildCharacterMapPosition(ch *db.Character) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildCharacterMove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L533)<br>`func buildCharacterMove(ch *db.Character, motion uint8, direction uint16) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildCharacterMotion`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L545)<br>`func buildCharacterMotion(characterID uint32, motion uint8) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildLeaveWorldAck`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L552)<br>`func buildLeaveWorldAck(characterID uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`equippedItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L558)<br>`func equippedItem(items []db.Item, slot uint8) *db.Item` | See the source definition and the subsystem ownership contract. |
+| [`enchantLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L567)<br>`func enchantLevel(it *db.Item) uint8` | See the source definition and the subsystem ownership contract. |
+| [`buildCharacterEquipment`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L574)<br>`func buildCharacterEquipment(ch *db.Character, items []db.Item, slot uint8) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildChangeAppearance`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L596)<br>`func buildChangeAppearance(characterID uint32, hair, face, height, sex uint8) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildCharacterShape`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L604)<br>`func buildCharacterShape(ch *db.Character, faction uint8, items []db.Item, motion uint8) []byte` | buildCharacterShape (0x0303). The persistent motion is 1 only for sitting. |
+| [`buildCharacterShapeGuild`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L608)<br>`func buildCharacterShapeGuild(ch *db.Character, faction uint8, items []db.Item, motion uint8, guildName string) []byte` | See the source definition and the subsystem ownership contract. |
+| [`statPackets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L641)<br>`func statPackets(ch *db.Character, s *CharacterStats) []labeled` | See the source definition and the subsystem ownership contract. |
+| [`buildEmptyCharacterListSlot`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L652)<br>`func buildEmptyCharacterListSlot(slot uint8) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildCharacterListSlot`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L659)<br>`func buildCharacterListSlot(ch *db.Character, items []db.Item) []byte` | See the source definition and the subsystem ownership contract. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -150,6 +150,7 @@ type EquipmentStats struct {
 	KCGuardPct   [2]int32 // types 18-19: melee/ranged defense
 	SPCostCut    int32    // ability 13 / 14: percent off skill costs
 	MPCostCut    int32
+	CooldownCut  int32    // ability 19: seconds off every spell's reuse while active
 	Disabled     [3]int32 // abilities 32-34: no attacks of that category
 	WeaponType   uint8    // real type of the equipped weapon (0 none)
 	ShieldType   uint8    // real type of the equipped shield (0 none)
@@ -201,6 +202,8 @@ type CharacterStats struct {
 	Recover   [3][3]uint32
 	SPCostCut int32
 	MPCostCut int32
+	// CooldownCut is ability 19: seconds taken off every spell's reuse.
+	CooldownCut int32
 }
 ```
 
@@ -210,20 +213,22 @@ type CharacterStats struct {
 
 [server/internal/world/chat.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L1)
 
-Direct GX dependencies: `server/internal/db`, `server/internal/packet`.
+Direct GX dependencies: `internal/proto`, `server/internal/db`, `server/internal/packet`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`chatNormalRadius`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L14)<br>`const chatNormalRadius = 30` | Chat follows CUser::PacketChatE 0x00470490. Every channel takes a length byte (the text including its terminator): 0 or 1 is ignored, above 128 the connection is closed (0x004d43a0 with reason 9). PSendViewChat |
-| [`chatShoutRadius`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L15)<br>`const chatShoutRadius = 100` | Chat follows CUser::PacketChatE 0x00470490. Every channel takes a length byte (the text including its terminator): 0 or 1 is ignored, above 128 the connection is closed (0x004d43a0 with reason 9). PSendViewRange |
-| [`chatShoutDelay`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L16)<br>`const chatShoutDelay = 30 * time.Second` | Chat follows CUser::PacketChatE 0x00470490. Every channel takes a length byte (the text including its terminator): 0 or 1 is ignored, above 128 the connection is closed (0x004d43a0 with reason 9). |
-| [`chatMaxLength`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L17)<br>`const chatMaxLength = 0x80` | Chat follows CUser::PacketChatE 0x00470490. Every channel takes a length byte (the text including its terminator): 0 or 1 is ignored, above 128 the connection is closed (0x004d43a0 with reason 9). |
-| [`chatLength`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L22)<br>`func (s *Session) chatLength(p []byte, at int) bool` | chatLength validates the length byte at p[at]: ok false drops the message, and closes the connection when it is too long. |
-| [`handleChat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L37)<br>`func (s *Session) handleChat(op packet.Opcode, p []byte)` | See the source definition and the subsystem ownership contract. |
-| [`handlePublicChat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L56)<br>`func (s *Session) handlePublicChat(op packet.Opcode, message string)` | handlePublicChat delivers the normal, trade, shout and area channels. |
-| [`playersOfCountry`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L94)<br>`func playersOfCountry(country uint8) []*ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
-| [`handleWhisper`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L108)<br>`func (s *Session) handleWhisper(p []byte)` | handleWhisper (0x1102): target name[21] (20 characters), length, text. The target (by name, same country) gets direction 0 with the sender's name; the sender gets direction 1 with the target's name; otherwise 0x1106 result 1. |
-| [`buildWhisper`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L126)<br>`func buildWhisper(direction uint8, name, message string) []byte` | See the source definition and the subsystem ownership contract. |
+| [`chatNormalRadius`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L17)<br>`const chatNormalRadius = 30` | Chat follows CUser::PacketChatE 0x00470490. Every channel takes a length byte (the text including its terminator): 0 or 1 is ignored, above 128 the connection is closed (0x004d43a0 with reason 9). PSendViewChat |
+| [`chatShoutRadius`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L18)<br>`const chatShoutRadius = 100` | Chat follows CUser::PacketChatE 0x00470490. Every channel takes a length byte (the text including its terminator): 0 or 1 is ignored, above 128 the connection is closed (0x004d43a0 with reason 9). PSendViewRange |
+| [`chatShoutDelay`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L19)<br>`const chatShoutDelay = 30 * time.Second` | Chat follows CUser::PacketChatE 0x00470490. Every channel takes a length byte (the text including its terminator): 0 or 1 is ignored, above 128 the connection is closed (0x004d43a0 with reason 9). |
+| [`chatMaxLength`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L20)<br>`const chatMaxLength = 0x80` | Chat follows CUser::PacketChatE 0x00470490. Every channel takes a length byte (the text including its terminator): 0 or 1 is ignored, above 128 the connection is closed (0x004d43a0 with reason 9). |
+| [`chatLength`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L25)<br>`func (s *Session) chatLength(p []byte, at int) bool` | chatLength validates the length byte at p[at]: ok false drops the message, and closes the connection when it is too long. |
+| [`handleChat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L40)<br>`func (s *Session) handleChat(op packet.Opcode, p []byte)` | See the source definition and the subsystem ownership contract. |
+| [`handlePublicChat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L62)<br>`func (s *Session) handlePublicChat(op packet.Opcode, message string, items proto.ChatItems)` | handlePublicChat delivers the normal, trade, shout and area channels. |
+| [`playersOfCountry`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L100)<br>`func playersOfCountry(country uint8) []*ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
+| [`handleWhisper`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L114)<br>`func (s *Session) handleWhisper(p []byte)` | handleWhisper (0x1102): target name[21] (20 characters), length, text. The target (by name, same country) gets direction 0 with the sender's name; the sender gets direction 1 with the target's name; otherwise 0x1106 result 1. |
+| [`buildWhisper`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L136)<br>`func buildWhisper(direction uint8, name, message string) []byte` | See the source definition and the subsystem ownership contract. |
+| [`chatItemSnapshots`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L145)<br>`func (s *Session) chatItemSnapshots(p []byte, textOffset int) (items proto.ChatItems, ok bool)` | Build display data from server-owned inventory, never from chat text. |
+| [`chatWithItems`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L164)<br>`func chatWithItems(frame []byte, items proto.ChatItems) []byte` | See the source definition and the subsystem ownership contract. |
 
 ### cloak_fits.go
 
@@ -258,24 +263,22 @@ Direct GX dependencies: `internal/attackspeed`, `internal/skilltiming`, `server/
 | [`autoAttackSwing`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L66)<br>`func (s *Session) autoAttackSwing(target uint32) bool` | autoAttackSwing resolves one swing; false cancels the auto-attack. |
 | [`resolveMobDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L169)<br>`func (s *Session) resolveMobDamage(r *MobDamageResult) bool` | resolveMobDamage handles the aftermath of any damage to a mob: death, drops and exp, or an HP sync. Returns whether the mob is still alive. |
 | [`applyIncomingMobDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L188)<br>`func (s *Session) applyIncomingMobDamage(d pendingDamage) bool` | applyIncomingMobDamage applies one queued mob attack; true when it killed. Slot attacks with a skill (Attacktype = a level-100 Skills row) go through CMob::AttackUser(skill); others are CMob::Attack. |
-| [`applyMobSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L263)<br>`func (s *Session) applyMobSkill(d pendingDamage, md *db.MobDef, mc *mobCombat, sk *db.SkillDef, stats *CharacterStats) bool` | applyMobSkill is a mob skill on this player: 0x060D on the selected target, 0x060B on area or repeated hits, 0x060C for a drain (the mob heals), then 0x060E for the skill's AddDamage. |
-| [`buildMobSkillPacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L348)<br>`func buildMobSkillPacket(op packet.Opcode, result uint8, mobID, target uint32, sk *db.SkillDef, damage [3]uint16, healed *[3]uint16, attackSlot ...uint8) []byte` | buildMobSkillPacket: result, mob id, target id, a byte the client reads before the skill id (0x060B/0x060C only), skill id, level, HP/SP/MP damage and, for 0x060C, the healed HP/SP/MP. |
-| [`takeMobDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L374)<br>`func (s *Session) takeMobDamage(d pendingDamage, damage uint32, stats *CharacterStats) bool` | takeMobDamage lowers the character's HP; true when it died. |
-| [`afterMobDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L397)<br>`func (s *Session) afterMobDamage(d pendingDamage, killed bool)` | See the source definition and the subsystem ownership contract. |
-| [`persist`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L421)<br>`func (s *Session) persist()` | persist saves the active character (usp_Save_Char_Info_E) and refreshes the shared snapshot. |
-| [`LevelCap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L443)<br>`const LevelCap = 60` | LevelCap is the last level in StatusDefs and ExpDefs. |
-| [`levelCap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L446)<br>`func levelCap(ch *db.Character) uint16` | levelCap is award_experience's: easy mode stops at 30. |
-| [`applyExpGain`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L457)<br>`func applyExpGain(ch *db.Character, gained uint32) (levels uint16)` | applyExpGain adds exp. Chars.Exp is the cumulative total and ExpDefs gives, per level and growth mode, the total needed to reach the next level, as in the original server. A level-up refreshes the base pools from StatusDefs and heals fully. |
-| [`expBounds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L486)<br>`func expBounds(ch *db.Character) (prev, next uint32)` | expBounds are the cumulative exp at the start of the character's level and the total needed for the next one (ExpDefs). |
-| [`rewardKill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L499)<br>`func rewardKill(killer *ConnectedPlayer, killerID uint32, mapID uint16, m *MapMob, log logPrinter)` | rewardKill hands out a kill's loot and exp: drops on the ground, gold split across the party (or dropped for a solo killer) and each share of exp queued to its recipient's session. An offline DoT caster gets the solo exp straight in the database. |
-| [`experienceMode`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L546)<br>`func (s *Session) experienceMode() int` | expScale is award_experience's modifiers: x1.5 with exp doubling (ability 35), +0.2 with any charm (abilities 40-42). |
-| [`expScale`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L565)<br>`func (s *Session) expScale(gained uint32) uint32` | See the source definition and the subsystem ownership contract. |
-| [`awardExp`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L568)<br>`func (s *Session) awardExp(gained uint32, modifiers bool)` | awardExp applies an exp reward to the session's character. |
-| [`notifyExpGain`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L586)<br>`func (s *Session) notifyExpGain(gained uint32, levels uint16)` | See the source definition and the subsystem ownership contract. |
-| [`buildExpGain`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L607)<br>`func buildExpGain(amount uint32) []byte` | buildExpGain (0x0207): exp gained and a second word the original sends as 0. |
-| [`buildLevelUp`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L616)<br>`func buildLevelUp(op packet.Opcode, ch *db.Character) []byte` | buildLevelUp (0x0508 self / 0x051E others): character id, level, stat points, skill points, exp at the level's start and for the next level. |
-| [`grantOfflineKillExp`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L629)<br>`func grantOfflineKillExp(characterID uint32, mobID, mobLevel uint16, mobExp uint32, log logPrinter)` | grantOfflineKillExp credits a DoT kill to a caster who went offline. |
-| [`logPrinter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L643)<br>`type logPrinter` | See the source definition and the subsystem ownership contract. |
+| [`applyMobSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L264)<br>`func (s *Session) applyMobSkill(d pendingDamage, md *db.MobDef, mc *mobCombat, sk *db.SkillDef, stats *CharacterStats) bool` | applyMobSkill is a mob skill on this player: 0x060D on the selected target, 0x060B on area or repeated hits, 0x060C for a drain (the mob heals), then 0x060E for the skill's AddDamage. |
+| [`buildMobSkillPacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L353)<br>`func buildMobSkillPacket(op packet.Opcode, result uint8, mobID, target uint32, sk *db.SkillDef, damage [3]uint16, healed *[3]uint16, attackSlot ...uint8) []byte` | buildMobSkillPacket: result, mob id, target id, a byte the client reads before the skill id (0x060B/0x060C only), skill id, level, HP/SP/MP damage and, for 0x060C, the healed HP/SP/MP. |
+| [`takeMobDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L379)<br>`func (s *Session) takeMobDamage(d pendingDamage, damage uint32, stats *CharacterStats) bool` | takeMobDamage lowers the character's HP; true when it died. |
+| [`afterMobDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L407)<br>`func (s *Session) afterMobDamage(d pendingDamage, killed bool)` | See the source definition and the subsystem ownership contract. |
+| [`persist`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L431)<br>`func (s *Session) persist()` | persist saves the active character (usp_Save_Char_Info_E) and refreshes the shared snapshot. |
+| [`applyExpGain`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L453)<br>`func applyExpGain(ch *db.Character, gained uint32) (levels uint16, credited uint32)` | applyExpGain returns the levels gained and experience actually credited. |
+| [`expBounds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L473)<br>`func expBounds(ch *db.Character) (prev, next uint32)` | expBounds returns the cumulative thresholds used by the character's bar. |
+| [`rewardKill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L486)<br>`func rewardKill(killer *ConnectedPlayer, killerID uint32, mapID uint16, m *MapMob, log logPrinter)` | rewardKill hands out a kill's loot and exp: drops on the ground, gold split across the party (or dropped for a solo killer) and each share of exp queued to its recipient's session. An offline DoT caster gets the solo exp straight in the database. |
+| [`experienceMode`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L533)<br>`func (s *Session) experienceMode() int` | expScale is award_experience's modifiers: x1.5 with exp doubling (ability 35), +0.2 with any charm (abilities 40-42). |
+| [`expScale`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L552)<br>`func (s *Session) expScale(gained uint32) uint32` | See the source definition and the subsystem ownership contract. |
+| [`awardExp`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L555)<br>`func (s *Session) awardExp(gained uint32, modifiers bool)` | awardExp applies an exp reward to the session's character. |
+| [`notifyExpGain`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L576)<br>`func (s *Session) notifyExpGain(gained uint32, levels uint16)` | See the source definition and the subsystem ownership contract. |
+| [`buildExpGain`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L598)<br>`func buildExpGain(amount uint32) []byte` | buildExpGain (0x0207): exp gained and a second word the original sends as 0. |
+| [`buildLevelUp`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L607)<br>`func buildLevelUp(op packet.Opcode, ch *db.Character) []byte` | buildLevelUp (0x0508 self / 0x051E others): character id, level, stat points, skill points, exp at the level's start and for the next level. |
+| [`grantOfflineKillExp`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L620)<br>`func grantOfflineKillExp(characterID uint32, mobID, mobLevel uint16, mobExp uint32, log logPrinter)` | grantOfflineKillExp credits a DoT kill to a caster who went offline. |
+| [`logPrinter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L637)<br>`type logPrinter` | See the source definition and the subsystem ownership contract. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -340,22 +343,22 @@ Direct GX dependencies: `internal/element`, `server/internal/db`.
 | [`truncInt`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L31)<br>`func truncInt(v float64) int32` | truncInt is the original FISTP truncation (INT_MIN on overflow). |
 | [`clampInt`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L39)<br>`func clampInt(v, lo, hi int32) int32` | See the source definition and the subsystem ownership contract. |
 | [`setAttack`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L43)<br>`func setAttack(s *CharacterStats, e EquipmentStats)` | setAttack is CUser::SetAttack (0x00454280) on top of the equipment and the skill/passive additions per category. |
-| [`mobCombat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L81)<br>`type mobCombat` | mobCombat is a mob's derived combat values (rebuild_mob_attack). |
-| [`mobCombatFor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L95)<br>`func mobCombatFor(d *db.MobDef) mobCombat` | See the source definition and the subsystem ownership contract. |
-| [`magicResisted`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L115)<br>`func magicResisted(attLevel, defLevel, defEvasion, attDex, defDex, attAccuracy int32) bool` | magicResisted is the magic branch shared by both directions: a miss when the roll is under the level/dex resistance chance (1..90). The stat term reads WIS on both sides (CUser +0x122c, stMOBInfo +0x3a). |
-| [`playerHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L126)<br>`func playerHits(s *CharacterStats, m *mobCombat, kind int) bool` | playerHits is CUser::AttackSuccess for a normal attack on a mob. |
-| [`closeRangeDistance`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L141)<br>`const closeRangeDistance = 3.0` | closeRangePenalty is the bow rule in CUser::AttackDamage: a ranged hit within 3 units does 70%, unless a cross-road passive (detail 9) is learned. |
-| [`weaponDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L146)<br>`func weaponDamage(s *CharacterStats, m *mobCombat, kind int, damage *[3]int32, element, defElement uint8, closeRanged bool) bool` | weaponDamage is the weapon branch of CUser::AttackDamage (0x0044d540) against a mob. damage[0] seeds the attack (skill modes 1 and 2); element is the attacking element and defElement the mob's (0 for detail 24). |
-| [`playerDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L189)<br>`func playerDamage(s *CharacterStats, m *mobCombat, kind int, element uint8, closeRanged bool) (int32, bool)` | playerDamage is CUser::AttackDamage for a normal attack. Returns the HP damage and whether it crit. |
-| [`skillTarget`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L196)<br>`type skillTarget` | skillTarget is what a skill's damage modes read from the mob. |
-| [`playerSkillDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L206)<br>`func playerSkillDamage(s *CharacterStats, m *mobCombat, def *db.SkillDef, t skillTarget, caster [3]uint32, closeRanged bool) ([3]int32, bool)` | playerSkillDamage is CUser::AttackDamage with a skill: DamageType 0 is the raw DamageHP/SP/MP, 1 adds them to the weapon attack, 2 multiplies the weapon damage by them, 3 multiplies the caster's own HP/SP/MP, 4 and 5 are a percentage of the mob's maximum or current HP/MP/SP. The element is the skill's AttrType when set; detail 24 ignores the mob's element. |
-| [`playerSkillHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L271)<br>`func playerSkillHits(s *CharacterStats, m *mobCombat, md *db.MobDef, def *db.SkillDef) bool` | playerSkillHits is CUser::AttackSuccess with a skill: mobs resist a skill's StateType or its ID outright; SuccessType 1-3 roll SuccessValue (2 and 3 add LUC or WIS against the mob's, as an integer ratio); otherwise the normal hit chance of the skill's category applies. |
-| [`damageLimits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L298)<br>`func damageLimits(v int32) int32` | See the source definition and the subsystem ownership contract. |
-| [`mobHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L307)<br>`func mobHits(m *mobCombat, s *CharacterStats, kind int) bool` | mobHits is CMob::AttackSuccess against a player. |
-| [`mobDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L323)<br>`func mobDamage(m *mobCombat, a *db.MobAttack, s *CharacterStats) (int32, bool)` | mobDamage is CMob::AttackDamage (0x004a2920) for a normal attack: the slot's Attack + rand(Attackplus) on top of the category attack, element row 0 against the player's armour element. |
-| [`mobWeaponDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L331)<br>`func mobWeaponDamage(m *mobCombat, kind int, attack float32, plus uint16, element, defElement uint8, s *CharacterStats, damage *[3]int32) bool` | mobWeaponDamage is the shared weapon branch of CMob::AttackDamage. |
-| [`mobSkillDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L372)<br>`func mobSkillDamage(m *mobCombat, md *db.MobDef, def *db.SkillDef, s *CharacterStats, mobHP uint32) ([3]int32, bool)` | mobSkillDamage is CMob::AttackDamage (0x004a3070) with a mob skill (Skills rows of level 100): the same DamageType modes as the player's, with the mob's own resources for mode 3 and the player's pools for 4 and 5. The weapon branch uses attack slot 1's Attack/Attackplus and element (the skill's AttrType when set). |
-| [`mobSkillHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L436)<br>`func mobSkillHits(m *mobCombat, md *db.MobDef, def *db.SkillDef, s *CharacterStats) bool` | mobSkillHits is CMob::AttackSuccess with a skill: SuccessType 1-3 roll SuccessValue, otherwise the category's normal chance. |
+| [`mobCombat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L82)<br>`type mobCombat` | mobCombat is a mob's derived combat values (rebuild_mob_attack). |
+| [`mobCombatFor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L96)<br>`func mobCombatFor(d *db.MobDef) mobCombat` | See the source definition and the subsystem ownership contract. |
+| [`magicResisted`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L116)<br>`func magicResisted(attLevel, defLevel, defEvasion, attDex, defDex, attAccuracy int32) bool` | magicResisted is the magic branch shared by both directions: a miss when the roll is under the level/dex resistance chance (1..90). The stat term reads WIS on both sides (CUser +0x122c, stMOBInfo +0x3a). |
+| [`playerHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L127)<br>`func playerHits(s *CharacterStats, m *mobCombat, kind int) bool` | playerHits is CUser::AttackSuccess for a normal attack on a mob. |
+| [`closeRangeDistance`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L142)<br>`const closeRangeDistance = 3.0` | closeRangePenalty is the bow rule in CUser::AttackDamage: a ranged hit within 3 units does 70%, unless a cross-road passive (detail 9) is learned. |
+| [`weaponDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L147)<br>`func weaponDamage(s *CharacterStats, m *mobCombat, kind int, damage *[3]int32, element, defElement uint8, closeRanged bool) bool` | weaponDamage is the weapon branch of CUser::AttackDamage (0x0044d540) against a mob. damage[0] seeds the attack (skill modes 1 and 2); element is the attacking element and defElement the mob's (0 for detail 24). |
+| [`playerDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L190)<br>`func playerDamage(s *CharacterStats, m *mobCombat, kind int, element uint8, closeRanged bool) (int32, bool)` | playerDamage is CUser::AttackDamage for a normal attack. Returns the HP damage and whether it crit. |
+| [`skillTarget`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L197)<br>`type skillTarget` | skillTarget is what a skill's damage modes read from the mob. |
+| [`playerSkillDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L207)<br>`func playerSkillDamage(s *CharacterStats, m *mobCombat, def *db.SkillDef, t skillTarget, caster [3]uint32, closeRanged bool) ([3]int32, bool)` | playerSkillDamage is CUser::AttackDamage with a skill: DamageType 0 is the raw DamageHP/SP/MP, 1 adds them to the weapon attack, 2 multiplies the weapon damage by them, 3 multiplies the caster's own HP/SP/MP, 4 and 5 are a percentage of the mob's maximum or current HP/MP/SP. The element is the skill's AttrType when set; detail 24 ignores the mob's element. |
+| [`playerSkillHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L272)<br>`func playerSkillHits(s *CharacterStats, m *mobCombat, md *db.MobDef, def *db.SkillDef) bool` | playerSkillHits is CUser::AttackSuccess with a skill: mobs resist a skill's StateType or its ID outright; SuccessType 1-3 roll SuccessValue (2 and 3 add LUC or WIS against the mob's, as an integer ratio); otherwise the normal hit chance of the skill's category applies. |
+| [`damageLimits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L299)<br>`func damageLimits(v int32) int32` | See the source definition and the subsystem ownership contract. |
+| [`mobHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L308)<br>`func mobHits(m *mobCombat, s *CharacterStats, kind int) bool` | mobHits is CMob::AttackSuccess against a player. |
+| [`mobDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L324)<br>`func mobDamage(m *mobCombat, a *db.MobAttack, s *CharacterStats) (int32, bool)` | mobDamage is CMob::AttackDamage (0x004a2920) for a normal attack: the slot's Attack + rand(Attackplus) on top of the category attack, element row 0 against the player's armour element. |
+| [`mobWeaponDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L332)<br>`func mobWeaponDamage(m *mobCombat, kind int, attack float32, plus uint16, element, defElement uint8, s *CharacterStats, damage *[3]int32) bool` | mobWeaponDamage is the shared weapon branch of CMob::AttackDamage. |
+| [`mobSkillDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L373)<br>`func mobSkillDamage(m *mobCombat, md *db.MobDef, def *db.SkillDef, s *CharacterStats, mobHP uint32) ([3]int32, bool)` | mobSkillDamage is CMob::AttackDamage (0x004a3070) with a mob skill (Skills rows of level 100): the same DamageType modes as the player's, with the mob's own resources for mode 3 and the player's pools for 4 and 5. The weapon branch uses attack slot 1's Attack/Attackplus and element (the skill's AttrType when set). |
+| [`mobSkillHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combatformula.go#L437)<br>`func mobSkillHits(m *mobCombat, md *db.MobDef, def *db.SkillDef, s *CharacterStats) bool` | mobSkillHits is CMob::AttackSuccess with a skill: SuccessType 1-3 roll SuccessValue, otherwise the category's normal chance. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -384,6 +387,21 @@ type skillTarget struct {
 
 </details>
 
+### cooldown_reduction.go
+
+[server/internal/world/cooldown_reduction.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/cooldown_reduction.go#L1)
+
+Direct GX dependencies: `internal/proto`, `server/internal/db`, `server/internal/packet`.
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`abilityCooldownCut`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/cooldown_reduction.go#L12)<br>`const abilityCooldownCut = 19` | See the source definition and the subsystem ownership contract. |
+| [`cooldownCut`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/cooldown_reduction.go#L26)<br>`func (s *Session) cooldownCut() uint16` | cooldownCut is the seconds currently taken off spell reuse. |
+| [`sendSkillCooldown`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/cooldown_reduction.go#L33)<br>`func (s *Session) sendSkillCooldown(skillID, remaining, total uint16)` | sendSkillCooldown tells the client a skill's timer: remaining seconds and the full-bar total (0 keeps the one it has). |
+| [`effectCooldownCut`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/cooldown_reduction.go#L42)<br>`func effectCooldownCut(b *ActiveBuff) int32` | effectCooldownCut is the reduction a newly applied effect carries. |
+| [`reduceCooldowns`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/cooldown_reduction.go#L53)<br>`func (s *Session) reduceCooldowns(now time.Time, seconds int32)` | reduceCooldowns takes seconds off every running spell reuse right now. |
+| [`learnedDef`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/cooldown_reduction.go#L82)<br>`func (s *Session) learnedDef(id uint16) *db.SkillDef` | learnedDef is the definition of a learned skill at its learned level. |
+
 ### crafting.go
 
 [server/internal/world/crafting.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L1)
@@ -400,28 +418,59 @@ Direct GX dependencies: `internal/forgecost`, `server/internal/db`, `server/inte
 | [`craftPairs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L31)<br>`func craftPairs(c CraftStats) [10]uint32` | See the source definition and the subsystem ownership contract. |
 | [`buildEnchantResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L37)<br>`func buildEnchantResult(result, lBag, lSlot uint8, lCount uint16, mBag, mSlot uint8, mCount uint16, iBag, iSlot uint8, money uint32, craft string) []byte` | See the source definition and the subsystem ownership contract. |
 | [`lapisiaMoney`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L50)<br>`func lapisiaMoney(reqIg uint8) uint32` | lapisiaMoney is GetGemMoneyByGrade (0x0045f6e0) by the lapisia's ReqIg. |
-| [`lapisiaFits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L56)<br>`func lapisiaFits(lap *db.ItemDef, rt uint8) bool` | lapisiaFits is CUser::EnableLapisianAdd's target check: real type 24 always; otherwise the lapisia's own fields name what it enchants (ReqLevel weapons, Country type 16, the six job flags types 17-22, Grow 23, ReqStr 25). |
-| [`handleEnchantAdd`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L80)<br>`func (s *Session) handleEnchantAdd(p []byte)` | handleEnchantAdd (0x0805) is CUser::ItemLapisianAdd (0x0045fb20): lapisia bag/slot, material bag/slot, material count, item bag/slot. The item (count 1, Server set) needs its ReqLuc as material; below the configured cap, ReqIg selects the gold cost and the configured rate determines success independently of material quantity. Either way the lapisia and the material count are used up; equipment is preserved. |
-| [`planEnchantAdd`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L81)<br>`func (s *Session) planEnchantAdd(p []byte)` | See the source definition and the subsystem ownership contract. |
-| [`adjustCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L173)<br>`func (s *Session) adjustCount(uid int64, count uint16)` | adjustCount sets an item's count by UID (deleting at zero) and persists. |
-| [`buildGemAddResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L189)<br>`func buildGemAddResult(result, gBag, gSlot uint8, gCount uint16, iBag, iSlot, pos, gemID uint8, money uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`maxPools`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L200)<br>`func (s *Session) maxPools() [3]uint32` | maxPools returns the effective max HP/SP/MP (0x050B order 0, 1, 2). |
-| [`sendChangedPools`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L207)<br>`func (s *Session) sendChangedPools(before [3]uint32, why string)` | sendChangedPools sends 0x050B only for pools that changed; a full stat resend crashes the client after item mutations. |
-| [`gemFits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L220)<br>`func gemFits(item *db.Item, target, gemDef *db.ItemDef) bool` | gemFits is CItem::EnableGem (0x004ba050): the item's Slot is a capacity each linked gem uses its own Slot of; the same gem twice is refused. |
-| [`findSpecialItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L239)<br>`func (s *Session) findSpecialItem(special uint8) int` | findSpecialItem finds a usable item of real type 26 with the given Special in the bags (CUser::FindItemGemAddItemProtect looks for '9', the Lucky Charm). |
-| [`specialGemSuccessUp`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L253)<br>`const specialGemSuccessUp = 36` | additive percentage-point bonus |
-| [`specialGemExtract`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L254)<br>`const specialGemExtract = 58` | direct extraction success percentage |
-| [`specialGemProtect`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L255)<br>`const specialGemProtect = 57` | legacy Lucky Charm ID; no longer needed/consumed |
-| [`handleGemAdd`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L265)<br>`func (s *Session) handleGemAdd(p []byte)` | handleGemAdd (0x0801) is CUser::ItemGemAdd (0x00461310): gem bag/slot, item bag/slot, optional hammer bag/slot. The item (count 1) must take the gem (the lapisia-style target fields and EnableGem's capacity); the gem's GetGemMoneyByGrade is paid; base chance is 289 - 8 x ReqIg plus blessing (at least 1), plus hammer ReqVg percentage points, up to 100%. The gem is always used up. GX preserves the equipment on every failure; legacy ReqVg destruction flags and Lucky Charms do not affect linking. |
-| [`planGemAdd`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L266)<br>`func (s *Session) planGemAdd(p []byte)` | See the source definition and the subsystem ownership contract. |
-| [`handleGemRemove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L364)<br>`func (s *Session) handleGemRemove(p []byte)` | handleGemRemove extracts one selected socket with an extraction hammer. Obsolete requests without a hammer are rejected without consuming anything. |
-| [`planGemRemove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L365)<br>`func (s *Session) planGemRemove(p []byte)` | See the source definition and the subsystem ownership contract. |
-| [`jewelryItemTypes`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L472)<br>`var jewelryItemTypes` | See the source definition and the subsystem ownership contract. |
-| [`rollsStatsOnly`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L476)<br>`func rollsStatsOnly(t uint8) bool` | rollsStatsOnly is CItem::ReGenerationCraftExpansion's split: weapons (real types 1-15) and real types 22, 23 and 25 roll the six stats only. |
-| [`rollCraftName`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L483)<br>`func rollCraftName(count, maxValue uint8, statsOnly bool, previous string) string` | rollCraftName picks `count` distinct stats (6 for weapons/jewelry, 9 otherwise) at 1..maxValue each, keeping the enchant level. |
-| [`buildComposeResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L498)<br>`func buildComposeResult(result, bag, slot uint8, craft string) []byte` | See the source definition and the subsystem ownership contract. |
-| [`handleItemCompose`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L507)<br>`func (s *Session) handleItemCompose(p []byte)` | handleItemCompose: rune bag/slot, item bag/slot. Items.ReqWis is the max roll and Items.Server the number of rolled stats. |
-| [`planItemCompose`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L508)<br>`func (s *Session) planItemCompose(p []byte)` | See the source definition and the subsystem ownership contract. |
+| [`lapisiaFits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L55)<br>`func lapisiaFits(lap *db.ItemDef, rt uint8) bool` | lapisiaFits checks the target families selected by the lapisia fields (ReqLevel weapons, Country type 16, the six job flags types 17-22, Grow 23, ReqStr 25). |
+| [`handleEnchantAdd`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L77)<br>`func (s *Session) handleEnchantAdd(p []byte)` | handleEnchantAdd (0x0805) is CUser::ItemLapisianAdd (0x0045fb20): lapisia bag/slot, material bag/slot, material count, item bag/slot. The item (count 1, Server set) needs its ReqLuc as material; below the configured cap, ReqIg selects the gold cost and the configured rate determines success independently of material quantity. Either way the lapisia and the material count are used up; equipment is preserved. |
+| [`planEnchantAdd`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L78)<br>`func (s *Session) planEnchantAdd(p []byte)` | See the source definition and the subsystem ownership contract. |
+| [`adjustCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L170)<br>`func (s *Session) adjustCount(uid int64, count uint16)` | adjustCount sets an item's count by UID (deleting at zero) and persists. |
+| [`buildGemAddResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L186)<br>`func buildGemAddResult(result, gBag, gSlot uint8, gCount uint16, iBag, iSlot, pos, gemID uint8, money uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`maxPools`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L197)<br>`func (s *Session) maxPools() [3]uint32` | maxPools returns the effective max HP/SP/MP (0x050B order 0, 1, 2). |
+| [`sendChangedPools`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L204)<br>`func (s *Session) sendChangedPools(before [3]uint32, why string)` | sendChangedPools sends 0x050B only for pools that changed; a full stat resend crashes the client after item mutations. |
+| [`gemFits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L217)<br>`func gemFits(item *db.Item, target, gemDef *db.ItemDef) bool` | gemFits is CItem::EnableGem (0x004ba050): the item's Slot is a capacity each linked gem uses its own Slot of; the same gem twice is refused. |
+| [`findSpecialItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L236)<br>`func (s *Session) findSpecialItem(special uint8) int` | findSpecialItem finds a usable item of real type 26 with the given Special in the bags (CUser::FindItemGemAddItemProtect looks for '9', the Lucky Charm). |
+| [`specialGemSuccessUp`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L250)<br>`const specialGemSuccessUp = 36` | additive percentage-point bonus |
+| [`specialGemExtract`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L251)<br>`const specialGemExtract = 58` | direct extraction success percentage |
+| [`specialGemProtect`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L252)<br>`const specialGemProtect = 57` | legacy Lucky Charm ID; no longer needed/consumed |
+| [`handleGemAdd`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L262)<br>`func (s *Session) handleGemAdd(p []byte)` | handleGemAdd (0x0801) is CUser::ItemGemAdd (0x00461310): gem bag/slot, item bag/slot, optional hammer bag/slot. The item (count 1) must take the gem (the lapisia-style target fields and EnableGem's capacity); the gem's GetGemMoneyByGrade is paid; base chance is 289 - 8 x ReqIg plus blessing (at least 1), plus hammer ReqVg percentage points, up to 100%. The gem is always used up. GX preserves the equipment on every failure; legacy ReqVg destruction flags and Lucky Charms do not affect linking. |
+| [`planGemAdd`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L263)<br>`func (s *Session) planGemAdd(p []byte)` | See the source definition and the subsystem ownership contract. |
+| [`handleGemRemove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L361)<br>`func (s *Session) handleGemRemove(p []byte)` | handleGemRemove extracts one selected socket with an extraction hammer. Obsolete requests without a hammer are rejected without consuming anything. |
+| [`planGemRemove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L362)<br>`func (s *Session) planGemRemove(p []byte)` | See the source definition and the subsystem ownership contract. |
+| [`jewelryItemTypes`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L469)<br>`var jewelryItemTypes` | See the source definition and the subsystem ownership contract. |
+| [`rollsStatsOnly`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L473)<br>`func rollsStatsOnly(t uint8) bool` | rollsStatsOnly is CItem::ReGenerationCraftExpansion's split: weapons (real types 1-15) and real types 22, 23 and 25 roll the six stats only. |
+| [`rollCraftName`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L480)<br>`func rollCraftName(count, maxValue uint8, statsOnly bool, previous string) string` | rollCraftName picks `count` distinct stats (6 for weapons/jewelry, 9 otherwise) at 1..maxValue each, keeping the enchant level. |
+| [`buildComposeResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L495)<br>`func buildComposeResult(result, bag, slot uint8, craft string) []byte` | See the source definition and the subsystem ownership contract. |
+| [`handleItemCompose`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L504)<br>`func (s *Session) handleItemCompose(p []byte)` | handleItemCompose: rune bag/slot, item bag/slot. Items.ReqWis is the max roll and Items.Server the number of rolled stats. |
+| [`planItemCompose`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L505)<br>`func (s *Session) planItemCompose(p []byte)` | See the source definition and the subsystem ownership contract. |
+
+### degeneration.go
+
+[server/internal/world/degeneration.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/degeneration.go#L1)
+
+Direct GX dependencies: `internal/proto`, `server/internal/db`, `server/internal/packet`.
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`detailDegeneration`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/degeneration.go#L10)<br>`const detailDegeneration = 90` | debuff: a creature that cannot attack or cast and crawls |
+| [`degenerationSlow`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/degeneration.go#L12)<br>`const degenerationSlow = 4` | degenerationSlow takes the move tier to its lowest whatever buffs there are. |
+| [`degenerated`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/degeneration.go#L17)<br>`func (s *Session) degenerated() bool` | degenerated is Degeneration (TypeEffect 3, TypeDetail 90) on this user: the ChangeLevel of the skill names the monster it looks like (visual only). |
+| [`cannotAct`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/degeneration.go#L28)<br>`func (s *Session) cannotAct() bool` | cannotAct: stunned, asleep or transformed users cannot attack or use spells. They can still use consumables and change equipment, which do not ask this. |
+| [`transformedMob`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/degeneration.go#L32)<br>`func (s *Session) transformedMob() uint16` | transformedMob is the monster the active Degeneration makes this user look like (the skill's ChangeLevel when its ChangeType is 101), 0 when none. |
+| [`buildTransform`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/degeneration.go#L43)<br>`func buildTransform(user uint32, mob uint16) []byte` | See the source definition and the subsystem ownership contract. |
+| [`tickTransform`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/degeneration.go#L53)<br>`func (s *Session) tickTransform()` | tickTransform shows or ends the creature look: whoever sees this user and the user itself are told when it changes (a user entering a view gets it with its other state). |
+
+### detection.go
+
+[server/internal/world/detection.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/detection.go#L1)
+
+Direct GX dependencies: `server/internal/db`.
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`detailDetection`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/detection.go#L10)<br>`const detailDetection = 93` | buff: reveals the enemies hiding around the caster |
+| [`detectionTick`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/detection.go#L11)<br>`const detectionTick = time.Second` | how often the area is swept |
+| [`RevealStealth`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/detection.go#L15)<br>`func (p *ConnectedPlayer) RevealStealth()` | RevealStealth asks a user's session to end its stealth. |
+| [`takeReveal`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/detection.go#L21)<br>`func (p *ConnectedPlayer) takeReveal() bool` | See the source definition and the subsystem ownership contract. |
+| [`tickReveal`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/detection.go#L31)<br>`func (s *Session) tickReveal()` | tickReveal ends the stealth of a user an enemy's Detection has found (RemApplySkillHide): it is not hidden again until it casts Stealth again. |
+| [`tickDetection`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/detection.go#L43)<br>`func (s *Session) tickDetection(now time.Time)` | tickDetection is CUser::ChkFindHide, run by ChkKeepSkill for a Detection buff (TypeDetail 93): on every sweep each living enemy user within ApplyRange of the caster loses its stealth. The area is the caster's current position, so it follows the caster; allies, Game Masters who are concealed and users that are not hidden are untouched. The first sweep runs when the buff is applied. |
 
 ### dispatch.go
 
@@ -432,30 +481,29 @@ Direct GX dependencies: `internal/proto`, `server/internal/db`, `server/internal
 | Declaration | Responsibility / source comment |
 |---|---|
 | [`dispatch`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L12)<br>`func (s *Session) dispatch(op packet.Opcode, p []byte)` | dispatch is the protocol adapter. Application methods own validation and state changes; guarded storage operations own persistence and durability. |
-| [`phaseAllows`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L273)<br>`func (s *Session) phaseAllows(op packet.Opcode) bool` | Phase admission is enforced before reaching application handlers. Character management cannot replace an actor that is already registered in the world. |
-| [`economicOpcode`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L290)<br>`func economicOpcode(op packet.Opcode) bool` | See the source definition and the subsystem ownership contract. |
+| [`phaseAllows`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L288)<br>`func (s *Session) phaseAllows(op packet.Opcode) bool` | Phase admission is enforced before reaching application handlers. Character management cannot replace an actor that is already registered in the world. |
+| [`economicOpcode`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L305)<br>`func economicOpcode(op packet.Opcode) bool` | See the source definition and the subsystem ownership contract. |
 
 ### drops.go
 
 [server/internal/world/drops.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L1)
 
-Direct GX dependencies: `server/internal/db`, `server/internal/logx`.
+Direct GX dependencies: `internal/worlddrops`, `server/internal/db`, `server/internal/logx`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`chanceSucceeds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L23)<br>`func chanceSucceeds(percent uint32) bool` | See the source definition and the subsystem ownership contract. |
-| [`dropLimitIntervals`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L34)<br>`var dropLimitIntervals` | dropLimitIntervals are the original Drop selectors (ms per window). |
-| [`gradeEntry`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L36)<br>`type gradeEntry` | See the source definition and the subsystem ownership contract. |
-| [`sequenceGroup`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L45)<br>`type sequenceGroup` | See the source definition and the subsystem ownership contract. |
-| [`dropCatalog`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L50)<br>`var dropCatalog struct { 	mu        sync.Mutex 	grades    map[uint16][]*gradeEntry 	sequences []sequenceGroup }` | See the source definition and the subsystem ownership contract. |
-| [`isQuestItemType`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L56)<br>`func isQuestItemType(t uint8) bool` | See the source definition and the subsystem ownership contract. |
-| [`buildDropCatalog`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L60)<br>`func buildDropCatalog()` | buildDropCatalog groups items by grade, unrestricted items first, then those with a Server or Drop restriction, as CGameData's init does. |
-| [`loadSequenceItems`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L96)<br>`func loadSequenceItems(log *logx.Logger) error` | loadSequenceItems reads SequenceItemCreate.ini. |
-| [`pickGradeItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L122)<br>`func pickGradeItem(grade uint16) *db.ItemDef` | pickGradeItem is MobDropCatalog::select: a random item of the grade, dropped only if its time limit allows it. |
-| [`sequenceItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L147)<br>`func sequenceItem(level uint16, objectID uint32) *db.ItemDef` | sequenceItem is MobDropCatalog::sequence: a kill whose object id is a multiple of a group's SEQUENCE drops from that group's grade for the mob's level band. |
-| [`dropPosition`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L167)<br>`func dropPosition(x, z float32) (float32, float32)` | dropPosition is CMob::GetDropPosRand: within half a unit of the mob, with Y 0 (the server has no terrain heights; the client places it). |
-| [`rollMobDrops`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L176)<br>`func rollMobDrops(mapID uint16, mob *MapMob, ownerID uint32, party []*ConnectedPlayer, log logPrinter) []MapItem` | rollMobDrops rolls one kill's loot, registers it on the map and returns the new map items.  With two or more party members in range, the gold is split evenly among them instead of dropped (at least 1 each). |
-| [`newDroppedItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L236)<br>`func newDroppedItem(def *db.ItemDef) db.Item` | See the source definition and the subsystem ownership contract. |
+| [`chanceSucceeds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L22)<br>`func chanceSucceeds(percent uint32) bool` | See the source definition and the subsystem ownership contract. |
+| [`dropLimitIntervals`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L33)<br>`var dropLimitIntervals` | dropLimitIntervals are the original Drop selectors (ms per window). |
+| [`gradeEntry`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L35)<br>`type gradeEntry` | See the source definition and the subsystem ownership contract. |
+| [`dropCatalog`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L44)<br>`var dropCatalog struct { 	mu         sync.Mutex 	grades     map[uint16][]*gradeEntry 	worldRules []worlddrops.Rule }` | See the source definition and the subsystem ownership contract. |
+| [`isQuestItemType`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L50)<br>`func isQuestItemType(t uint8) bool` | See the source definition and the subsystem ownership contract. |
+| [`buildDropCatalog`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L54)<br>`func buildDropCatalog()` | buildDropCatalog groups items by grade, unrestricted items first, then those with a Server or Drop restriction, as CGameData's init does. |
+| [`loadWorldDrops`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L89)<br>`func loadWorldDrops(log *logx.Logger) error` | See the source definition and the subsystem ownership contract. |
+| [`pickGradeItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L109)<br>`func pickGradeItem(grade uint16) *db.ItemDef` | pickGradeItem is MobDropCatalog::select: a random item of the grade, dropped only if its time limit allows it. |
+| [`rollWorldDrops`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L131)<br>`func rollWorldDrops(level uint16, roll func(uint64) uint64, drop func(worlddrops.Rule))` | See the source definition and the subsystem ownership contract. |
+| [`dropPosition`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L145)<br>`func dropPosition(x, z float32) (float32, float32)` | dropPosition is CMob::GetDropPosRand: within half a unit of the mob, with Y 0 (the server has no terrain heights; the client places it). |
+| [`rollMobDrops`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L154)<br>`func rollMobDrops(mapID uint16, mob *MapMob, ownerID uint32, party []*ConnectedPlayer, log logPrinter) []MapItem` | rollMobDrops rolls one kill's loot, registers it on the map and returns the new map items.  With two or more party members in range, the gold is split evenly among them instead of dropped (at least 1 each). |
+| [`newDroppedItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/drops.go#L214)<br>`func newDroppedItem(def *db.ItemDef) db.Item` | See the source definition and the subsystem ownership contract. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -467,13 +515,6 @@ type gradeEntry struct {
 	limited          bool
 	delay, randDelay time.Duration
 	nextAt           time.Time
-}
-```
-
-```go
-type sequenceGroup struct {
-	divisor uint32
-	grades  [10]uint16 // by mob level / 10
 }
 ```
 
@@ -585,8 +626,8 @@ Direct GX dependencies: `server/internal/db`.
 | [`elementSource`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/elementstate.go#L22)<br>`func (s *Session) elementSource(slot uint8) elementSource` | See the source definition and the subsystem ownership contract. |
 | [`applyElement`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/elementstate.go#L28)<br>`func (s *Session) applyElement(b ActiveBuff)` | See the source definition and the subsystem ownership contract. |
 | [`removeElement`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/elementstate.go#L43)<br>`func (s *Session) removeElement(b ActiveBuff)` | See the source definition and the subsystem ownership contract. |
-| [`syncElements`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/elementstate.go#L68)<br>`func (s *Session) syncElements(base EquipmentStats)` | See the source definition and the subsystem ownership contract. |
-| [`replaceAttackElement`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/elementstate.go#L105)<br>`func (s *Session) replaceAttackElement(def *db.SkillDef)` | See the source definition and the subsystem ownership contract. |
+| [`syncElements`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/elementstate.go#L71)<br>`func (s *Session) syncElements(base EquipmentStats)` | See the source definition and the subsystem ownership contract. |
+| [`replaceAttackElement`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/elementstate.go#L110)<br>`func (s *Session) replaceAttackElement(def *db.SkillDef)` | See the source definition and the subsystem ownership contract. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -615,25 +656,26 @@ type elementRuntime struct {
 
 [server/internal/world/enchant_rules.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L1)
 
-Direct GX dependencies: `internal/proto`, `server/internal/logx`, `server/internal/packet`.
+Direct GX dependencies: `internal/enchantrules`, `internal/proto`, `server/internal/db`, `server/internal/logx`, `server/internal/packet`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`defaultEnchantMaxLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L13)<br>`const defaultEnchantMaxLevel = 20` | See the source definition and the subsystem ownership contract. |
-| [`enchantMaxLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L14)<br>`const enchantMaxLevel = 49` | armor encodes 50+level in the two-digit Craftname pair |
-| [`enchantRulesConfig`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L20)<br>`type enchantRulesConfig` | Runtime enchant configuration is loaded atomically from data/game/ItemEnchant.ini. These initial values retain the historical defaults before startup loading. Step N is the probability of N -> N+1, in successes per million. |
-| [`enchantConfig`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L25)<br>`var enchantConfig` | See the source definition and the subsystem ownership contract. |
-| [`weaponEnchantAttackBonus`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L32)<br>`var weaponEnchantAttackBonus` | Bonuses are indexed by the resulting enchantment level, starting at zero. |
-| [`armorEnchantAbsorption`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L33)<br>`var armorEnchantAbsorption` | See the source definition and the subsystem ownership contract. |
-| [`validateEnchantRules`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L35)<br>`func validateEnchantRules() error` | See the source definition and the subsystem ownership contract. |
-| [`loadItemEnchantIni`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L50)<br>`func loadItemEnchantIni(log *logx.Logger) error` | loadItemEnchantIni restores the original sections, adding [Enchant] MaxLevel. Missing MaxLevel supports original INIs at +20. Invalid input never replaces the last valid rules; production startup treats an absent file as an error. |
-| [`sendEnchantRules`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L97)<br>`func (s *Session) sendEnchantRules()` | See the source definition and the subsystem ownership contract. |
+| [`defaultEnchantMaxLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L15)<br>`const defaultEnchantMaxLevel = 20` | See the source definition and the subsystem ownership contract. |
+| [`enchantMaxLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L16)<br>`const enchantMaxLevel = enchantrules.MaxLevel` | armor encodes 50+level in the two-digit Craftname pair |
+| [`enchantRulesConfig`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L22)<br>`type enchantRulesConfig` | Runtime enchant configuration is loaded atomically from SQLite. These initial values retain the historical defaults before startup loading. Step N is the probability of N -> N+1, in successes per million. |
+| [`enchantConfig`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L27)<br>`var enchantConfig` | See the source definition and the subsystem ownership contract. |
+| [`weaponEnchantAttackBonus`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L34)<br>`var weaponEnchantAttackBonus` | Bonuses are indexed by the resulting enchantment level, starting at zero. |
+| [`armorEnchantAbsorption`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L35)<br>`var armorEnchantAbsorption` | See the source definition and the subsystem ownership contract. |
+| [`validateEnchantRules`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L37)<br>`func validateEnchantRules() error` | See the source definition and the subsystem ownership contract. |
+| [`applyEnchantRules`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L49)<br>`func applyEnchantRules(rows enchantrules.Catalog) error` | See the source definition and the subsystem ownership contract. |
+| [`loadEnchantRules`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L66)<br>`func loadEnchantRules(log *logx.Logger) error` | See the source definition and the subsystem ownership contract. |
+| [`sendEnchantRules`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L86)<br>`func (s *Session) sendEnchantRules()` | See the source definition and the subsystem ownership contract. |
 
 <details><summary>Type definitions and owned fields</summary>
 
 ```go
 type enchantRulesConfig struct {
-	MaxLevel                uint8
+	WeaponCap, ArmorCap     uint8
 	WeaponRate, DefenseRate [enchantMaxLevel + 1]uint32
 }
 ```
@@ -716,59 +758,60 @@ Direct GX dependencies: `internal/mapnav`, `internal/proto`, `server/ai`, `serve
 | [`mobCorpseDelay`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L717)<br>`const mobCorpseDelay = 5 * time.Second` | mobCorpseDelay is CMob::Damage's death tick: the corpse stays 5 s. |
 | [`visible`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L720)<br>`func (m *MapMob) visible() bool` | visibleMob: alive, or dead with its corpse still shown. |
 | [`TickMobCorpses`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L724)<br>`func TickMobCorpses() []entityMove` | TickMobCorpses is CZone::UpdateMobDeath: corpses older than 5 s leave the view (0x0602). |
-| [`SetMobAggro`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L746)<br>`func SetMobAggro(mapID uint16, id, characterID uint32)` | SetMobAggro is CMob::Damage's ledger and CMob::SetTarget for a player's hit: the attacker's aggro grows by the damage plus ten times the skill's aggro, and an idle mob takes the attacker as its target. CMob::AttackAI later turns to the top of the ledger (ReTargetByAggro). |
-| [`AddMobAggro`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L748)<br>`func AddMobAggro(mapID uint16, id, characterID uint32, amount int64)` | See the source definition and the subsystem ownership contract. |
-| [`ClearMobAggro`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L768)<br>`func ClearMobAggro(mapID uint16, id uint32)` | ClearMobAggro is CMob::Attack after killing its target: back to idle (status 0) with the dead user's aggro gone; UpdateIdle walks it home when it is more than 10 units away. |
-| [`mobLeash`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L782)<br>`const mobLeash = 45.0` | Mob combat as CMob::UpdateIdle / UpdateAttack / Chase / ReturnHome run it. target farther than this from home or from the mob |
-| [`mobHomeDone`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L783)<br>`const mobHomeDone = 10.0` | Mob combat as CMob::UpdateIdle / UpdateAttack / Chase / ReturnHome run it. ReturnHome completes within 10 units of home |
-| [`mobChaseReached`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L784)<br>`const mobChaseReached = 1.5` | Mob combat as CMob::UpdateIdle / UpdateAttack / Chase / ReturnHome run it. Chase: within Size + range + 1.5 no step |
-| [`TickMobCombat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L788)<br>`func TickMobCombat(players []PlayerCombatSnapshot, maxPerMap int) MobCombatTick` | TickMobCombat advances targeting, attacks, chasing and walking home. |
-| [`liveTarget`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L844)<br>`func (m *MapMob) liveTarget(players []PlayerCombatSnapshot) *PlayerCombatSnapshot` | See the source definition and the subsystem ownership contract. |
-| [`dropTarget`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L857)<br>`func (m *MapMob) dropTarget(home bool)` | dropTarget: status 0 (idle) or 3 (walk home). |
-| [`findTarget`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L865)<br>`func (m *MapMob) findTarget(now time.Time, players []PlayerCombatSnapshot, extended bool) *PlayerCombatSnapshot` | findTarget is CMob::FindTarget for AI 1 and 3: the first living user of another country within ChaseRange, cell by cell over the 3x3 cells around the mob. |
-| [`targetWeakest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L892)<br>`func (m *MapMob) targetWeakest(players []PlayerCombatSnapshot) bool` | targetWeakest is CMob::FindAttackUserMinHP over the damage ledger. |
-| [`retargetByAggro`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L912)<br>`func (m *MapMob) retargetByAggro(players []PlayerCombatSnapshot)` | retargetByAggro is CMob::ReTargetByAggro: the living attacker on the map with the most aggro. |
-| [`stepChase`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L928)<br>`func (m *MapMob) stepChase(now time.Time, mapID uint16, t *PlayerCombatSnapshot, d float32, mods *mobMods, tick *MobCombatTick) bool` | stepChase is CMob::Chase: ChaseStep (plus the speed offset) every ChaseTime toward the target, stopping just inside attack reach. |
-| [`stepHome`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L987)<br>`func (m *MapMob) stepHome(now time.Time, mapID uint16, mods *mobMods, tick *MobCombatTick) bool` | stepHome is CMob::ReturnHome: ChaseStep every ChaseTime toward the spawn point; within 10 units the return completes, clearing the applied skills and the damage ledger (HP is not refilled: UpdateRecover does it). |
-| [`AddEntities`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1038)<br>`func AddEntities(mapID uint16, e MapEntities)` | See the source definition and the subsystem ownership contract. |
-| [`FindNearestSpawnArea`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1054)<br>`func FindNearestSpawnArea(mapID uint16, faction uint8, x, z float32) (MapSpawnArea, bool)` | FindNearestSpawnArea is CMap::GetBindPos's group choice: the nearest non-empty group open to the faction; when none is, the first group (the original's index stays 0), and ok is false only if that group is empty. |
-| [`FindPortalByIndex`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1071)<br>`func FindPortalByIndex(mapID uint16, index uint8) (MapPortal, bool)` | See the source definition and the subsystem ownership contract. |
-| [`FindPortalAt`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1080)<br>`func FindPortalAt(mapID uint16, x, y, z float32) (MapPortal, bool)` | See the source definition and the subsystem ownership contract. |
-| [`NewPatrolNpc`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1089)<br>`func NewPatrolNpc(npcType uint8, typeID uint16, points []NpcPatrolPoint) (MapNpc, bool)` | See the source definition and the subsystem ownership contract. |
-| [`NewStaticMob`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1100)<br>`func NewStaticMob(def *db.MobDef, mobID uint16, x, z float32, area *MobArea, respawnSeconds uint64) MapMob` | NewStaticMob builds a mob from its definition; respawn 0 never respawns. |
-| [`pickRespawnPosition`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1124)<br>`func (m *MapMob) pickRespawnPosition(mapID uint16) (float32, float32)` | See the source definition and the subsystem ownership contract. |
-| [`mobSpeedOffsets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1147)<br>`var mobSpeedOffsets` | mobSpeedOffsets are the original move-speed step offsets (0x00542538); mobs start at speed 2 (no offset). |
-| [`mobHomeRadius`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1149)<br>`const mobHomeRadius = 10.0` | See the source definition and the subsystem ownership contract. |
-| [`advanceRoam`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1154)<br>`func (m *MapMob) advanceRoam(mapID uint16) bool` | advanceRoam is the idle state's wander (update_mob_ai_idle): every 10 s + NormalTime + up to 30 s, a step of NormalStep + 0..4 units in a random direction, staying within 10 units of home. |
-| [`chaseStep`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1190)<br>`func (m *MapMob) chaseStep(mods *mobMods) float32` | chaseStep and chaseInterval are ChaseStep / ChaseTime (used both to chase and to walk home). |
-| [`chaseInterval`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1198)<br>`func (m *MapMob) chaseInterval() time.Duration` | See the source definition and the subsystem ownership contract. |
-| [`attackReach`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1206)<br>`func (m *MapMob) attackReach() float32` | attackReach is vertical_mobs_attack_range: Size + Attackrange + 0.3. |
-| [`mobAttackIdle`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1215)<br>`const mobAttackIdle = 2500 * time.Millisecond` | mobAttackIdle is AttackAI's wait when no slot is ready (2500 ms plus g_ConstMobAttackSpeed, 0 at normal speed). |
-| [`pickAttackSlot`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1220)<br>`func (m *MapMob) pickAttackSlot(now time.Time, distance float32, mods *mobMods) (uint8, bool)` | pickAttackSlot is CMob::AttackAI's scan: slots 3 to 1, the first one in use (Attackok), off its own cooldown, within its HP condition (3: HP 20-40%, 4: HP at most 5%, 5: HP under 20%) and in reach. |
-| [`useSlot`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1270)<br>`func (m *MapMob) useSlot(slot uint8, now time.Time) []byte` | useSlot starts a slot's cooldown and the next attack time. A mob heal skill (TypeEffect 2) applies at once and returns its HP packet. |
-| [`attackSpeedFactor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1290)<br>`func (m *MapMob) attackSpeedFactor() float32` | See the source definition and the subsystem ownership contract. |
-| [`movable`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1298)<br>`func (m *MapMob) movable() bool` | movable: not stunned, asleep or stopped. |
-| [`attackInterval`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1303)<br>`func (m *MapMob) attackInterval() time.Duration` | See the source definition and the subsystem ownership contract. |
-| [`roamWalkable`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1310)<br>`func roamWalkable(mapID uint16, x, z float32, a MobArea) bool` | See the source definition and the subsystem ownership contract. |
-| [`buildNpcEnter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1316)<br>`func buildNpcEnter(n *MapNpc) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildNpcLeave`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1331)<br>`func buildNpcLeave(id uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildNpcMove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1337)<br>`func buildNpcMove(n *MapNpc, motion uint8) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildMobEnter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1347)<br>`func buildMobEnter(m *MapMob, isNew bool) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildMobMove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1368)<br>`func buildMobMove(m *MapMob, motion uint8) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildMobLeave`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1387)<br>`func buildMobLeave(id uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildMobTargetHP`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1394)<br>`func buildMobTargetHP(m *MapMob) []byte` | buildMobTargetHP (0x0305): mob id, HP (client reader 0x0058f2d0). |
-| [`buildMobState`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1402)<br>`func buildMobState(m *MapMob) []byte` | buildMobState (0x0304): mob id, HP, attack speed, move speed. |
-| [`buildCharacterMobAttack`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1412)<br>`func buildCharacterMobAttack(characterID, mobID uint32, result uint8, damage uint16) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildMobAttackCharacter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1423)<br>`func buildMobAttackCharacter(result uint8, mobID, characterID uint32, damage uint16) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildCharacterDeath`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1434)<br>`func buildCharacterDeath(characterID uint32, deathType uint8, killerID uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildCharacterDeathState`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1442)<br>`func buildCharacterDeathState(characterID uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildCharacterReviveInit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1450)<br>`func buildCharacterReviveInit(characterID uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildCharacterResurrect`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1458)<br>`func buildCharacterResurrect(characterID uint32, kind uint8, exp uint32, x, y, z float32) []byte` | buildCharacterResurrect (0x0551) is CUser::Rebirth's packet: id, kind (1 in place, 4 bind point, 5 party leader), current exp, position. |
-| [`buildCharacterReviveHitpoints`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1469)<br>`func buildCharacterReviveHitpoints(characterID, hp, mp, sp uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildMobDeath`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1478)<br>`func buildMobDeath(mobID, killerID uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildMobPeriodicDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1486)<br>`func buildMobPeriodicDamage(mobID uint32, skillID uint16, level uint8, hp, sp, mp uint16) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildMobCurrentHP`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1497)<br>`func buildMobCurrentHP(mobID, hp uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`HealMob`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1505)<br>`func HealMob(mapID uint16, id, amount uint32) (MapMob, uint32, bool)` | HealMob restores HP to a living mob (a drain's heal); returns the mob. |
+| [`SetMobAggro`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L747)<br>`func SetMobAggro(mapID uint16, id, characterID uint32)` | SetMobAggro is CMob::SetTarget for a player's hit: an idle mob takes the attacker as its target. The ledger grows through AddMobAggro, with the original amount (hitAggro): the attacker's REC times ten plus the skill's Arrow, whatever the damage. CMob::AttackAI later turns to the top of the ledger (ReTargetByAggro). |
+| [`AddMobAggro`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L749)<br>`func AddMobAggro(mapID uint16, id, characterID uint32, amount int64)` | See the source definition and the subsystem ownership contract. |
+| [`ForceMobTarget`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L768)<br>`func ForceMobTarget(mapID uint16, id, characterID uint32)` | ForceMobTarget is CMob::SetTarget(user, true): the mob turns to the user at once; the next ReTargetByAggro may still pick whoever has more aggro. |
+| [`ClearMobAggro`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L782)<br>`func ClearMobAggro(mapID uint16, id uint32)` | ClearMobAggro is CMob::Attack after killing its target: back to idle (status 0) with the dead user's aggro gone; UpdateIdle walks it home when it is more than 10 units away. |
+| [`mobLeash`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L796)<br>`const mobLeash = 45.0` | Mob combat as CMob::UpdateIdle / UpdateAttack / Chase / ReturnHome run it. target farther than this from home or from the mob |
+| [`mobHomeDone`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L797)<br>`const mobHomeDone = 10.0` | Mob combat as CMob::UpdateIdle / UpdateAttack / Chase / ReturnHome run it. ReturnHome completes within 10 units of home |
+| [`mobChaseReached`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L798)<br>`const mobChaseReached = 1.5` | Mob combat as CMob::UpdateIdle / UpdateAttack / Chase / ReturnHome run it. Chase: within Size + range + 1.5 no step |
+| [`TickMobCombat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L802)<br>`func TickMobCombat(players []PlayerCombatSnapshot, maxPerMap int) MobCombatTick` | TickMobCombat advances targeting, attacks, chasing and walking home. |
+| [`liveTarget`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L858)<br>`func (m *MapMob) liveTarget(players []PlayerCombatSnapshot) *PlayerCombatSnapshot` | See the source definition and the subsystem ownership contract. |
+| [`dropTarget`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L871)<br>`func (m *MapMob) dropTarget(home bool)` | dropTarget: status 0 (idle) or 3 (walk home). |
+| [`findTarget`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L879)<br>`func (m *MapMob) findTarget(now time.Time, players []PlayerCombatSnapshot, extended bool) *PlayerCombatSnapshot` | findTarget is CMob::FindTarget for AI 1 and 3: the first living user of another country within ChaseRange, cell by cell over the 3x3 cells around the mob. |
+| [`targetWeakest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L906)<br>`func (m *MapMob) targetWeakest(players []PlayerCombatSnapshot) bool` | targetWeakest is CMob::FindAttackUserMinHP over the damage ledger. |
+| [`retargetByAggro`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L926)<br>`func (m *MapMob) retargetByAggro(players []PlayerCombatSnapshot)` | retargetByAggro is CMob::ReTargetByAggro: the living attacker on the map with the most aggro. |
+| [`stepChase`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L942)<br>`func (m *MapMob) stepChase(now time.Time, mapID uint16, t *PlayerCombatSnapshot, d float32, mods *mobMods, tick *MobCombatTick) bool` | stepChase is CMob::Chase: ChaseStep (plus the speed offset) every ChaseTime toward the target, stopping just inside attack reach. |
+| [`stepHome`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1001)<br>`func (m *MapMob) stepHome(now time.Time, mapID uint16, mods *mobMods, tick *MobCombatTick) bool` | stepHome is CMob::ReturnHome: ChaseStep every ChaseTime toward the spawn point; within 10 units the return completes, clearing the applied skills and the damage ledger (HP is not refilled: UpdateRecover does it). |
+| [`AddEntities`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1052)<br>`func AddEntities(mapID uint16, e MapEntities)` | See the source definition and the subsystem ownership contract. |
+| [`FindNearestSpawnArea`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1068)<br>`func FindNearestSpawnArea(mapID uint16, faction uint8, x, z float32) (MapSpawnArea, bool)` | FindNearestSpawnArea is CMap::GetBindPos's group choice: the nearest non-empty group open to the faction; when none is, the first group (the original's index stays 0), and ok is false only if that group is empty. |
+| [`FindPortalByIndex`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1085)<br>`func FindPortalByIndex(mapID uint16, index uint8) (MapPortal, bool)` | See the source definition and the subsystem ownership contract. |
+| [`FindPortalAt`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1094)<br>`func FindPortalAt(mapID uint16, x, y, z float32) (MapPortal, bool)` | See the source definition and the subsystem ownership contract. |
+| [`NewPatrolNpc`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1103)<br>`func NewPatrolNpc(npcType uint8, typeID uint16, points []NpcPatrolPoint) (MapNpc, bool)` | See the source definition and the subsystem ownership contract. |
+| [`NewStaticMob`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1114)<br>`func NewStaticMob(def *db.MobDef, mobID uint16, x, z float32, area *MobArea, respawnSeconds uint64) MapMob` | NewStaticMob builds a mob from its definition; respawn 0 never respawns. |
+| [`pickRespawnPosition`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1138)<br>`func (m *MapMob) pickRespawnPosition(mapID uint16) (float32, float32)` | See the source definition and the subsystem ownership contract. |
+| [`mobSpeedOffsets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1161)<br>`var mobSpeedOffsets` | mobSpeedOffsets are the original move-speed step offsets (0x00542538); mobs start at speed 2 (no offset). |
+| [`mobHomeRadius`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1163)<br>`const mobHomeRadius = 10.0` | See the source definition and the subsystem ownership contract. |
+| [`advanceRoam`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1168)<br>`func (m *MapMob) advanceRoam(mapID uint16) bool` | advanceRoam is the idle state's wander (update_mob_ai_idle): every 10 s + NormalTime + up to 30 s, a step of NormalStep + 0..4 units in a random direction, staying within 10 units of home. |
+| [`chaseStep`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1204)<br>`func (m *MapMob) chaseStep(mods *mobMods) float32` | chaseStep and chaseInterval are ChaseStep / ChaseTime (used both to chase and to walk home). |
+| [`chaseInterval`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1212)<br>`func (m *MapMob) chaseInterval() time.Duration` | See the source definition and the subsystem ownership contract. |
+| [`attackReach`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1220)<br>`func (m *MapMob) attackReach() float32` | attackReach is vertical_mobs_attack_range: Size + Attackrange + 0.3. |
+| [`mobAttackIdle`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1229)<br>`const mobAttackIdle = 2500 * time.Millisecond` | mobAttackIdle is AttackAI's wait when no slot is ready (2500 ms plus g_ConstMobAttackSpeed, 0 at normal speed). |
+| [`pickAttackSlot`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1234)<br>`func (m *MapMob) pickAttackSlot(now time.Time, distance float32, mods *mobMods) (uint8, bool)` | pickAttackSlot is CMob::AttackAI's scan: slots 3 to 1, the first one in use (Attackok), off its own cooldown, within its HP condition (3: HP 20-40%, 4: HP at most 5%, 5: HP under 20%) and in reach. |
+| [`useSlot`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1284)<br>`func (m *MapMob) useSlot(slot uint8, now time.Time) []byte` | useSlot starts a slot's cooldown and the next attack time. A mob heal skill (TypeEffect 2) applies at once and returns its HP packet. |
+| [`attackSpeedFactor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1304)<br>`func (m *MapMob) attackSpeedFactor() float32` | See the source definition and the subsystem ownership contract. |
+| [`movable`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1312)<br>`func (m *MapMob) movable() bool` | movable: not stunned, asleep or stopped. |
+| [`attackInterval`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1317)<br>`func (m *MapMob) attackInterval() time.Duration` | See the source definition and the subsystem ownership contract. |
+| [`roamWalkable`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1324)<br>`func roamWalkable(mapID uint16, x, z float32, a MobArea) bool` | See the source definition and the subsystem ownership contract. |
+| [`buildNpcEnter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1330)<br>`func buildNpcEnter(n *MapNpc) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildNpcLeave`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1345)<br>`func buildNpcLeave(id uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildNpcMove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1351)<br>`func buildNpcMove(n *MapNpc, motion uint8) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildMobEnter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1361)<br>`func buildMobEnter(m *MapMob, isNew bool) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildMobMove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1382)<br>`func buildMobMove(m *MapMob, motion uint8) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildMobLeave`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1401)<br>`func buildMobLeave(id uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildMobTargetHP`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1408)<br>`func buildMobTargetHP(m *MapMob) []byte` | buildMobTargetHP (0x0305): mob id, HP (client reader 0x0058f2d0). |
+| [`buildMobState`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1416)<br>`func buildMobState(m *MapMob) []byte` | buildMobState (0x0304): mob id, HP, attack speed, move speed. |
+| [`buildCharacterMobAttack`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1426)<br>`func buildCharacterMobAttack(characterID, mobID uint32, result uint8, damage uint16) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildMobAttackCharacter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1437)<br>`func buildMobAttackCharacter(result uint8, mobID, characterID uint32, damage uint16) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildCharacterDeath`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1448)<br>`func buildCharacterDeath(characterID uint32, deathType uint8, killerID uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildCharacterDeathState`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1456)<br>`func buildCharacterDeathState(characterID uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildCharacterReviveInit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1464)<br>`func buildCharacterReviveInit(characterID uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildCharacterResurrect`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1472)<br>`func buildCharacterResurrect(characterID uint32, kind uint8, exp uint32, x, y, z float32) []byte` | buildCharacterResurrect (0x0551) is CUser::Rebirth's packet: id, kind (1 in place, 4 bind point, 5 party leader), current exp, position. |
+| [`buildCharacterReviveHitpoints`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1483)<br>`func buildCharacterReviveHitpoints(characterID, hp, mp, sp uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildMobDeath`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1492)<br>`func buildMobDeath(mobID, killerID uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildMobPeriodicDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1500)<br>`func buildMobPeriodicDamage(mobID uint32, skillID uint16, level uint8, hp, sp, mp uint16) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildMobCurrentHP`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1511)<br>`func buildMobCurrentHP(mobID, hp uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`HealMob`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1519)<br>`func HealMob(mapID uint16, id, amount uint32) (MapMob, uint32, bool)` | HealMob restores HP to a living mob (a drain's heal); returns the mob. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -990,6 +1033,24 @@ Direct GX dependencies: `internal/proto`, `server/internal/config`, `server/inte
 | [`fallDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/fall_damage.go#L11)<br>`func fallDamage(drop float32, maxHP uint32) uint32` | GX rule: six safe units; half the previous quadratic damage, capped at max HP. |
 | [`applyFallDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/fall_damage.go#L18)<br>`func (s *Session) applyFallDamage(drop float32)` | See the source definition and the subsystem ownership contract. |
 
+### firethorn.go
+
+[server/internal/world/firethorn.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/firethorn.go#L1)
+
+Direct GX dependencies: `server/internal/db`, `server/internal/packet`.
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`detailFireThorn`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/firethorn.go#L12)<br>`const detailFireThorn = 84` | buff: thorns around the caster |
+| [`fireThornTick`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/firethorn.go#L13)<br>`const fireThornTick = 2 * time.Second` | the pulse interval |
+| [`pulseHeightReach`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/firethorn.go#L17)<br>`const pulseHeightReach = 4` | pulseHeightReach is how far above or below the pulse's centre a target may stand and still burn: the height counts, but leniently (slopes and steps must not narrow the ground reach). |
+| [`fireThornRange`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/firethorn.go#L19)<br>`const fireThornRange = 6` | fireThornRange is how far the thorns reach, whatever the skill's ApplyRange. |
+| [`isFireThorn`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/firethorn.go#L22)<br>`func isFireThorn(b *ActiveBuff) bool` | See the source definition and the subsystem ownership contract. |
+| [`tickFireThorn`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/firethorn.go#L30)<br>`func (s *Session) tickFireThorn(now time.Time)` | tickFireThorn runs Fire Thorn (TypeEffect 4, TypeDetail 84). While the buff lasts, every two seconds each hostile mob and user within ApplyRange of the caster takes the skill's DamageHP as fixed damage: no hit roll, no stat formula, no defense, no absorption. Mobs also gain aggro on the caster. |
+| [`fireThornPulse`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/firethorn.go#L53)<br>`func (s *Session) fireThornPulse(def *db.SkillDef)` | See the source definition and the subsystem ownership contract. |
+| [`fixedDamagePulse`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/firethorn.go#L62)<br>`func (s *Session) fixedDamagePulse(def *db.SkillDef, x, y, z, reach float32)` | fixedDamagePulse hurts every hostile mob and user within ApplyRange of a point with the skill's DamageHP as fixed damage (Fire Thorn around the caster, Fire Bush around its curtain of fire). The client plays DA_self_fire on each target. |
+| [`applyFixedHit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/firethorn.go#L99)<br>`func (s *Session) applyFixedHit(h pendingUserHit) bool` | applyFixedHit is the target side of a fixed-damage skill hit (Fire Thorn): the damage is final, so no accuracy, defense or absorption applies. Nearby users get the periodic damage packet 0x050F; true when this character died. |
+
 ### forge_quote.go
 
 [server/internal/world/forge_quote.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote.go#L1)
@@ -1004,8 +1065,8 @@ Direct GX dependencies: `internal/proto`, `server/internal/db`, `server/internal
 | [`extractionChance`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote.go#L21)<br>`func extractionChance(d *db.ItemDef) int` | See the source definition and the subsystem ownership contract. |
 | [`gemCost`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote.go#L22)<br>`func gemCost(_ *db.Character, gem *db.ItemDef) uint32` | See the source definition and the subsystem ownership contract. |
 | [`enchantRate`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote.go#L23)<br>`func enchantRate(item db.Item, _ uint16) (uint32, bool)` | See the source definition and the subsystem ownership contract. |
-| [`forgeQuote`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote.go#L38)<br>`func (s *Session) forgeQuote(q proto.ForgeQuoteRequest) proto.ForgeQuote` | See the source definition and the subsystem ownership contract. |
-| [`handleForgeQuote`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote.go#L103)<br>`func (s *Session) handleForgeQuote(p []byte)` | See the source definition and the subsystem ownership contract. |
+| [`forgeQuote`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote.go#L40)<br>`func (s *Session) forgeQuote(q proto.ForgeQuoteRequest) proto.ForgeQuote` | See the source definition and the subsystem ownership contract. |
+| [`handleForgeQuote`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote.go#L105)<br>`func (s *Session) handleForgeQuote(p []byte)` | See the source definition and the subsystem ownership contract. |
 
 ### friendly.go
 
@@ -1021,18 +1082,19 @@ Direct GX dependencies: `internal/skillrange`, `server/internal/db`, `server/int
 | [`targetTypeOtherAlt`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L23)<br>`const targetTypeOtherAlt = 7` | See the source definition and the subsystem ownership contract. |
 | [`detailHeal`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L25)<br>`const detailHeal = 41` | See the source definition and the subsystem ownership contract. |
 | [`detailCure`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L26)<br>`const detailCure = 42` | See the source definition and the subsystem ownership contract. |
-| [`skillResultPty`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L27)<br>`const skillResultPty = 4` | See the source definition and the subsystem ownership contract. |
-| [`pendingFriendly`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L31)<br>`type pendingFriendly` | pendingFriendly is a heal, cure or buff to apply in a target's session. |
-| [`QueueFriendly`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L40)<br>`func (p *ConnectedPlayer) QueueFriendly(f pendingFriendly)` | See the source definition and the subsystem ownership contract. |
-| [`TakeFriendly`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L51)<br>`func (p *ConnectedPlayer) TakeFriendly() []pendingFriendly` | See the source definition and the subsystem ownership contract. |
-| [`teamUsable`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L60)<br>`func (s *Session) teamUsable(p *ConnectedPlayer) bool` | teamUsable is IsTeamUsable (guild duels not yet). |
-| [`friendlyTargets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L84)<br>`func (s *Session) friendlyTargets(def *db.SkillDef, target uint32, completed ...bool) ([]*ConnectedPlayer, bool, bool)` | friendlyTargets resolves the users a heal or buff reaches; ok false is ChkTargetUser's refusal (0x0511 result 11). |
-| [`friendlySkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L141)<br>`func (s *Session) friendlySkill(k db.CharacterSkill, def *db.SkillDef, target uint32, stats CharacterStats, completed ...bool)` | friendlySkill casts a heal (TypeEffect 2) or buff (4) on its targets. |
-| [`applyFriendly`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L186)<br>`func (s *Session) applyFriendly(f pendingFriendly)` | applyFriendly is HealUser / BuffUser on this user. |
-| [`tickFriendly`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L210)<br>`func (s *Session) tickFriendly()` | See the source definition and the subsystem ownership contract. |
-| [`cancelBuff`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L220)<br>`func (s *Session) cancelBuff(skillID uint32)` | cancelBuff is 0x0511 with 0xFF: CUser::RemApplySkill of an own buff. |
-| [`friendlySkillRecipient`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L228)<br>`func (s *Session) friendlySkillRecipient(def *db.SkillDef, target uint32) uint32` | A selected enemy is a combat selection, not a recipient for single-target help. Stale/missing allies and allies out of range remain errors. |
-| [`sendFriendlySkillFailure`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L241)<br>`func (s *Session) sendFriendlySkillFailure(k db.CharacterSkill, def *db.SkillDef, target uint32)` | See the source definition and the subsystem ownership contract. |
+| [`detailSacrificeHeal`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L27)<br>`const detailSacrificeHeal = 43` | Sacrifice: transfers the caster's maximum pool to the target |
+| [`skillResultPty`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L28)<br>`const skillResultPty = 4` | See the source definition and the subsystem ownership contract. |
+| [`pendingFriendly`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L32)<br>`type pendingFriendly` | pendingFriendly is a heal, cure or buff to apply in a target's session. |
+| [`QueueFriendly`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L41)<br>`func (p *ConnectedPlayer) QueueFriendly(f pendingFriendly)` | See the source definition and the subsystem ownership contract. |
+| [`TakeFriendly`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L52)<br>`func (p *ConnectedPlayer) TakeFriendly() []pendingFriendly` | See the source definition and the subsystem ownership contract. |
+| [`teamUsable`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L61)<br>`func (s *Session) teamUsable(p *ConnectedPlayer) bool` | teamUsable is IsTeamUsable (guild duels not yet). |
+| [`friendlyTargets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L85)<br>`func (s *Session) friendlyTargets(def *db.SkillDef, target uint32, completed ...bool) ([]*ConnectedPlayer, bool, bool)` | friendlyTargets resolves the users a heal or buff reaches; ok false is ChkTargetUser's refusal (0x0511 result 11). |
+| [`friendlySkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L142)<br>`func (s *Session) friendlySkill(k db.CharacterSkill, def *db.SkillDef, target uint32, stats CharacterStats, completed ...bool)` | friendlySkill casts a heal (TypeEffect 2) or buff (4) on its targets. |
+| [`applyFriendly`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L202)<br>`func (s *Session) applyFriendly(f pendingFriendly)` | applyFriendly is HealUser / BuffUser on this user. |
+| [`tickFriendly`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L226)<br>`func (s *Session) tickFriendly()` | See the source definition and the subsystem ownership contract. |
+| [`cancelBuff`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L236)<br>`func (s *Session) cancelBuff(skillID uint32)` | cancelBuff is 0x0511 with 0xFF: CUser::RemApplySkill of an own buff. |
+| [`friendlySkillRecipient`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L244)<br>`func (s *Session) friendlySkillRecipient(def *db.SkillDef, target uint32) uint32` | A selected enemy is a combat selection, not a recipient for single-target help. Stale/missing allies and allies out of range remain errors. |
+| [`sendFriendlySkillFailure`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/friendly.go#L257)<br>`func (s *Session) sendFriendlySkillFailure(k db.CharacterSkill, def *db.SkillDef, target uint32)` | See the source definition and the subsystem ownership contract. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -1053,31 +1115,30 @@ type pendingFriendly struct {
 
 [server/internal/world/gameini.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L1)
 
-Direct GX dependencies: `server/internal/config`, `server/internal/logx`.
+Direct GX dependencies: `internal/maprules`, `server/internal/config`, `server/internal/db`, `server/internal/logx`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`gameDataDir`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L20)<br>`func gameDataDir() string` | See the source definition and the subsystem ownership contract. |
-| [`iniFile`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L22)<br>`type iniFile` | See the source definition and the subsystem ownership contract. |
-| [`blockComment`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L24)<br>`var blockComment` | See the source definition and the subsystem ownership contract. |
-| [`readIni`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L28)<br>`func readIni(path string) (iniFile, error)` | readIni parses the original server's ini dialect: [SECTION], key = value, with ;, // and /* */ comments. Section and key names are upper-cased. |
-| [`numberRE`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L62)<br>`var numberRE` | numbers extracts every number in s ("(1, 577.98, 78.56, 1762.12)"). |
-| [`numbers`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L64)<br>`func numbers(s string) []float64` | See the source definition and the subsystem ownership contract. |
-| [`MapPos`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L75)<br>`type MapPos` | MapPos is a map and position from the original configs. |
-| [`parseMapPos`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L82)<br>`func parseMapPos(s string) (MapPos, bool)` | parseMapPos reads "map, x, y, z"; map -1 or all-zero coordinates mean "not set", as the original Map.ini documents. |
-| [`ZoneConfig`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L91)<br>`type ZoneConfig` | ZoneConfig is one Map.ini [SET_ZONE_n] entry. |
-| [`MapConfig`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L109)<br>`type MapConfig` | MapConfig is the parsed Map.ini. |
-| [`mapConfig`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L116)<br>`var mapConfig` | See the source definition and the subsystem ownership contract. |
-| [`loadMapIni`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L122)<br>`func loadMapIni(log *logx.Logger) error` | See the source definition and the subsystem ownership contract. |
-| [`LoadGameConfig`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L173)<br>`func LoadGameConfig(log *logx.Logger) error` | LoadGameConfig loads the original PS_Game ini files from data/game/. |
-| [`rebirthPosition`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L204)<br>`func rebirthPosition(mapID uint16, faction uint8) (MapPos, bool)` | rebirthPosition is where a character of faction revives on mapID, per CMap::LoadConfig: RebirthMapPos for every faction when the zone sets it, otherwise RebirthMapPos1 (light) / RebirthMapPos2 (fury); ok is false where the map defines none (map -1). |
-| [`bindPosition`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L224)<br>`func bindPosition(mapID uint16, faction uint8, x, y, z float32) (uint16, float32, float32, float32)` | bindPosition is CMap::GetBindPos 0x004295a0: the Map.ini rebirth point when its map exists and the point lies inside it (0.9 above), else a random point of the nearest svmap rebirth group of this map, else the current position (zeroed if outside the map). |
-| [`bindPositionFound`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L231)<br>`func bindPositionFound(mapID uint16, faction uint8, x, y, z float32) (uint16, float32, float32, float32, bool)` | bindPositionFound is bindPosition with GetBindPos's result: false when neither a Map.ini point nor a rebirth group applies. |
+| [`gameDataDir`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L18)<br>`func gameDataDir() string` | See the source definition and the subsystem ownership contract. |
+| [`iniFile`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L20)<br>`type iniFile` | See the source definition and the subsystem ownership contract. |
+| [`readIni`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L22)<br>`func readIni(path string) (iniFile, error)` | See the source definition and the subsystem ownership contract. |
+| [`numberRE`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L25)<br>`var numberRE` | numbers extracts every number in s ("(1, 577.98, 78.56, 1762.12)"). |
+| [`numbers`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L27)<br>`func numbers(s string) []float64` | See the source definition and the subsystem ownership contract. |
+| [`MapPos`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L38)<br>`type MapPos` | MapPos is a map and position from the original configs. |
+| [`ZoneConfig`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L44)<br>`type ZoneConfig` | ZoneConfig holds the runtime rules for one map. |
+| [`MapConfig`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L65)<br>`type MapConfig` | MapConfig holds the map definitions and race starts loaded at boot. |
+| [`mapConfig`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L72)<br>`var mapConfig` | See the source definition and the subsystem ownership contract. |
+| [`loadMapProperties`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L78)<br>`func loadMapProperties(log *logx.Logger) error` | See the source definition and the subsystem ownership contract. |
+| [`buildMapProperties`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L104)<br>`func buildMapProperties(c maprules.Catalog) (MapConfig, error)` | See the source definition and the subsystem ownership contract. |
+| [`LoadGameConfig`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L139)<br>`func LoadGameConfig(log *logx.Logger) error` | LoadGameConfig loads the original PS_Game ini files from data/game/. |
+| [`rebirthPosition`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L171)<br>`func rebirthPosition(mapID uint16, faction uint8) (MapPos, bool)` | rebirthPosition is where a character of faction revives on mapID, per CMap::LoadConfig: Light and Fury have independent destinations. |
+| [`bindPosition`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L189)<br>`func bindPosition(mapID uint16, faction uint8, x, y, z float32) (uint16, float32, float32, float32)` | bindPosition is CMap::GetBindPos 0x004295a0: the configured faction rebirth point when its map exists and the point lies inside it (0.9 above), else a random point of the nearest svmap rebirth group of this map, else the current position (zeroed if outside the map). |
+| [`bindPositionFound`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gameini.go#L196)<br>`func bindPositionFound(mapID uint16, faction uint8, x, y, z float32) (uint16, float32, float32, float32, bool)` | bindPositionFound is bindPosition with GetBindPos's result: false when neither a configured point nor a rebirth group applies. |
 
 <details><summary>Type definitions and owned fields</summary>
 
 ```go
-type iniFile map[string]map[string]string
+type iniFile = config.GameINI
 ```
 
 ```go
@@ -1090,11 +1151,14 @@ type MapPos struct {
 ```go
 type ZoneConfig struct {
 	Dungeon bool // MapType D (F is a field)
-	// Rebirth applies to every faction; RebirthLight/RebirthFury
-	// (RebirthMapPos1/2) are the per-faction alternatives.
-	Rebirth, RebirthLight, RebirthFury *MapPos
-	WarType                            string
-	CreateType                         string // instanced maps (R, H, P)
+	// Rebirth destinations are configured independently for each faction.
+	RebirthLight, RebirthFury *MapPos
+	MinLevel, MaxLevel        uint16
+	WeatherType               uint8
+	WeatherFrequency          time.Duration
+	MapCurses                 [3]uint16
+	WarType                   string
+	CreateType                string // instanced maps (R, H, P)
 	// CreateTime (day of week, start hour, hours) entries, up to 7 as
 	// CMap::LoadConfig stores them (the ranking battle reads two).
 	Schedule []grbSlot
@@ -1130,14 +1194,15 @@ Direct GX dependencies: `internal/gm`, `server/internal/db`, `server/internal/pa
 | [`gmReply`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L18)<br>`func (s *Session) gmReply(message string)` | See the source definition and the subsystem ownership contract. |
 | [`gmNumbers`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L38)<br>`func gmNumbers(args []string, bounds ...uint64) ([]uint64, error)` | See the source definition and the subsystem ownership contract. |
 | [`handleGMCommand`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L54)<br>`func (s *Session) handleGMCommand(text string) bool` | Known commands are consumed even when refused; they never become public chat. |
-| [`gmClearInventory`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L141)<br>`func (s *Session) gmClearInventory() error` | Clear carried inventory only. Equipped items and warehouse contents survive. |
-| [`planGMGrant`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L167)<br>`func planGMGrant(items []db.Item, def *db.ItemDef, quantity int) ([]db.Item, []db.Item, []db.Item, error)` | planGMGrant keeps the entire request atomic, including quantities above 255. |
-| [`gmGiveItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L199)<br>`func (s *Session) gmGiveItem(itemType, id uint8, quantity int) error` | See the source definition and the subsystem ownership contract. |
-| [`gmSpawnPositions`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L224)<br>`func gmSpawnPositions(mapID uint16, x, z float32, count int, entities *MapEntities) ([][2]float32, error)` | Spawn positions form expanding rings; occupied points and blocked cells are rejected, including entities created by earlier commands. |
-| [`gmSpawn`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L273)<br>`func (s *Session) gmSpawn(id uint16, count int, npcType uint8) error` | See the source definition and the subsystem ownership contract. |
-| [`gmMove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L341)<br>`func (s *Session) gmMove(mapID uint16) error` | See the source definition and the subsystem ownership contract. |
-| [`gmSetUsage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L412)<br>`const gmSetUsage = "usage: /set money&#124;kill&#124;str&#124;dex&#124;rec&#124;int&#124;wis&#124;luc amount"` | See the source definition and the subsystem ownership contract. |
-| [`gmSet`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L415)<br>`func (s *Session) gmSet(args []string) error` | gmSet changes only the issuing character. Claimed rewards remain claimed. |
+| [`gmClearInventory`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L162)<br>`func (s *Session) gmClearInventory() error` | Clear carried inventory only. Equipped items and warehouse contents survive. |
+| [`planGMGrant`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L188)<br>`func planGMGrant(items []db.Item, def *db.ItemDef, quantity int) ([]db.Item, []db.Item, []db.Item, error)` | planGMGrant keeps the entire request atomic, including quantities above 255. |
+| [`gmGiveItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L220)<br>`func (s *Session) gmGiveItem(itemType, id uint8, quantity int) error` | See the source definition and the subsystem ownership contract. |
+| [`gmSpawnPositions`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L245)<br>`func gmSpawnPositions(mapID uint16, x, z float32, count int, entities *MapEntities) ([][2]float32, error)` | Spawn positions form expanding rings; occupied points and blocked cells are rejected, including entities created by earlier commands. |
+| [`gmSpawn`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L294)<br>`func (s *Session) gmSpawn(id uint16, count int, npcType uint8) error` | See the source definition and the subsystem ownership contract. |
+| [`gmMove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L362)<br>`func (s *Session) gmMove(mapID uint16) error` | See the source definition and the subsystem ownership contract. |
+| [`gmSetUsage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L433)<br>`const gmSetUsage = "usage: /set money&#124;kill&#124;str&#124;dex&#124;rec&#124;int&#124;wis&#124;luc amount"` | See the source definition and the subsystem ownership contract. |
+| [`gmSet`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L436)<br>`func (s *Session) gmSet(args []string) error` | gmSet changes only the issuing character. Claimed rewards remain claimed. |
+| [`gmCure`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L515)<br>`func (s *Session) gmCure() error` | gmCure restores HP, MP and SP and clears every spell and item cooldown at once; the client is told which spell timers ended. |
 
 ### gm_map.go
 
@@ -1151,6 +1216,31 @@ Direct GX dependencies: `internal/mapgeometry`, `internal/mapnav`, `internal/pro
 | [`gmMapTeleport`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_map.go#L33)<br>`func (s *Session) gmMapTeleport(mapID uint16, u, v float32) error` | See the source definition and the subsystem ownership contract. |
 | [`exactMapDestination`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_map.go#L73)<br>`func exactMapDestination(g *mapgeometry.Geometry, x, hint, z float32) (mapgeometry.Position, bool)` | See the source definition and the subsystem ownership contract. |
 | [`nearbyMapDestination`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_map.go#L90)<br>`func nearbyMapDestination(nav *mapnav.Map, g *mapgeometry.Geometry, mapID uint16, size, x, hint, z float32) (mapgeometry.Position, bool)` | Prefer the exact click, then the nearest navmesh projection. If its player body is obstructed, search bounded expanding rings; never accept a floorless point, a blocked mask cell, or coordinates outside the destination map. |
+
+### gm_travel.go
+
+[server/internal/world/gm_travel.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_travel.go#L1)
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`forcedTeleport`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_travel.go#L8)<br>`type forcedTeleport` | forcedTeleport is a GM's /asummon: where the user is taken, at once. |
+| [`queueForcedTeleport`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_travel.go#L13)<br>`func (p *ConnectedPlayer) queueForcedTeleport(f forcedTeleport)` | See the source definition and the subsystem ownership contract. |
+| [`takeForcedTeleport`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_travel.go#L19)<br>`func (p *ConnectedPlayer) takeForcedTeleport() *forcedTeleport` | See the source definition and the subsystem ownership contract. |
+| [`tickForcedTeleport`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_travel.go#L29)<br>`func (s *Session) tickForcedTeleport()` | tickForcedTeleport carries out a GM's /asummon on this user: no consumable, no cast and no confirmation. |
+| [`gmTarget`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_travel.go#L51)<br>`func (s *Session) gmTarget(name string, mustBeAlive bool) (*ConnectedPlayer, error)` | gmTarget finds the character a GM command names. |
+| [`gmGoTo`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_travel.go#L64)<br>`func (s *Session) gmGoTo(name string) error` | gmGoTo is /amove: the movement rune without the item or the cast, to where another character is (dead or alive), on any map. |
+| [`gmBring`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm_travel.go#L88)<br>`func (s *Session) gmBring(name string) error` | gmBring is /asummon: the summon rune without the item, the cast or the confirmation; the character is taken to the GM at once. |
+
+<details><summary>Type definitions and owned fields</summary>
+
+```go
+type forcedTeleport struct {
+	mapID uint16
+	pos   [3]float32
+}
+```
+
+</details>
 
 ### grb.go
 
@@ -1181,7 +1271,7 @@ Direct GX dependencies: `server/internal/db`, `server/internal/logx`, `server/in
 | [`grbKill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/grb.go#L164)<br>`func grbKill(zone uint16, mob *MapMob, killerID uint32) bool` | grbKill is CMob::ItemDrop's map type 5 branch; true when the mob gave ranking points instead of gold. |
 | [`TickGuildRanking`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/grb.go#L201)<br>`func TickGuildRanking(now time.Time, log *logx.Logger)` | TickGuildRanking runs the battle schedule: notices, the close and the ranking 30 minutes after it. |
 | [`grbCloseInstances`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/grb.go#L242)<br>`func grbCloseInstances(mapID uint16, log *logx.Logger)` | grbCloseInstances is MoveAllBindPos at the close, then the empty instances are removed. |
-| [`updateGuildRanking`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/grb.go#L271)<br>`func updateGuildRanking(log *logx.Logger)` | updateGuildRanking is CGuildMgr::UpdateGuildPointRank: the value is the battle points plus min(25 x entries + duel bonus, points / 2); guilds with a value are ranked per country by it (equal values: the first guild keeps the place, the others their rank, as the original's map insert), the top 30 get 1-30 and the rest 31. Every guild is stored and each country gets its 0x0D37 list. |
+| [`updateGuildRanking`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/grb.go#L270)<br>`func updateGuildRanking(log *logx.Logger)` | updateGuildRanking is CGuildMgr::UpdateGuildPointRank: the value is the battle points plus min(25 x entries + duel bonus, points / 2); guilds with a value are ranked per country by it (equal values: the first guild keeps the place, the others their rank, as the original's map insert), the top 30 get 1-30 and the rest 31. Every guild is stored and each country gets its 0x0D37 list. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -1195,83 +1285,83 @@ type grbSlot struct{ Day, Hour, Hours int }
 
 [server/internal/world/guild.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L1)
 
-Direct GX dependencies: `server/internal/db`, `server/internal/logx`, `server/internal/packet`.
+Direct GX dependencies: `internal/proto`, `server/internal/db`, `server/internal/logx`, `server/internal/packet`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`guildRankMaster`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L22)<br>`const guildRankMaster = 1` | See the source definition and the subsystem ownership contract. |
-| [`guildRankAdmin`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L23)<br>`const guildRankAdmin = 2` | See the source definition and the subsystem ownership contract. |
-| [`guildRankMember`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L24)<br>`const guildRankMember = 9` | See the source definition and the subsystem ownership contract. |
-| [`guildMaxAdmins`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L25)<br>`const guildMaxAdmins = 7` | See the source definition and the subsystem ownership contract. |
-| [`guildCreateParty`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L26)<br>`const guildCreateParty = 7` | the creating party has exactly 7 members |
-| [`guildCreateFee`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L27)<br>`const guildCreateFee = 1000` | gold taken from the master |
-| [`guildMinLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L28)<br>`const guildMinLevel = 11` | See the source definition and the subsystem ownership contract. |
-| [`guildInviteTime`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L29)<br>`const guildInviteTime = 30 * time.Second` | See the source definition and the subsystem ownership contract. |
-| [`guildRejoinTime`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L30)<br>`const guildRejoinTime = 72 * time.Hour` | join date + 72 h (usp_Read_Char_GuildJoinDate_R) |
-| [`guildListBatch`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L31)<br>`const guildListBatch = 14` | 0x0D2F entries per packet |
-| [`guildMemberBatch`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L32)<br>`const guildMemberBatch = 40` | 0x0D12/0x0D13/0x0D16 entries per packet |
-| [`guildStatusDisband`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L36)<br>`const guildStatusDisband = 0x65` | 0x0D0C status modes; a level byte (1-80) is a character level change and 200 + rank a rank change. |
-| [`guildStatusLeft`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L37)<br>`const guildStatusLeft = 0x66` | See the source definition and the subsystem ownership contract. |
-| [`guildStatusExpel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L38)<br>`const guildStatusExpel = 0x67` | See the source definition and the subsystem ownership contract. |
-| [`guildStatusOnline`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L39)<br>`const guildStatusOnline = 0x68` | See the source definition and the subsystem ownership contract. |
-| [`guildStatusOffline`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L40)<br>`const guildStatusOffline = 0x69` | See the source definition and the subsystem ownership contract. |
-| [`guildStatusRank`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L41)<br>`const guildStatusRank = 200` | See the source definition and the subsystem ownership contract. |
-| [`guildMember`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L44)<br>`type guildMember` | See the source definition and the subsystem ownership contract. |
-| [`guild`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L53)<br>`type guild` | See the source definition and the subsystem ownership contract. |
-| [`guildCreate`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L76)<br>`type guildCreate` | guildCreate is CGuildCreate: a creation (disband false) or disband vote. |
-| [`playerGuildState`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L89)<br>`type playerGuildState` | Per-player guild state, guarded by guildMu. |
-| [`guildMu`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L100)<br>`var guildMu sync.Mutex` | See the source definition and the subsystem ownership contract. |
-| [`guildsByID`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L101)<br>`var guildsByID` | See the source definition and the subsystem ownership contract. |
-| [`guildOfChar`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L102)<br>`var guildOfChar` | members and applicants |
-| [`nextGuildID`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L103)<br>`var nextGuildID uint32` | See the source definition and the subsystem ownership contract. |
-| [`guildsLoaded`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L104)<br>`var guildsLoaded bool` | See the source definition and the subsystem ownership contract. |
-| [`LoadGuilds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L108)<br>`func LoadGuilds(log *logx.Logger) error` | LoadGuilds is CGuildMgr::InitAddGuild / InitAddUser from the database. |
-| [`admins`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L154)<br>`func (g *guild) admins() int` | See the source definition and the subsystem ownership contract. |
-| [`send`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L165)<br>`func (g *guild) send(frame []byte, label string, except *ConnectedPlayer)` | send is CGuild::Send: every online member. |
-| [`sendAdmin`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L174)<br>`func (g *guild) sendAdmin(frame []byte, label string)` | sendAdmin is CGuild::SendAdmin: the online master and sub-masters. |
-| [`guildStatus`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L182)<br>`func guildStatus(mode uint8, charID uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`writeGuildMember`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L189)<br>`func writeGuildMember(w *packet.Writer, m *guildMember)` | See the source definition and the subsystem ownership contract. |
-| [`memberListPackets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L199)<br>`func (g *guild) memberListPackets() [][]byte` | buildGuildMemberLists is SendGuildUserList: 0x0D12 online and 0x0D13 offline members, 29 bytes each, 40 per packet, none sent when empty. |
-| [`writeGuildApplicant`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L232)<br>`func writeGuildApplicant(w *packet.Writer, m *guildMember)` | See the source definition and the subsystem ownership contract. |
-| [`applicantListPackets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L240)<br>`func (g *guild) applicantListPackets() [][]byte` | applicantListPackets is SendGuildJoinList (0x0D16, 28 bytes each). |
-| [`writeGuildInfo`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L266)<br>`func writeGuildInfo(w *packet.Writer, g *guild)` | writeGuildInfo is the 120-byte guild record of 0x0D2F and 0x0D30. |
-| [`guildSendCountry`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L276)<br>`func guildSendCountry(country uint8, frame []byte, label string)` | sendWorld is CWorld::SendAll restricted to a country. |
-| [`buildGuildCreateFailed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L284)<br>`func buildGuildCreateFailed(result uint8, name string) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildGuildCreateResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L294)<br>`func buildGuildCreateResult(result uint8, id uint32, rank uint8, name, remark string) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildGuildJoined`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L304)<br>`func buildGuildJoined(result uint8, g *guild, rank uint8) []byte` | See the source definition and the subsystem ownership contract. |
-| [`guildResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L313)<br>`func guildResult(op packet.Opcode, result uint8) []byte` | See the source definition and the subsystem ownership contract. |
-| [`guildResultID`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L319)<br>`func guildResultID(op packet.Opcode, result uint8, id uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`guildID32`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L326)<br>`func guildID32(op packet.Opcode, id uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`guildNameFor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L334)<br>`func guildNameFor(charID uint32) string` | guildNameFor / guildIDFor feed the character packets (0x0105, 0x0201, 0x0303). They must not be called with a player's mu held. |
-| [`guildIDFor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L343)<br>`func guildIDFor(charID uint32) uint32` | See the source definition and the subsystem ownership contract. |
-| [`guildConnect`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L354)<br>`func (s *Session) guildConnect()` | guildConnect is CUser::InitGuild + CGuildMgr::ConnectUser + SendCharacterGuild at world entry, then CGuildMgr::SendGuildList. |
-| [`guildListPackets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L390)<br>`func guildListPackets(country uint8) [][]byte` | guildListPackets is CGuildMgr::SendGuildList: 0x0D0D, the country's guilds in 0x0D2F batches of 14, 0x0D0E. |
-| [`guildDisconnect`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L419)<br>`func (s *Session) guildDisconnect()` | guildDisconnect is CUser::ReleaseGuild / CGuild::DisconnectUser at world exit; a pending creation or disband vote fails as a refusal. |
-| [`guildLevelChanged`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L439)<br>`func (s *Session) guildLevelChanged()` | guildLevelChanged is CGuild::ChangeUserLevel on a level-up. |
-| [`guildChat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L451)<br>`func (s *Session) guildChat(message string)` | guildChat (0x1104) is CGuild::SendAllGuildChat: sender name, text. |
-| [`handleGuild`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L465)<br>`func (s *Session) handleGuild(op packet.Opcode, p []byte)` | handleGuild dispatches the 0x0Dxx requests of CUser::PacketGuild. |
-| [`fixedText`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L529)<br>`func fixedText(p []byte, at, n int) string` | See the source definition and the subsystem ownership contract. |
-| [`guildCreateRequest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L544)<br>`func (s *Session) guildCreateRequest(p []byte)` | guildCreateRequest (0x0D21): name[25], remark[65] (64 characters). |
-| [`sendAll`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L614)<br>`func (c *guildCreate) sendAll(frame []byte, label string)` | See the source definition and the subsystem ownership contract. |
-| [`fail`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L621)<br>`func (c *guildCreate) fail(result uint8)` | fail is SendGuildCreateFailed / SendGuildFireFailed then ResetCreate. |
-| [`reset`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L630)<br>`func (c *guildCreate) reset()` | See the source definition and the subsystem ownership contract. |
-| [`guildCreateAnswer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L639)<br>`func (s *Session) guildCreateAnswer(accept bool)` | guildCreateAnswer (0x0D22): accept byte; 7 acceptances create it. |
-| [`complete`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L663)<br>`func (c *guildCreate) complete(log *logx.Logger, caller *Session) bool` | complete is CGuildMgr::CreateGuild 0x004321e0. |
-| [`completePendingGuild`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L735)<br>`func (s *Session) completePendingGuild()` | completePendingGuild retries a fully accepted group on the master's own session loop when its state lock was busy during another member's reply. |
-| [`guildDisbandRequest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L751)<br>`func (s *Session) guildDisbandRequest()` | guildDisbandRequest (0x0D03): a master with at most 2 members disbands at once; otherwise two more party admins of the guild must agree. |
-| [`guildDisbandAnswer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L797)<br>`func (s *Session) guildDisbandAnswer(accept bool)` | guildDisbandAnswer (0x0D04): more than 2 acceptances disband it. |
-| [`fire`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L819)<br>`func (g *guild) fire(log *logx.Logger, alreadyDeleted ...bool)` | fire is CGuildMgr::FireGuild / CGuild::Fire. |
-| [`guildInvite`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L847)<br>`func (s *Session) guildInvite(targetID uint32)` | guildInvite (0x0D05): an admin invites a user of its map and country. |
-| [`guildInviteAnswer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L873)<br>`func (s *Session) guildInviteAnswer(accept bool)` | guildInviteAnswer (0x0D06): accept byte, answered to the inviter. |
-| [`joinUser`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L902)<br>`func (g *guild) joinUser(p *ConnectedPlayer, log *logx.Logger) bool` | joinUser is CGuild::JoinUser: an online user joins at rank 9. |
-| [`buildGuildMemberAdded`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L925)<br>`func buildGuildMemberAdded(m *guildMember) []byte` | buildGuildMemberAdded (0x0D14): online byte and the 29-byte member. |
-| [`guildApply`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L937)<br>`func (s *Session) guildApply(guildID uint32)` | guildApply (0x0D07): guild id; CGuild::JoinRequest. |
-| [`cancelApplication`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L970)<br>`func (g *guild) cancelApplication(p *ConnectedPlayer)` | cancelApplication is CGuild::JoinRequestCancle. |
-| [`guildAnswerApplicant`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L985)<br>`func (s *Session) guildAnswerApplicant(accept bool, charID uint32)` | guildAnswerApplicant (0x0D08): accept byte, char id; JoinOK / JoinNO. |
-| [`guildLeave`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L1036)<br>`func (s *Session) guildLeave()` | guildLeave (0x0D09): CGuild::JoinLeave; the master leaves only alone, and an emptied guild is disbanded. |
-| [`guildExpel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L1074)<br>`func (s *Session) guildExpel(charID uint32)` | guildExpel (0x0D0A): CGuild::JoinExpel, only lower ranks. |
-| [`guildChangeRank`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L1114)<br>`func (s *Session) guildChangeRank(direction uint8, charID uint32)` | guildChangeRank (0x0D0C): direction (0 promote, 1 demote), char id; CGuild::ChangeGuildUserLevel. |
-| [`guildRemark`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L1150)<br>`func (s *Session) guildRemark(p []byte)` | guildRemark (0x0D20): remark[65]; master only, no quote characters. |
+| [`guildRankMaster`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L23)<br>`const guildRankMaster = 1` | See the source definition and the subsystem ownership contract. |
+| [`guildRankAdmin`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L24)<br>`const guildRankAdmin = 2` | See the source definition and the subsystem ownership contract. |
+| [`guildRankMember`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L25)<br>`const guildRankMember = 9` | See the source definition and the subsystem ownership contract. |
+| [`guildMaxAdmins`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L26)<br>`const guildMaxAdmins = 7` | See the source definition and the subsystem ownership contract. |
+| [`guildCreateParty`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L27)<br>`const guildCreateParty = 7` | the creating party has exactly 7 members |
+| [`guildCreateFee`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L28)<br>`const guildCreateFee = 1000` | gold taken from the master |
+| [`guildMinLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L29)<br>`const guildMinLevel = 11` | See the source definition and the subsystem ownership contract. |
+| [`guildInviteTime`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L30)<br>`const guildInviteTime = 30 * time.Second` | See the source definition and the subsystem ownership contract. |
+| [`guildRejoinTime`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L31)<br>`const guildRejoinTime = 72 * time.Hour` | join date + 72 h (usp_Read_Char_GuildJoinDate_R) |
+| [`guildListBatch`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L32)<br>`const guildListBatch = 14` | 0x0D2F entries per packet |
+| [`guildMemberBatch`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L33)<br>`const guildMemberBatch = 40` | 0x0D12/0x0D13/0x0D16 entries per packet |
+| [`guildStatusDisband`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L37)<br>`const guildStatusDisband = 0x65` | 0x0D0C status modes; a level byte (1-80) is a character level change and 200 + rank a rank change. |
+| [`guildStatusLeft`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L38)<br>`const guildStatusLeft = 0x66` | See the source definition and the subsystem ownership contract. |
+| [`guildStatusExpel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L39)<br>`const guildStatusExpel = 0x67` | See the source definition and the subsystem ownership contract. |
+| [`guildStatusOnline`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L40)<br>`const guildStatusOnline = 0x68` | See the source definition and the subsystem ownership contract. |
+| [`guildStatusOffline`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L41)<br>`const guildStatusOffline = 0x69` | See the source definition and the subsystem ownership contract. |
+| [`guildStatusRank`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L42)<br>`const guildStatusRank = 200` | See the source definition and the subsystem ownership contract. |
+| [`guildMember`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L45)<br>`type guildMember` | See the source definition and the subsystem ownership contract. |
+| [`guild`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L54)<br>`type guild` | See the source definition and the subsystem ownership contract. |
+| [`guildCreate`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L77)<br>`type guildCreate` | guildCreate is CGuildCreate: a creation (disband false) or disband vote. |
+| [`playerGuildState`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L90)<br>`type playerGuildState` | Per-player guild state, guarded by guildMu. |
+| [`guildMu`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L101)<br>`var guildMu sync.Mutex` | See the source definition and the subsystem ownership contract. |
+| [`guildsByID`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L102)<br>`var guildsByID` | See the source definition and the subsystem ownership contract. |
+| [`guildOfChar`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L103)<br>`var guildOfChar` | members and applicants |
+| [`nextGuildID`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L104)<br>`var nextGuildID uint32` | See the source definition and the subsystem ownership contract. |
+| [`guildsLoaded`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L105)<br>`var guildsLoaded bool` | See the source definition and the subsystem ownership contract. |
+| [`LoadGuilds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L109)<br>`func LoadGuilds(log *logx.Logger) error` | LoadGuilds is CGuildMgr::InitAddGuild / InitAddUser from the database. |
+| [`admins`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L155)<br>`func (g *guild) admins() int` | See the source definition and the subsystem ownership contract. |
+| [`send`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L166)<br>`func (g *guild) send(frame []byte, label string, except *ConnectedPlayer)` | send is CGuild::Send: every online member. |
+| [`sendAdmin`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L175)<br>`func (g *guild) sendAdmin(frame []byte, label string)` | sendAdmin is CGuild::SendAdmin: the online master and sub-masters. |
+| [`guildStatus`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L183)<br>`func guildStatus(mode uint8, charID uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`writeGuildMember`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L190)<br>`func writeGuildMember(w *packet.Writer, m *guildMember)` | See the source definition and the subsystem ownership contract. |
+| [`memberListPackets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L200)<br>`func (g *guild) memberListPackets() [][]byte` | buildGuildMemberLists is SendGuildUserList: 0x0D12 online and 0x0D13 offline members, 29 bytes each, 40 per packet, none sent when empty. |
+| [`writeGuildApplicant`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L233)<br>`func writeGuildApplicant(w *packet.Writer, m *guildMember)` | See the source definition and the subsystem ownership contract. |
+| [`applicantListPackets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L241)<br>`func (g *guild) applicantListPackets() [][]byte` | applicantListPackets is SendGuildJoinList (0x0D16, 28 bytes each). |
+| [`writeGuildInfo`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L267)<br>`func writeGuildInfo(w *packet.Writer, g *guild)` | writeGuildInfo is the 120-byte guild record of 0x0D2F and 0x0D30. |
+| [`guildSendCountry`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L277)<br>`func guildSendCountry(country uint8, frame []byte, label string)` | sendWorld is CWorld::SendAll restricted to a country. |
+| [`buildGuildCreateFailed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L285)<br>`func buildGuildCreateFailed(result uint8, name string) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildGuildCreateResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L295)<br>`func buildGuildCreateResult(result uint8, id uint32, rank uint8, name, remark string) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildGuildJoined`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L305)<br>`func buildGuildJoined(result uint8, g *guild, rank uint8) []byte` | See the source definition and the subsystem ownership contract. |
+| [`guildResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L314)<br>`func guildResult(op packet.Opcode, result uint8) []byte` | See the source definition and the subsystem ownership contract. |
+| [`guildResultID`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L320)<br>`func guildResultID(op packet.Opcode, result uint8, id uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`guildID32`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L327)<br>`func guildID32(op packet.Opcode, id uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`guildNameFor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L335)<br>`func guildNameFor(charID uint32) string` | guildNameFor / guildIDFor feed the character packets (0x0105, 0x0201, 0x0303). They must not be called with a player's mu held. |
+| [`guildIDFor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L344)<br>`func guildIDFor(charID uint32) uint32` | See the source definition and the subsystem ownership contract. |
+| [`guildConnect`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L355)<br>`func (s *Session) guildConnect()` | guildConnect is CUser::InitGuild + CGuildMgr::ConnectUser + SendCharacterGuild at world entry, then CGuildMgr::SendGuildList. |
+| [`guildListPackets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L391)<br>`func guildListPackets(country uint8) [][]byte` | guildListPackets is CGuildMgr::SendGuildList: 0x0D0D, the country's guilds in 0x0D2F batches of 14, 0x0D0E. |
+| [`guildDisconnect`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L420)<br>`func (s *Session) guildDisconnect()` | guildDisconnect is CUser::ReleaseGuild / CGuild::DisconnectUser at world exit; a pending creation or disband vote fails as a refusal. |
+| [`guildLevelChanged`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L440)<br>`func (s *Session) guildLevelChanged()` | guildLevelChanged is CGuild::ChangeUserLevel on a level-up. |
+| [`guildChat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L452)<br>`func (s *Session) guildChat(message string, items proto.ChatItems)` | guildChat (0x1104) is CGuild::SendAllGuildChat: sender name, text. |
+| [`handleGuild`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L466)<br>`func (s *Session) handleGuild(op packet.Opcode, p []byte)` | handleGuild dispatches the 0x0Dxx requests of CUser::PacketGuild. |
+| [`fixedText`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L530)<br>`func fixedText(p []byte, at, n int) string` | See the source definition and the subsystem ownership contract. |
+| [`guildCreateRequest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L545)<br>`func (s *Session) guildCreateRequest(p []byte)` | guildCreateRequest (0x0D21): name[25], remark[65] (64 characters). |
+| [`sendAll`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L615)<br>`func (c *guildCreate) sendAll(frame []byte, label string)` | See the source definition and the subsystem ownership contract. |
+| [`fail`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L622)<br>`func (c *guildCreate) fail(result uint8)` | fail is SendGuildCreateFailed / SendGuildFireFailed then ResetCreate. |
+| [`reset`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L631)<br>`func (c *guildCreate) reset()` | See the source definition and the subsystem ownership contract. |
+| [`guildCreateAnswer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L640)<br>`func (s *Session) guildCreateAnswer(accept bool)` | guildCreateAnswer (0x0D22): accept byte; 7 acceptances create it. |
+| [`complete`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L664)<br>`func (c *guildCreate) complete(log *logx.Logger, caller *Session) bool` | complete is CGuildMgr::CreateGuild 0x004321e0. |
+| [`completePendingGuild`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L736)<br>`func (s *Session) completePendingGuild()` | completePendingGuild retries a fully accepted group on the master's own session loop when its state lock was busy during another member's reply. |
+| [`guildDisbandRequest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L752)<br>`func (s *Session) guildDisbandRequest()` | guildDisbandRequest (0x0D03): a master with at most 2 members disbands at once; otherwise two more party admins of the guild must agree. |
+| [`guildDisbandAnswer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L798)<br>`func (s *Session) guildDisbandAnswer(accept bool)` | guildDisbandAnswer (0x0D04): more than 2 acceptances disband it. |
+| [`fire`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L820)<br>`func (g *guild) fire(log *logx.Logger, alreadyDeleted ...bool)` | fire is CGuildMgr::FireGuild / CGuild::Fire. |
+| [`guildInvite`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L848)<br>`func (s *Session) guildInvite(targetID uint32)` | guildInvite (0x0D05): an admin invites a user of its map and country. |
+| [`guildInviteAnswer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L874)<br>`func (s *Session) guildInviteAnswer(accept bool)` | guildInviteAnswer (0x0D06): accept byte, answered to the inviter. |
+| [`joinUser`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L903)<br>`func (g *guild) joinUser(p *ConnectedPlayer, log *logx.Logger) bool` | joinUser is CGuild::JoinUser: an online user joins at rank 9. |
+| [`buildGuildMemberAdded`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L926)<br>`func buildGuildMemberAdded(m *guildMember) []byte` | buildGuildMemberAdded (0x0D14): online byte and the 29-byte member. |
+| [`guildApply`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L938)<br>`func (s *Session) guildApply(guildID uint32)` | guildApply (0x0D07): guild id; CGuild::JoinRequest. |
+| [`cancelApplication`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L971)<br>`func (g *guild) cancelApplication(p *ConnectedPlayer)` | cancelApplication is CGuild::JoinRequestCancle. |
+| [`guildAnswerApplicant`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L986)<br>`func (s *Session) guildAnswerApplicant(accept bool, charID uint32)` | guildAnswerApplicant (0x0D08): accept byte, char id; JoinOK / JoinNO. |
+| [`guildLeave`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L1037)<br>`func (s *Session) guildLeave()` | guildLeave (0x0D09): CGuild::JoinLeave; the master leaves only alone, and an emptied guild is disbanded. |
+| [`guildExpel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L1075)<br>`func (s *Session) guildExpel(charID uint32)` | guildExpel (0x0D0A): CGuild::JoinExpel, only lower ranks. |
+| [`guildChangeRank`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L1115)<br>`func (s *Session) guildChangeRank(direction uint8, charID uint32)` | guildChangeRank (0x0D0C): direction (0 promote, 1 demote), char id; CGuild::ChangeGuildUserLevel. |
+| [`guildRemark`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L1151)<br>`func (s *Session) guildRemark(p []byte)` | guildRemark (0x0D20): remark[65]; master only, no quote characters. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -1413,6 +1503,16 @@ type guildDuel struct {
 
 </details>
 
+### healthassist.go
+
+[server/internal/world/healthassist.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/healthassist.go#L1)
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`detailHealthAssist`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/healthassist.go#L3)<br>`const detailHealthAssist = 87` | buff: SP and/or MP take the damage before HP |
+| [`healthAssistLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/healthassist.go#L7)<br>`func (s *Session) healthAssistLevel() uint8` | healthAssistLevel is CUser +0x1338: the level of the active Health Assistant (AddApplySkillBuff case 0x57), 0 without it. |
+| [`absorbHealthAssist`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/healthassist.go#L21)<br>`func (s *Session) absorbHealthAssist(hp uint32) uint32` | absorbHealthAssist is the Health Assistant part of CUser::Damage (0x0044c259): level 1 spends SP against the hit, level 2 MP, level 3 SP and then MP, point for point; what is left is the HP damage. Other levels do nothing. The amounts really taken are left in s.assisted (HP, SP, MP) so the result packets can show them. |
+
 ### instance.go
 
 [server/internal/world/instance.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/instance.go#L1)
@@ -1461,20 +1561,20 @@ Direct GX dependencies: `server/internal/db`, `server/internal/packet`.
 | [`consumeOne`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L214)<br>`func (s *Session) consumeOne(i int) (db.Item, error)` | consumeOne decrements the item at index i by one, persisting it. |
 | [`cooldownForReqIg`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L231)<br>`func cooldownForReqIg(reqIg uint8) time.Duration` | See the source definition and the subsystem ownership contract. |
 | [`handleUseItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L237)<br>`func (s *Session) handleUseItem(p []byte)` | handleUseItem (0x050A): bag, slot. |
-| [`healDelta`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L372)<br>`func (s *Session) healDelta(hp, mp, sp uint32) (uint32, uint32, uint32)` | healDelta raises effective HP/MP/SP by up to the given amounts, applied to the durable absolute fields. Returns the actual amounts gained. |
-| [`spendDelta`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L383)<br>`func (s *Session) spendDelta(mp, sp uint32)` | spendDelta lowers effective MP/SP by the given amounts (as deltas). |
-| [`handleChangeAppearance`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L391)<br>`func (s *Session) handleChangeAppearance(p []byte)` | handleChangeAppearance (0x0226): bag, slot, hair, face, height, sex. |
-| [`broadcastNear`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L433)<br>`func (s *Session) broadcastNear(frame []byte, label string, includeSelf bool)` | broadcastNear sends to viewers within the viewport that may see this character; includeSelf also echoes it to this session. |
-| [`handleDropItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L443)<br>`func (s *Session) handleDropItem(p []byte)` | handleDropItem (0x0206): bag, slot, count. |
-| [`equipmentChanged`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L501)<br>`func (s *Session) equipmentChanged(slots []uint8)` | equipmentChanged pushes 0x0507 for the slots to self and viewers. |
-| [`mobGoldBonus`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L517)<br>`func (s *Session) mobGoldBonus(amount uint32) uint32` | mobGoldBonus is ItemGet's mob-gold rate: ability 44's percent, +20 with the White Tiger charm, +50 with the Red Phoenix. |
-| [`handlePickupItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L542)<br>`func (s *Session) handlePickupItem(p []byte)` | handlePickupItem (0x0205): map item id. |
-| [`moveItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L616)<br>`func (s *Session) moveItem(srcBag, srcSlot, destBag, destSlot uint8) (frame []byte, ok bool)` | moveItem performs an inventory move/swap/merge and returns the 0x0204. |
-| [`planMoveItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L622)<br>`func (s *Session) planMoveItem(srcBag, srcSlot, destBag, destSlot uint8) ([]byte, bool)` | See the source definition and the subsystem ownership contract. |
-| [`handleItemBagToBag`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L676)<br>`func (s *Session) handleItemBagToBag(p []byte)` | handleItemBagToBag (0x0204): src bag/slot, dest bag/slot. |
-| [`equipAllowed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L726)<br>`func (s *Session) equipAllowed(srcBag, srcSlot, destBag, destSlot uint8) bool` | equipAllowed checks both directions of a move that touches the equipment bag. |
-| [`equipmentMoveFailure`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L730)<br>`func (s *Session) equipmentMoveFailure(srcBag, srcSlot, destBag, destSlot uint8) string` | See the source definition and the subsystem ownership contract. |
-| [`planGiveItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L756)<br>`func planGiveItem(items *[]db.Item, tpl *db.Item, count, maxStack uint16) (packets [][]byte, left uint16)` | planGiveItem uses the native placement/stacking rules on a private copy. It allocates identifiers but performs no writes or network operations. |
+| [`healDelta`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L386)<br>`func (s *Session) healDelta(hp, mp, sp uint32) (uint32, uint32, uint32)` | healDelta raises effective HP/MP/SP by up to the given amounts, applied to the durable absolute fields. Returns the actual amounts gained. |
+| [`spendDelta`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L397)<br>`func (s *Session) spendDelta(mp, sp uint32)` | spendDelta lowers effective MP/SP by the given amounts (as deltas). |
+| [`handleChangeAppearance`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L405)<br>`func (s *Session) handleChangeAppearance(p []byte)` | handleChangeAppearance (0x0226): bag, slot, hair, face, height, sex. |
+| [`broadcastNear`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L447)<br>`func (s *Session) broadcastNear(frame []byte, label string, includeSelf bool)` | broadcastNear sends to viewers within the viewport that may see this character; includeSelf also echoes it to this session. |
+| [`handleDropItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L457)<br>`func (s *Session) handleDropItem(p []byte)` | handleDropItem (0x0206): bag, slot, count. |
+| [`equipmentChanged`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L515)<br>`func (s *Session) equipmentChanged(slots []uint8)` | equipmentChanged pushes 0x0507 for the slots to self and viewers. |
+| [`mobGoldBonus`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L531)<br>`func (s *Session) mobGoldBonus(amount uint32) uint32` | mobGoldBonus is ItemGet's mob-gold rate: ability 44's percent, +20 with the White Tiger charm, +50 with the Red Phoenix. |
+| [`handlePickupItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L556)<br>`func (s *Session) handlePickupItem(p []byte)` | handlePickupItem (0x0205): map item id. |
+| [`moveItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L630)<br>`func (s *Session) moveItem(srcBag, srcSlot, destBag, destSlot uint8) (frame []byte, ok bool)` | moveItem performs an inventory move/swap/merge and returns the 0x0204. |
+| [`planMoveItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L636)<br>`func (s *Session) planMoveItem(srcBag, srcSlot, destBag, destSlot uint8) ([]byte, bool)` | See the source definition and the subsystem ownership contract. |
+| [`handleItemBagToBag`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L690)<br>`func (s *Session) handleItemBagToBag(p []byte)` | handleItemBagToBag (0x0204): src bag/slot, dest bag/slot. |
+| [`equipAllowed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L740)<br>`func (s *Session) equipAllowed(srcBag, srcSlot, destBag, destSlot uint8) bool` | equipAllowed checks both directions of a move that touches the equipment bag. |
+| [`equipmentMoveFailure`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L744)<br>`func (s *Session) equipmentMoveFailure(srcBag, srcSlot, destBag, destSlot uint8) string` | See the source definition and the subsystem ownership contract. |
+| [`planGiveItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L770)<br>`func planGiveItem(items *[]db.Item, tpl *db.Item, count, maxStack uint16) (packets [][]byte, left uint16)` | planGiveItem uses the native placement/stacking rules on a private copy. It allocates identifiers but performs no writes or network operations. |
 
 ### inventory_operation.go
 
@@ -1526,6 +1626,44 @@ Direct GX dependencies: `server/internal/db`, `server/internal/packet`.
 | [`itemBuffSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/item_skills.go#L11)<br>`func itemBuffSkill(d *db.ItemDef) *db.SkillDef` | All consumable Range/AttackTime buff references use the same native UseItemSkill -> BuffUser presentation, including commercial item skills. |
 | [`announceItemSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/item_skills.go#L21)<br>`func (s *Session) announceItemSkill(sk *db.SkillDef)` | See the source definition and the subsystem ownership contract. |
 | [`canUseExpReset`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/item_skills.go#L32)<br>`func (s *Session) canUseExpReset() bool` | Native ItemUse special 50: only the two arena maps, after half a level. |
+
+### itemboxes.go
+
+[server/internal/world/itemboxes.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemboxes.go#L1)
+
+Direct GX dependencies: `internal/itemboxes`, `internal/worlddrops`, `server/internal/db`, `server/internal/logx`.
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`specialItemBox`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemboxes.go#L16)<br>`const specialItemBox = 42` | See the source definition and the subsystem ownership contract. |
+| [`boxReward`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemboxes.go#L18)<br>`type boxReward` | See the source definition and the subsystem ownership contract. |
+| [`itemBox`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemboxes.go#L23)<br>`type itemBox` | See the source definition and the subsystem ownership contract. |
+| [`itemBoxCatalog`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemboxes.go#L29)<br>`var itemBoxCatalog atomic.Pointer[map[int16]itemBox]` | See the source definition and the subsystem ownership contract. |
+| [`loadItemBoxes`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemboxes.go#L31)<br>`func loadItemBoxes(log *logx.Logger) error` | See the source definition and the subsystem ownership contract. |
+| [`compileItemBoxes`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemboxes.go#L48)<br>`func compileItemBoxes(boxes []itemboxes.Box, defs *db.Defs, log logPrinter) map[int16]itemBox` | See the source definition and the subsystem ownership contract. |
+| [`roll`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemboxes.go#L90)<br>`func (b itemBox) roll(draw func(uint64) uint64, award func(*db.ItemDef))` | See the source definition and the subsystem ownership contract. |
+| [`boxItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemboxes.go#L109)<br>`func boxItem(def *db.ItemDef) db.Item` | See the source definition and the subsystem ownership contract. |
+| [`canOpen`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemboxes.go#L113)<br>`func (b itemBox) canOpen(items []db.Item) bool` | See the source definition and the subsystem ownership contract. |
+| [`openItemBox`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemboxes.go#L155)<br>`func (s *Session) openItemBox(slot int, index int16) bool` | See the source definition and the subsystem ownership contract. |
+
+<details><summary>Type definitions and owned fields</summary>
+
+```go
+type boxReward struct {
+	items  []*db.ItemDef
+	chance uint64
+}
+```
+
+```go
+type itemBox struct {
+	boxType uint8
+	total   uint64
+	rewards []boxReward
+}
+```
+
+</details>
 
 ### itemmall.go
 
@@ -1585,7 +1723,7 @@ Direct GX dependencies: `server/internal/db`.
 
 [server/internal/world/killcount.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L1)
 
-Direct GX dependencies: `internal/data/sdata`, `server/internal/db`, `server/internal/logx`, `server/internal/packet`.
+Direct GX dependencies: `internal/blessingrules`, `internal/proto`, `server/internal/db`, `server/internal/logx`, `server/internal/packet`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
@@ -1595,27 +1733,30 @@ Direct GX dependencies: `internal/data/sdata`, `server/internal/db`, `server/int
 | [`kcTier`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L56)<br>`type kcTier` | See the source definition and the subsystem ownership contract. |
 | [`kcCountry`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L61)<br>`type kcCountry` | See the source definition and the subsystem ownership contract. |
 | [`kcMu`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L70)<br>`var kcMu sync.Mutex` | See the source definition and the subsystem ownership contract. |
-| [`kcTiers`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L71)<br>`var kcTiers [2][]kcTier` | See the source definition and the subsystem ownership contract. |
-| [`kcWorld`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L72)<br>`var kcWorld` | See the source definition and the subsystem ownership contract. |
-| [`loadKillStatus`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L76)<br>`func loadKillStatus(log *logx.Logger) error` | loadKillStatus is CGameData::LoadKCStatus. |
-| [`kcTierFor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L114)<br>`func kcTierFor(c int, count uint32) int` | kcTierFor is CGameData::GetKCStatusByCount (-1 below the first tier). |
-| [`kcMaxKill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L124)<br>`func kcMaxKill(c int) uint32` | See the source definition and the subsystem ownership contract. |
-| [`setKillCountLocked`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L132)<br>`func setKillCountLocked(c int, count uint32, now time.Time)` | setKillCountLocked is CWorld::SetKillCount / InitKillCount for c. |
-| [`InitKillCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L147)<br>`func InitKillCount(log *logx.Logger)` | InitKillCount loads the saved counts at world start. |
-| [`AddKillCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L161)<br>`func AddKillCount(c uint8, n uint32, log logPrinter)` | AddKillCount is CWorld::AddKillCount for country c. |
-| [`TickKillCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L205)<br>`func TickKillCount(now time.Time, log logPrinter)` | TickKillCount is CWorld::UpdateKillCount. |
-| [`kcSave`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L240)<br>`func kcSave(light, dark uint32, log logPrinter)` | kcSave stores both counts; without a WorldInfo row (the world calendar creates it at start) it creates the row first. |
-| [`kcStore`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L247)<br>`var kcStore` | kcStore is the storage step (tests replace it). |
-| [`kcAnnounce`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L258)<br>`func kcAnnounce(c int)` | kcAnnounce is CWorldThread::SendAllKillCount: 0x020F to the country. |
-| [`kcApplyCountry`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L274)<br>`func kcApplyCountry(c int)` | kcApplyCountry is ApplyKillCount: every user of c refreshes its stats. |
-| [`buildKCStatus`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L283)<br>`func buildKCStatus(c uint8) []byte` | buildKCStatus is CUser::SendKCStatus (0x0211). |
-| [`kcStatus`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L302)<br>`func kcStatus(c uint8) [kcTypes]int32` | kcStatus is the country's current tier types (zero below the first). |
-| [`kcAbility`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L312)<br>`var kcAbility` | kcAbility maps the flat KC types onto SetSkillAbility kinds (same field). |
-| [`applyKCStatus`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L315)<br>`func applyKCStatus(e *EquipmentStats, c uint8)` | applyKCStatus adds the country tier's user types to the stats. |
-| [`kcPercent`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L329)<br>`func kcPercent(base uint32, v int32) uint32` | kcPercent is UpdateKCStatus' (int)((float)(base * value) * 0.01). |
-| [`kcWorldType`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L337)<br>`func kcWorldType(c uint8, typ int) int32` | kcWorldType is a country-wide type (24 gem chance, 25 exp loss cut). |
-| [`SubKillCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L341)<br>`func SubKillCount(c uint8, n uint32, log logPrinter)` | SubKillCount is the obelisk capture debit. Active blessing freezes both countries, including subtraction; counts cannot wrap below zero. |
-| [`addKillCountBatch`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L370)<br>`func addKillCountBatch(country uint8, count uint32, log logPrinter)` | Keep threshold/hold semantics identical to individual kill credits while reducing a burst to at most one update per country tier. |
+| [`kcSendMu`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L71)<br>`var kcSendMu sync.Mutex` | See the source definition and the subsystem ownership contract. |
+| [`kcTiers`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L72)<br>`var kcTiers []kcTier` | See the source definition and the subsystem ownership contract. |
+| [`kcWorld`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L73)<br>`var kcWorld` | See the source definition and the subsystem ownership contract. |
+| [`loadKillStatus`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L77)<br>`func loadKillStatus(log *logx.Logger) error` | loadKillStatus is CGameData::LoadKCStatus. |
+| [`kcTierFor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L103)<br>`func kcTierFor(count uint32) int` | kcTierFor is CGameData::GetKCStatusByCount (-1 below the first tier). |
+| [`kcMaxKill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L113)<br>`func kcMaxKill() uint32` | See the source definition and the subsystem ownership contract. |
+| [`setKillCountLocked`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L121)<br>`func setKillCountLocked(c int, count uint32, now time.Time)` | setKillCountLocked is CWorld::SetKillCount / InitKillCount for c. |
+| [`InitKillCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L136)<br>`func InitKillCount(log *logx.Logger)` | InitKillCount loads the saved counts at world start. |
+| [`AddKillCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L150)<br>`func AddKillCount(c uint8, n uint32, log logPrinter)` | AddKillCount is CWorld::AddKillCount for country c. |
+| [`TickKillCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L194)<br>`func TickKillCount(now time.Time, log logPrinter)` | TickKillCount is CWorld::UpdateKillCount. |
+| [`kcSave`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L229)<br>`func kcSave(light, dark uint32, log logPrinter)` | kcSave stores both counts; without a WorldInfo row (the world calendar creates it at start) it creates the row first. |
+| [`kcStore`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L236)<br>`var kcStore` | kcStore is the storage step (tests replace it). |
+| [`kcBroadcast`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L247)<br>`func kcBroadcast(c int, snapshot bool)` | kcBroadcast sends the native country count and, on state changes, the GX snapshot. |
+| [`kcApplyCountry`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L272)<br>`func kcApplyCountry(c int)` | kcApplyCountry is ApplyKillCount: every user of c refreshes its stats. |
+| [`buildKCStatus`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L281)<br>`func buildKCStatus(c uint8) []byte` | buildKCStatus is CUser::SendKCStatus (0x0211). |
+| [`buildBlessingSnapshot`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L299)<br>`func buildBlessingSnapshot(c uint8) []byte` | See the source definition and the subsystem ownership contract. |
+| [`blessingSnapshotLocked`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L305)<br>`func blessingSnapshotLocked(c uint8, entry bool) []byte` | See the source definition and the subsystem ownership contract. |
+| [`kcStatus`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L339)<br>`func kcStatus(c uint8) [kcTypes]int32` | kcStatus is the country's current tier types (zero below the first). |
+| [`kcAbility`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L349)<br>`var kcAbility` | kcAbility maps the flat KC types onto SetSkillAbility kinds (same field). |
+| [`applyKCStatus`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L352)<br>`func applyKCStatus(e *EquipmentStats, c uint8)` | applyKCStatus adds the country tier's user types to the stats. |
+| [`kcPercent`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L366)<br>`func kcPercent(base uint32, v int32) uint32` | kcPercent is UpdateKCStatus' (int)((float)(base * value) * 0.01). |
+| [`kcWorldType`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L375)<br>`func kcWorldType(c uint8, typ int) int32` | kcWorldType is a country-wide type (24 gem chance, 25 exp loss cut). |
+| [`SubKillCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L379)<br>`func SubKillCount(c uint8, n uint32, log logPrinter)` | SubKillCount is the obelisk capture debit. Active blessing freezes both countries, including subtraction; counts cannot wrap below zero. |
+| [`addKillCountBatch`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L408)<br>`func addKillCountBatch(country uint8, count uint32, log logPrinter)` | Keep threshold/hold semantics identical to individual kill credits while reducing a burst to at most one update per country tier. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -1664,6 +1805,32 @@ Direct GX dependencies: `internal/mapgeometry`, `internal/proto`, `server/intern
 | [`tickBossLocked`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/linked_bosses.go#L70)<br>`func tickBossLocked(s *mapShard, b *linkedBoss, now time.Time, out *[]eventPublication)` | See the source definition and the subsystem ownership contract. |
 | [`initializeInstanceBosses`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/linked_bosses.go#L101)<br>`func initializeInstanceBosses(zone, base uint16)` | Each instance gets its own linked boss phases. Primary-map obelisks are deliberately not copied into party/guild instances. |
 | [`syncBossPortal`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/linked_bosses.go#L126)<br>`func syncBossPortal(b *linkedBoss)` | See the source definition and the subsystem ownership contract. |
+
+### map_access.go
+
+[server/internal/world/map_access.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/map_access.go#L1)
+
+Direct GX dependencies: `server/internal/db`.
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`canEnterMap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/map_access.go#L5)<br>`func (s *Session) canEnterMap(mapID, level uint16) bool` | See the source definition and the subsystem ownership contract. |
+| [`mapLevelAllowed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/map_access.go#L9)<br>`func mapLevelAllowed(mapID, level uint16, gm bool) bool` | See the source definition and the subsystem ownership contract. |
+| [`birthPosition`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/map_access.go#L15)<br>`func birthPosition(ch *db.Character) MapPos` | See the source definition and the subsystem ownership contract. |
+| [`respawnDestination`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/map_access.go#L19)<br>`func (s *Session) respawnDestination(ch *db.Character) (uint16, float32, float32, float32)` | See the source definition and the subsystem ownership contract. |
+| [`characterRespawn`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/map_access.go#L23)<br>`func characterRespawn(ch *db.Character, faction uint8, gm bool) (uint16, float32, float32, float32)` | See the source definition and the subsystem ownership contract. |
+| [`enforceMapLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/map_access.go#L31)<br>`func (s *Session) enforceMapLevel()` | See the source definition and the subsystem ownership contract. |
+
+### map_curses.go
+
+[server/internal/world/map_curses.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/map_curses.go#L1)
+
+Direct GX dependencies: `server/internal/db`.
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`mapCurseDef`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/map_curses.go#L10)<br>`func mapCurseDef(defs *db.Defs, id uint16) *db.SkillDef` | See the source definition and the subsystem ownership contract. |
+| [`refreshMapCurses`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/map_curses.go#L18)<br>`func (s *Session) refreshMapCurses(publish bool)` | See the source definition and the subsystem ownership contract. |
 
 ### mapitems.go
 
@@ -1825,14 +1992,14 @@ type mobAICommand struct {
 
 [server/internal/world/mob_ai_speech.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_ai_speech.go#L1)
 
-Direct GX dependencies: `server/internal/packet`.
+Direct GX dependencies: `internal/mobaimessages`, `server/internal/db`, `server/internal/packet`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`mobAIStrings`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_ai_speech.go#L16)<br>`var mobAIStrings` | See the source definition and the subsystem ownership contract. |
-| [`loadMobAIStrings`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_ai_speech.go#L18)<br>`func loadMobAIStrings() error` | See the source definition and the subsystem ownership contract. |
-| [`buildMobAIMessage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_ai_speech.go#L49)<br>`func buildMobAIMessage(owner uint32, index uint16, text string, indexed bool) []byte` | See the source definition and the subsystem ownership contract. |
-| [`publishMobAISpeech`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_ai_speech.go#L68)<br>`func publishMobAISpeech(c mobAICommand)` | See the source definition and the subsystem ownership contract. |
+| [`mobAIStrings`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_ai_speech.go#L12)<br>`var mobAIStrings` | See the source definition and the subsystem ownership contract. |
+| [`loadMobAIStrings`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_ai_speech.go#L14)<br>`func loadMobAIStrings() error` | See the source definition and the subsystem ownership contract. |
+| [`buildMobAIMessage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_ai_speech.go#L33)<br>`func buildMobAIMessage(owner uint32, index uint16, text string, indexed bool) []byte` | See the source definition and the subsystem ownership contract. |
+| [`publishMobAISpeech`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_ai_speech.go#L52)<br>`func publishMobAISpeech(c mobAICommand)` | See the source definition and the subsystem ownership contract. |
 
 ### mob_navigation.go
 
@@ -1958,54 +2125,72 @@ Direct GX dependencies: `internal/proto`, `server/internal/db`, `server/internal
 | [`savePosition`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L42)<br>`func (s *Session) savePosition()` | savePosition persists the character (usp_Save_Char_Info_E). |
 | [`syncPlayer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L54)<br>`func (s *Session) syncPlayer()` | See the source definition and the subsystem ownership contract. |
 | [`applyTeleport`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L63)<br>`func (s *Session) applyTeleport(mapID uint16, x, y, z float32, label string, gmDirect ...bool)` | applyTeleport is the single path for every teleport (portals, town, resurrection): moves the character, persists it, acks the client, introduces it to viewers at the destination and refreshes visibility. |
-| [`handleCharacterMove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L129)<br>`func (s *Session) handleCharacterMove(p []byte)` | handleCharacterMove (0x0501): motion:u8, direction:u16, x, y, z:f32. |
-| [`handleEnteredPortal`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L197)<br>`func (s *Session) handleEnteredPortal(index uint8)` | See the source definition and the subsystem ownership contract. |
-| [`isTownCommand`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L210)<br>`func isTownCommand(message string) bool` | See the source definition and the subsystem ownership contract. |
-| [`executeTown`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L217)<br>`func (s *Session) executeTown()` | executeTown moves the character to the nearest faction spawn area on its map (also the escape hatch while dead). |
-| [`deathExpPercent`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L232)<br>`const deathExpPercent = 5` | deathExpPercent is CUser::Death's drop without charms (deathExpLoss). |
-| [`expDrop`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L236)<br>`func expDrop(ch *db.Character, percent int, faction uint8) uint32` | expDrop is CUser::ExpDrop (0x0045ad50): above level 10, percent of the level's exp span, never below the level's start. |
-| [`returnToTownDelay`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L256)<br>`const returnToTownDelay = 10 * time.Second` | returnToTownDelay is 0x0556's tick + 10000 (CUser::PacketPC). |
-| [`handleReturnToTown`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L260)<br>`func (s *Session) handleReturnToTown()` | handleReturnToTown (0x0556): alive and with no move pending, the user is moved to its bind point 10 s later (UpdateResetPosition, type 0). |
-| [`cancelMove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L269)<br>`func (s *Session) cancelMove()` | cancelMove is CUser::CancleMove for the type-0 move: moving, attacking, casting or being hit drops it without a reply. |
-| [`tickReturnToTown`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L271)<br>`func (s *Session) tickReturnToTown()` | See the source definition and the subsystem ownership contract. |
+| [`handleCharacterMove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L136)<br>`func (s *Session) handleCharacterMove(p []byte)` | handleCharacterMove (0x0501): motion:u8, direction:u16, x, y, z:f32. |
+| [`handleEnteredPortal`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L207)<br>`func (s *Session) handleEnteredPortal(index uint8)` | See the source definition and the subsystem ownership contract. |
+| [`isTownCommand`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L220)<br>`func isTownCommand(message string) bool` | See the source definition and the subsystem ownership contract. |
+| [`executeTown`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L227)<br>`func (s *Session) executeTown()` | executeTown moves the character to the nearest faction spawn area on its map (also the escape hatch while dead). |
+| [`deathExpPercent`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L242)<br>`const deathExpPercent = 5` | deathExpPercent is CUser::Death's drop without charms (deathExpLoss). |
+| [`expDrop`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L246)<br>`func expDrop(ch *db.Character, percent int, faction uint8) uint32` | expDrop is CUser::ExpDrop (0x0045ad50): above level 10, percent of the level's exp span, never below the level's start. |
+| [`returnToTownDelay`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L266)<br>`const returnToTownDelay = 10 * time.Second` | returnToTownDelay is 0x0556's tick + 10000 (CUser::PacketPC). |
+| [`handleReturnToTown`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L270)<br>`func (s *Session) handleReturnToTown()` | handleReturnToTown (0x0556): alive and with no move pending, the user is moved to its bind point 10 s later (UpdateResetPosition, type 0). |
+| [`cancelMove`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L279)<br>`func (s *Session) cancelMove()` | cancelMove is CUser::CancleMove for the type-0 move: moving, attacking, casting or being hit drops it without a reply. |
+| [`tickReturnToTown`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement.go#L281)<br>`func (s *Session) tickReturnToTown()` | See the source definition and the subsystem ownership contract. |
+
+### movement_rune.go
+
+[server/internal/world/movement_rune.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement_rune.go#L1)
+
+Direct GX dependencies: `server/internal/db`.
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`specialMovementRune`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement_rune.go#L15)<br>`const specialMovementRune = 32` | The Movement Rune (Special 32, CUser::ItemUse case 0x20 at 0x465e55): used on a selected member of the user's party, it takes five seconds (move type 5, 0x1388 ms later) and carries the user to where that member stands. The member's state does not matter: a dead member can be moved to. |
+| [`movementRuneTime`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement_rune.go#L16)<br>`const movementRuneTime = 5 * time.Second` | The Movement Rune (Special 32, CUser::ItemUse case 0x20 at 0x465e55): used on a selected member of the user's party, it takes five seconds (move type 5, 0x1388 ms later) and carries the user to where that member stands. The member's state does not matter: a dead member can be moved to. |
+| [`movementRuneCast`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement_rune.go#L19)<br>`type movementRuneCast` | See the source definition and the subsystem ownership contract. |
+| [`movementRuneTarget`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement_rune.go#L25)<br>`func (s *Session) movementRuneTarget(id uint32) (*ConnectedPlayer, string)` | movementRuneTarget is the party member with that id, if the rune can go to it. |
+| [`beginMovementRune`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement_rune.go#L40)<br>`func (s *Session) beginMovementRune(i int, def *db.ItemDef)` | See the source definition and the subsystem ownership contract. |
+| [`cancelMovementRune`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement_rune.go#L86)<br>`func (s *Session) cancelMovementRune()` | See the source definition and the subsystem ownership contract. |
+| [`tickMovementRune`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/movement_rune.go#L97)<br>`func (s *Session) tickMovementRune(now time.Time)` | See the source definition and the subsystem ownership contract. |
+
+<details><summary>Type definitions and owned fields</summary>
+
+```go
+type movementRuneCast struct {
+	target uint32
+	ends   time.Time
+}
+```
+
+</details>
 
 ### npcquest.go
 
 [server/internal/world/npcquest.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L1)
 
-Direct GX dependencies: `server/internal/db`, `server/internal/logx`, `server/internal/packet`.
+Direct GX dependencies: `internal/npcquest`, `server/internal/db`, `server/internal/logx`, `server/internal/packet`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`npcTypeShop`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L22)<br>`const npcTypeShop = 1` | See the source definition and the subsystem ownership contract. |
-| [`npcTypeGatekeeper`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L23)<br>`const npcTypeGatekeeper = 2` | See the source definition and the subsystem ownership contract. |
-| [`npcTypeCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L24)<br>`const npcTypeCount = 13` | See the source definition and the subsystem ownership contract. |
-| [`gatekeeperReach`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L25)<br>`const gatekeeperReach = 30.0` | See the source definition and the subsystem ownership contract. |
-| [`npcGate`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L28)<br>`type npcGate` | See the source definition and the subsystem ownership contract. |
-| [`npcDef`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L35)<br>`type npcDef` | See the source definition and the subsystem ownership contract. |
-| [`npcDefs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L48)<br>`var npcDefs [npcTypeCount][]npcDef` | See the source definition and the subsystem ownership contract. |
-| [`sdataReader`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L50)<br>`type sdataReader` | See the source definition and the subsystem ownership contract. |
-| [`errShortSData`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L55)<br>`var errShortSData` | See the source definition and the subsystem ownership contract. |
-| [`take`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L57)<br>`func (r *sdataReader) take(n int) []byte` | See the source definition and the subsystem ownership contract. |
-| [`u32`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L66)<br>`func (r *sdataReader) u32() uint32` | See the source definition and the subsystem ownership contract. |
-| [`u16`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L67)<br>`func (r *sdataReader) u16() uint16` | See the source definition and the subsystem ownership contract. |
-| [`u8`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L68)<br>`func (r *sdataReader) u8() uint8` | See the source definition and the subsystem ownership contract. |
-| [`f32`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L69)<br>`func (r *sdataReader) f32() float32` | See the source definition and the subsystem ownership contract. |
-| [`str`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L72)<br>`func (r *sdataReader) str() string` | See the source definition and the subsystem ownership contract. |
-| [`words`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L82)<br>`func (r *sdataReader) words()` | See the source definition and the subsystem ownership contract. |
-| [`loadNpcQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L87)<br>`func loadNpcQuest(log *logx.Logger) (err error)` | See the source definition and the subsystem ownership contract. |
-| [`wordList`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L173)<br>`func (r *sdataReader) wordList() []uint16` | See the source definition and the subsystem ownership contract. |
-| [`findNpcDef`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L186)<br>`func findNpcDef(npcType uint8, typeID uint16) *npcDef` | findNpcDef is GetNpc (0x0041d640): by type and row. |
-| [`npcOnMap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L193)<br>`func npcOnMap(mapID uint16, id uint32) (MapNpc, bool)` | See the source definition and the subsystem ownership contract. |
-| [`buildShopBuyResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L202)<br>`func buildShopBuyResult(result, bag, slot, itemType, typeID uint8, count uint16, money uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`handleShopBuy`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L213)<br>`func (s *Session) handleShopBuy(p []byte)` | handleShopBuy (0x0702): npc id, item index, count; CUser::PacketShop (0x0046af10). Result 0 bought, 1 not enough gold, 2 no room. A stack must take the whole purchase; otherwise the first free slot is used. |
-| [`planShopBuy`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L214)<br>`func (s *Session) planShopBuy(p []byte)` | See the source definition and the subsystem ownership contract. |
-| [`buildGatekeeperResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L283)<br>`func buildGatekeeperResult(ok bool, money uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`handleGatekeeper`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L293)<br>`func (s *Session) handleGatekeeper(p []byte)` | handleGatekeeper (0x020C): npc id, destination 0-2. A gatekeeper of the character's faction (or neutral) within 30 units moves it for the destination's fee. |
-| [`npcUseMu`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L344)<br>`var npcUseMu sync.Mutex` | NPC usage (CUser::PacketNpc 0x00467510): 0x0E04 records the NPC a player is talking to; an NPC in use stops patrolling. |
-| [`npcUsers`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L345)<br>`var npcUsers` | NPC usage (CUser::PacketNpc 0x00467510): 0x0E04 records the NPC a player is talking to; an NPC in use stops patrolling. |
-| [`useNpc`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L348)<br>`func (s *Session) useNpc(id uint32)` | See the source definition and the subsystem ownership contract. |
-| [`npcInUse`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L370)<br>`func npcInUse(id uint32) bool` | See the source definition and the subsystem ownership contract. |
+| [`npcTypeShop`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L20)<br>`const npcTypeShop = 1` | See the source definition and the subsystem ownership contract. |
+| [`npcTypeGatekeeper`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L21)<br>`const npcTypeGatekeeper = 2` | See the source definition and the subsystem ownership contract. |
+| [`npcTypeCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L22)<br>`const npcTypeCount = 13` | See the source definition and the subsystem ownership contract. |
+| [`gatekeeperReach`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L23)<br>`const gatekeeperReach = 30.0` | See the source definition and the subsystem ownership contract. |
+| [`npcGate`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L26)<br>`type npcGate` | See the source definition and the subsystem ownership contract. |
+| [`npcDef`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L32)<br>`type npcDef` | See the source definition and the subsystem ownership contract. |
+| [`npcDefs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L45)<br>`var npcDefs [npcTypeCount][]npcDef` | See the source definition and the subsystem ownership contract. |
+| [`loadNpcQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L47)<br>`func loadNpcQuest(log *logx.Logger) error` | See the source definition and the subsystem ownership contract. |
+| [`buildNPCQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L74)<br>`func buildNPCQuest(c npcquest.Catalog) ([npcTypeCount][]npcDef, []questDef, map[[2]uint8]questItemLink)` | See the source definition and the subsystem ownership contract. |
+| [`findNpcDef`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L127)<br>`func findNpcDef(npcType uint8, typeID uint16) *npcDef` | findNpcDef is GetNpc (0x0041d640): by type and row. |
+| [`npcOnMap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L134)<br>`func npcOnMap(mapID uint16, id uint32) (MapNpc, bool)` | See the source definition and the subsystem ownership contract. |
+| [`buildShopBuyResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L143)<br>`func buildShopBuyResult(result, bag, slot, itemType, typeID uint8, count uint16, money uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`handleShopBuy`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L154)<br>`func (s *Session) handleShopBuy(p []byte)` | handleShopBuy (0x0702): npc id, item index, count; CUser::PacketShop (0x0046af10). Result 0 bought, 1 not enough gold, 2 no room. A stack must take the whole purchase; otherwise the first free slot is used. |
+| [`planShopBuy`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L155)<br>`func (s *Session) planShopBuy(p []byte)` | See the source definition and the subsystem ownership contract. |
+| [`buildGatekeeperResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L224)<br>`func buildGatekeeperResult(ok bool, money uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`handleGatekeeper`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L234)<br>`func (s *Session) handleGatekeeper(p []byte)` | handleGatekeeper (0x020C): npc id, destination 0-2. A gatekeeper of the character's faction (or neutral) within 30 units moves it for the destination's fee. |
+| [`npcUseMu`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L285)<br>`var npcUseMu sync.Mutex` | NPC usage (CUser::PacketNpc 0x00467510): 0x0E04 records the NPC a player is talking to; an NPC in use stops patrolling. |
+| [`npcUsers`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L286)<br>`var npcUsers` | NPC usage (CUser::PacketNpc 0x00467510): 0x0E04 records the NPC a player is talking to; an NPC in use stops patrolling. |
+| [`useNpc`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L289)<br>`func (s *Session) useNpc(id uint32)` | See the source definition and the subsystem ownership contract. |
+| [`npcInUse`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L311)<br>`func npcInUse(id uint32) bool` | See the source definition and the subsystem ownership contract. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -2013,7 +2198,6 @@ Direct GX dependencies: `server/internal/db`, `server/internal/logx`, `server/in
 type npcGate struct {
 	MapID   uint16
 	X, Y, Z float32
-	Name    string
 	Money   uint32
 }
 ```
@@ -2030,13 +2214,6 @@ type npcDef struct {
 	// stNpcInfo +0x08 / +0x0C: patrol step and step interval (ms).
 	MoveDistance, MoveSpeed int32
 	Gates                   [3]npcGate
-}
-```
-
-```go
-type sdataReader struct {
-	b   []byte
-	pos int
 }
 ```
 
@@ -2057,46 +2234,48 @@ Direct GX dependencies: `internal/proto`, `server/internal/db`, `server/internal
 
 [server/internal/world/party.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L1)
 
-Direct GX dependencies: `server/internal/packet`.
+Direct GX dependencies: `internal/proto`, `server/internal/packet`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`partyMax`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L23)<br>`const partyMax = 7` | See the source definition and the subsystem ownership contract. |
-| [`partyInviteWindow`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L24)<br>`const partyInviteWindow = 30 * time.Second` | See the source definition and the subsystem ownership contract. |
-| [`partyRewardRange`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L25)<br>`const partyRewardRange = 100` | See the source definition and the subsystem ownership contract. |
-| [`partyErrDeclined`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L27)<br>`const partyErrDeclined = 0` | See the source definition and the subsystem ownership contract. |
-| [`partyErrBusy`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L28)<br>`const partyErrBusy = 1` | See the source definition and the subsystem ownership contract. |
-| [`partyErrNotLead`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L29)<br>`const partyErrNotLead = 2` | See the source definition and the subsystem ownership contract. |
-| [`partyErrInParty`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L30)<br>`const partyErrInParty = 3` | See the source definition and the subsystem ownership contract. |
-| [`partyErrNoTarget`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L31)<br>`const partyErrNoTarget = 4` | See the source definition and the subsystem ownership contract. |
-| [`partyErrSame`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L32)<br>`const partyErrSame = 5` | See the source definition and the subsystem ownership contract. |
-| [`partyExpFactor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L36)<br>`var partyExpFactor` | partyExpFactor is MobDeathExperience's party table by member count. |
-| [`party`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L38)<br>`type party` | See the source definition and the subsystem ownership contract. |
-| [`partyMu`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L54)<br>`var partyMu sync.Mutex` | See the source definition and the subsystem ownership contract. |
-| [`nextPartyID`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L55)<br>`var nextPartyID uint32` | See the source definition and the subsystem ownership contract. |
-| [`partyOf`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L59)<br>`func partyOf(p *ConnectedPlayer) *party` | partyOf returns the player's party (under partyMu). |
-| [`leaderPlayer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L61)<br>`func (pt *party) leaderPlayer() *ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
-| [`refreshLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L69)<br>`func (pt *party) refreshLevel()` | refreshLevel is PartyRuntime::check_experience_level. |
-| [`send`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L79)<br>`func (pt *party) send(frame []byte, label string)` | See the source definition and the subsystem ownership contract. |
-| [`writePartyMember`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L88)<br>`func writePartyMember(w *packet.Writer, p *ConnectedPlayer)` | writePartyMember is the roster/join record: id, name, level, job, HP/max, MP/max, SP/max (u32 in the 5.4 client), instance, position and active effects (none sent). |
-| [`partyIDPacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L107)<br>`func partyIDPacket(op packet.Opcode, id uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`partyError`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L113)<br>`func partyError(to *ConnectedPlayer, code uint8, id uint32)` | See the source definition and the subsystem ownership contract. |
-| [`partyBadge`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L122)<br>`func partyBadge(p *ConnectedPlayer)` | partyBadge (0x0520) tells viewers whether the character is in a party (1) or leads one (2). |
-| [`enterParty`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L140)<br>`func enterParty(pt *party, p *ConnectedPlayer) bool` | enterParty is enter_normal_party (partyMu held): announce the newcomer, send it the roster of the members already there. |
-| [`leaveParty`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L168)<br>`func leaveParty(pt *party, p *ConnectedPlayer, expelled bool)` | leaveParty is leave_normal_party (partyMu held). expelled sends 0x0B06 instead of 0x0B05. A party left with one member dissolves. |
-| [`partyLeaveOnDisconnect`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L209)<br>`func partyLeaveOnDisconnect(p *ConnectedPlayer)` | partyLeaveOnDisconnect drops a leaving player from its party and from any pending invitation. |
-| [`handlePartyInvite`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L219)<br>`func (s *Session) handlePartyInvite(op packet.Opcode, p []byte)` | handlePartyInvite (0x0B02 id / 0x0B09 name). |
-| [`handlePartyAnswer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L284)<br>`func (s *Session) handlePartyAnswer(p []byte)` | handlePartyAnswer (0x0B03): 0 accepts. The inviter's party is created on the first acceptance. |
-| [`handlePartyLeave`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L318)<br>`func (s *Session) handlePartyLeave()` | See the source definition and the subsystem ownership contract. |
-| [`handlePartyExpel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L330)<br>`func (s *Session) handlePartyExpel(p []byte)` | handlePartyExpel (0x0B06) and handlePartyLeader (0x0B07): leader only. |
-| [`handlePartyLeader`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L349)<br>`func (s *Session) handlePartyLeader(p []byte)` | See the source definition and the subsystem ownership contract. |
-| [`partyPools`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L373)<br>`func (s *Session) partyPools()` | partyPools (0x0C03) shares the character's HP/SP/MP with its party. |
-| [`partyLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L401)<br>`func (s *Session) partyLevel()` | partyLevel (0x0C09) tells the party about a level-up. |
-| [`partyChat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L414)<br>`func (s *Session) partyChat(message string)` | partyChat (0x1105) relays a message to the party. |
-| [`partyExpLevelShare`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L430)<br>`func partyExpLevelShare(maxLevel, level uint16) float64` | partyExpLevelShare is the level gap factor against the party's highest level. |
-| [`killRewards`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L447)<br>`func killRewards(killer *ConnectedPlayer, mapID uint16, x, z float32, mobLevel, mobExp uint16) map[*ConnectedPlayer]uint32` | killRewards splits a kill's exp per mob_death: solo kills get 1.2x; party members within 100 units on the map get the count factor and the level share. Returns each recipient and amount. |
-| [`partyMembersNear`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L481)<br>`func partyMembersNear(killer *ConnectedPlayer, mapID uint16, x, z float32) []*ConnectedPlayer` | partyMembersNear lists the killer's party members on the map within the reward range (nil without a party). |
-| [`samePartyIDs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L500)<br>`func samePartyIDs(a, b uint32) bool` | samePartyIDs reports whether two characters share a party. |
+| [`partyMax`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L24)<br>`const partyMax = 7` | See the source definition and the subsystem ownership contract. |
+| [`partyInviteWindow`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L25)<br>`const partyInviteWindow = 30 * time.Second` | See the source definition and the subsystem ownership contract. |
+| [`partyRewardRange`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L26)<br>`const partyRewardRange = 100` | See the source definition and the subsystem ownership contract. |
+| [`partyErrDeclined`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L28)<br>`const partyErrDeclined = 0` | See the source definition and the subsystem ownership contract. |
+| [`partyErrBusy`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L29)<br>`const partyErrBusy = 1` | See the source definition and the subsystem ownership contract. |
+| [`partyErrNotLead`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L30)<br>`const partyErrNotLead = 2` | See the source definition and the subsystem ownership contract. |
+| [`partyErrInParty`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L31)<br>`const partyErrInParty = 3` | See the source definition and the subsystem ownership contract. |
+| [`partyErrNoTarget`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L32)<br>`const partyErrNoTarget = 4` | See the source definition and the subsystem ownership contract. |
+| [`partyErrSame`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L33)<br>`const partyErrSame = 5` | See the source definition and the subsystem ownership contract. |
+| [`partyExpFactor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L37)<br>`var partyExpFactor` | partyExpFactor is MobDeathExperience's party table by member count. |
+| [`party`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L39)<br>`type party` | See the source definition and the subsystem ownership contract. |
+| [`partyMu`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L55)<br>`var partyMu sync.Mutex` | See the source definition and the subsystem ownership contract. |
+| [`nextPartyID`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L56)<br>`var nextPartyID uint32` | See the source definition and the subsystem ownership contract. |
+| [`partyOf`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L60)<br>`func partyOf(p *ConnectedPlayer) *party` | partyOf returns the player's party (under partyMu). |
+| [`leaderPlayer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L62)<br>`func (pt *party) leaderPlayer() *ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
+| [`refreshLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L70)<br>`func (pt *party) refreshLevel()` | refreshLevel is PartyRuntime::check_experience_level. |
+| [`send`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L80)<br>`func (pt *party) send(frame []byte, label string)` | See the source definition and the subsystem ownership contract. |
+| [`writePartyMember`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L89)<br>`func writePartyMember(w *packet.Writer, p *ConnectedPlayer)` | writePartyMember is the roster/join record: id, name, level, job, HP/max, MP/max, SP/max (u32 in the 5.4 client), instance, position and active effects (none sent). |
+| [`partyIDPacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L108)<br>`func partyIDPacket(op packet.Opcode, id uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`partyError`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L114)<br>`func partyError(to *ConnectedPlayer, code uint8, id uint32)` | See the source definition and the subsystem ownership contract. |
+| [`partyBadge`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L123)<br>`func partyBadge(p *ConnectedPlayer)` | partyBadge (0x0520) tells viewers whether the character is in a party (1) or leads one (2). |
+| [`enterParty`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L141)<br>`func enterParty(pt *party, p *ConnectedPlayer) bool` | enterParty is enter_normal_party (partyMu held): announce the newcomer, send it the roster of the members already there. |
+| [`leaveParty`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L169)<br>`func leaveParty(pt *party, p *ConnectedPlayer, expelled bool)` | leaveParty is leave_normal_party (partyMu held). expelled sends 0x0B06 instead of 0x0B05. A party left with one member dissolves. |
+| [`partyLeaveOnDisconnect`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L210)<br>`func partyLeaveOnDisconnect(p *ConnectedPlayer)` | partyLeaveOnDisconnect drops a leaving player from its party and from any pending invitation. |
+| [`handlePartyInvite`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L220)<br>`func (s *Session) handlePartyInvite(op packet.Opcode, p []byte)` | handlePartyInvite (0x0B02 id / 0x0B09 name). |
+| [`handlePartyInviteGlobal`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L255)<br>`func (s *Session) handlePartyInviteGlobal(p []byte)` | handlePartyInviteGlobal is the GX /party <name> request (0x7F15): the same invitation as 0x0B09 without the same-map requirement. Offline players, other factions and, unless the inviter is a GM too, GMs all answer with the generic "unavailable" reply, so a hidden GM cannot be told apart from an offline character. |
+| [`partyInviteTarget`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L270)<br>`func (s *Session) partyInviteTarget(me, target *ConnectedPlayer, targetID uint32, op packet.Opcode, anyMap bool)` | partyInviteTarget validates and delivers an invitation. anyMap lets the target answer from another map (the invitation was global). |
+| [`handlePartyAnswer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L310)<br>`func (s *Session) handlePartyAnswer(p []byte)` | handlePartyAnswer (0x0B03): 0 accepts. The inviter's party is created on the first acceptance. |
+| [`handlePartyLeave`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L344)<br>`func (s *Session) handlePartyLeave()` | See the source definition and the subsystem ownership contract. |
+| [`handlePartyExpel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L356)<br>`func (s *Session) handlePartyExpel(p []byte)` | handlePartyExpel (0x0B06) and handlePartyLeader (0x0B07): leader only. |
+| [`handlePartyLeader`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L375)<br>`func (s *Session) handlePartyLeader(p []byte)` | See the source definition and the subsystem ownership contract. |
+| [`partyPools`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L399)<br>`func (s *Session) partyPools()` | partyPools (0x0C03) shares the character's HP/SP/MP with its party. |
+| [`partyLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L427)<br>`func (s *Session) partyLevel()` | partyLevel (0x0C09) tells the party about a level-up. |
+| [`partyChat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L440)<br>`func (s *Session) partyChat(message string, items proto.ChatItems)` | partyChat (0x1105) relays a message to the party. |
+| [`partyExpLevelShare`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L456)<br>`func partyExpLevelShare(maxLevel, level uint16) float64` | partyExpLevelShare is the level gap factor against the party's highest level. |
+| [`killRewards`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L473)<br>`func killRewards(killer *ConnectedPlayer, mapID uint16, x, z float32, mobLevel, mobExp uint16) map[*ConnectedPlayer]uint32` | killRewards splits a kill's exp per mob_death: solo kills get 1.2x; party members within 100 units on the map get the count factor and the level share. Returns each recipient and amount. |
+| [`partyMembersNear`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L507)<br>`func partyMembersNear(killer *ConnectedPlayer, mapID uint16, x, z float32) []*ConnectedPlayer` | partyMembersNear lists the killer's party members on the map within the reward range (nil without a party). |
+| [`samePartyIDs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L526)<br>`func samePartyIDs(a, b uint32) bool` | samePartyIDs reports whether two characters share a party. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -2199,24 +2378,25 @@ Direct GX dependencies: `internal/attackspeed`, `internal/movespeed`, `server/in
 | Declaration | Responsibility / source comment |
 |---|---|
 | [`addEffect`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L25)<br>`func (s *Session) addEffect(def *db.SkillDef, casterMob uint32, sourceUser ...uint32) (ActiveBuff, bool)` | addEffect starts (or replaces) an applied skill and sends 0x050D. The same skill at a lower level does not replace a higher one. |
-| [`canAddEffect`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L83)<br>`func (s *Session) canAddEffect(def *db.SkillDef, sourceUser ...uint32) bool` | canAddEffect also guards item consumption, so a refused lower-level buff cannot consume a candy or start its cooldown. |
-| [`buildBuffAdd`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L98)<br>`func buildBuffAdd(id uint32, skillID uint16, level uint8) []byte` | buildBuffAdd (0x050D): instance id, skill id, level (the client reads nothing more). |
-| [`playerSpeeds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L106)<br>`type playerSpeeds` | See the source definition and the subsystem ownership contract. |
-| [`blocks`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L109)<br>`func (s *Session) blocks() (actionA, move, actionB int)` | blocks counts the action/movement blocks (details 64, 65, 66). |
-| [`actionBlocked`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L127)<br>`func (s *Session) actionBlocked() bool` | actionBlocked: no attacks or skills while stunned or asleep. |
-| [`speeds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L133)<br>`func (s *Session) speeds() playerSpeeds` | speeds is CUser::GetAttackSpeed / GetMoveSpeed: 255 while blocked. |
-| [`buildCharacterSpeed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L153)<br>`func buildCharacterSpeed(id uint32, sp playerSpeeds) []byte` | buildCharacterSpeed encodes 0x051C (character id, attack speed, move speed). |
-| [`syncPlayerSpeed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L163)<br>`func (s *Session) syncPlayerSpeed(force bool)` | syncPlayerSpeed publishes only server-derived state. Enter-view snapshots carry the same value, including equipment and restored consumable buffs. |
-| [`broadcastSpeed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L173)<br>`func (s *Session) broadcastSpeed(sp playerSpeeds)` | See the source definition and the subsystem ownership contract. |
-| [`removeEffects`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L197)<br>`func (s *Session) removeEffects(match func(*ActiveBuff) bool, why string)` | removeEffects drops the matching applied skills with 0x050E and refreshes the stats and speeds. |
-| [`wake`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L226)<br>`func (s *Session) wake()` | wake is CUser::RemApplySkillSleep: damage ends every sleep (detail 66). |
-| [`applyMobDebuff`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L231)<br>`func (s *Session) applyMobDebuff(sk *db.SkillDef, mobGlobalID uint32)` | applyMobDebuff leaves a mob skill (TypeEffect 3) on the player. |
-| [`playerTimeDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L243)<br>`func playerTimeDamage(def *db.SkillDef, st *CharacterStats, elapsed time.Duration) [3]int32` | playerTimeDamage is CUser::TimeDamage (0x00486290) on the player. |
-| [`tickDebuffs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L251)<br>`func (s *Session) tickDebuffs(now time.Time) bool` | tickDebuffs runs the damage of applied debuffs: detail 61 every 3 s and on expiry, detail 63 on expiry. Returns whether the player died. |
-| [`blocksAttack`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L328)<br>`func (s *Session) blocksAttack(kind int) bool` | blocksAttack is the defender's block check before CMob::AttackSuccess: detail 92 blocks everything; 85 blocks DefenceValue attacks of its category and then ends; 86 blocks with a DefenceValue% chance. |
-| [`deathExpLoss`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L358)<br>`func (s *Session) deathExpLoss() int` | deathExpLoss is CUser::Death's percent: 0 with an exp-protection ability (38) or the Red Phoenix charm (42), 1 with the Blue Dragon (40) or White Tiger (41) charm, otherwise 5. |
-| [`reflects`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L386)<br>`func (s *Session) reflects(kind int, md *db.MobDef) bool` | reflects is CUser::ChkMirror (0x0044e080) with a detail-83 buff covering the category (its AbilityValue for that category is non-zero): SuccessType 1 rolls SuccessValue%, 2 rolls LUC x 10 / SuccessValue and 3 WIS x 10 / SuccessValue (CUser +0x1234 / +0x122c). A mob resisting the melee mirror skill cannot be reflected; md is nil for a user attacker. |
-| [`reflectToMob`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L435)<br>`func (s *Session) reflectToMob(mobGlobalID uint32, damage [3]uint16)` | reflectToMob sends a reflected hit back to the mob (0x051B: character, mob, HP/SP/MP). |
+| [`canAddEffect`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L84)<br>`func (s *Session) canAddEffect(def *db.SkillDef, sourceUser ...uint32) bool` | canAddEffect also guards item consumption, so a refused lower-level buff cannot consume a candy or start its cooldown. |
+| [`buildBuffAdd`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L99)<br>`func buildBuffAdd(id uint32, skillID uint16, level uint8) []byte` | buildBuffAdd (0x050D): instance id, skill id, level (the client reads nothing more). |
+| [`playerSpeeds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L107)<br>`type playerSpeeds` | See the source definition and the subsystem ownership contract. |
+| [`blocks`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L110)<br>`func (s *Session) blocks() (actionA, move, actionB int)` | blocks counts the action/movement blocks (details 64, 65, 66). |
+| [`actionBlocked`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L128)<br>`func (s *Session) actionBlocked() bool` | actionBlocked: no attacks or skills while stunned or asleep. |
+| [`speeds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L134)<br>`func (s *Session) speeds() playerSpeeds` | speeds is CUser::GetAttackSpeed / GetMoveSpeed: 255 while blocked. |
+| [`buildCharacterSpeed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L157)<br>`func buildCharacterSpeed(id uint32, sp playerSpeeds) []byte` | buildCharacterSpeed encodes 0x051C (character id, attack speed, move speed). |
+| [`syncPlayerSpeed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L167)<br>`func (s *Session) syncPlayerSpeed(force bool)` | syncPlayerSpeed publishes only server-derived state. Enter-view snapshots carry the same value, including equipment and restored consumable buffs. |
+| [`broadcastSpeed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L177)<br>`func (s *Session) broadcastSpeed(sp playerSpeeds)` | See the source definition and the subsystem ownership contract. |
+| [`removeEffects`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L201)<br>`func (s *Session) removeEffects(match func(*ActiveBuff) bool, why string)` | removeEffects drops the matching applied skills with 0x050E and refreshes the stats and speeds. |
+| [`removeEffectsInternal`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L205)<br>`func (s *Session) removeEffectsInternal(match func(*ActiveBuff) bool, why string, includeMapCurses bool)` | See the source definition and the subsystem ownership contract. |
+| [`wake`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L235)<br>`func (s *Session) wake()` | wake is CUser::RemApplySkillSleep: damage ends every sleep (detail 66) and every transformation (Degeneration, detail 90). |
+| [`applyMobDebuff`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L242)<br>`func (s *Session) applyMobDebuff(sk *db.SkillDef, mobGlobalID uint32)` | applyMobDebuff leaves a mob skill (TypeEffect 3) on the player. |
+| [`playerTimeDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L254)<br>`func playerTimeDamage(def *db.SkillDef, st *CharacterStats, elapsed time.Duration) [3]int32` | playerTimeDamage is CUser::TimeDamage (0x00486290) on the player. |
+| [`tickDebuffs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L262)<br>`func (s *Session) tickDebuffs(now time.Time) bool` | tickDebuffs runs the damage of applied debuffs: detail 61 every 3 s and on expiry, detail 63 on expiry. Returns whether the player died. |
+| [`blocksAttack`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L344)<br>`func (s *Session) blocksAttack(kind int) bool` | blocksAttack is the defender's block check before CMob::AttackSuccess: detail 92 blocks everything; 85 blocks DefenceValue attacks of its category and then ends; 86 blocks with a DefenceValue% chance. |
+| [`deathExpLoss`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L377)<br>`func (s *Session) deathExpLoss() int` | deathExpLoss is CUser::Death's percent: 0 with an exp-protection ability (38) or the Red Phoenix charm (42), 1 with the Blue Dragon (40) or White Tiger (41) charm, otherwise 5. |
+| [`reflects`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L405)<br>`func (s *Session) reflects(kind int, md *db.MobDef) bool` | reflects is CUser::ChkMirror (0x0044e080) with a detail-83 buff covering the category (its AbilityValue for that category is non-zero): SuccessType 1 rolls SuccessValue%, 2 rolls LUC x 10 / SuccessValue and 3 WIS x 10 / SuccessValue (CUser +0x1234 / +0x122c). A mob resisting the melee mirror skill cannot be reflected; md is nil for a user attacker. |
+| [`reflectToMob`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L454)<br>`func (s *Session) reflectToMob(mobGlobalID uint32, damage [3]uint16)` | reflectToMob sends a reflected hit back to the mob (0x051B: character, mob, HP/SP/MP). |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -2239,63 +2419,63 @@ Direct GX dependencies: `server/internal/crypto`, `server/internal/db`, `server/
 | [`pendingTeleport`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L37)<br>`type pendingTeleport` | See the source definition and the subsystem ownership contract. |
 | [`pendingDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L42)<br>`type pendingDamage` | See the source definition and the subsystem ownership contract. |
 | [`ConnectedPlayer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L54)<br>`type ConnectedPlayer` | ConnectedPlayer is a player in the world, reachable from any session for broadcasts. Cross-session work is queued in mailboxes and applied by the owning session's loop. Paired trades hold both owners' state locks. |
-| [`QueueQuestKill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L125)<br>`func (p *ConnectedPlayer) QueueQuestKill(mobID uint16)` | QueueQuestKill credits a kill to the player's quests (party members get it too, as mob_death does). |
-| [`pendingQuestKills`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L146)<br>`func (p *ConnectedPlayer) pendingQuestKills() map[uint16]uint8` | See the source definition and the subsystem ownership contract. |
-| [`ackQuestKills`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L155)<br>`func (p *ConnectedPlayer) ackQuestKills(id uint16, count uint8)` | See the source definition and the subsystem ownership contract. |
-| [`setQuests`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L165)<br>`func (p *ConnectedPlayer) setQuests(ids []uint16)` | See the source definition and the subsystem ownership contract. |
-| [`hasQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L175)<br>`func (p *ConnectedPlayer) hasQuest(id uint16) bool` | See the source definition and the subsystem ownership contract. |
-| [`experienceScaled`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L183)<br>`func experienceScaled(amount uint32, mode int) uint32` | QueueExp / QueueGold carry a party member's share of a kill to its own session, the only one that mutates its character. |
-| [`QueueExp`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L187)<br>`func (p *ConnectedPlayer) QueueExp(amount uint32)` | See the source definition and the subsystem ownership contract. |
-| [`QueueGold`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L196)<br>`func (p *ConnectedPlayer) QueueGold(amount uint32)` | See the source definition and the subsystem ownership contract. |
-| [`takeRewardTotals`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L201)<br>`func (p *ConnectedPlayer) takeRewardTotals(mode int) (uint32, uint32)` | See the source definition and the subsystem ownership contract. |
-| [`peekRewardTotals`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L209)<br>`func (p *ConnectedPlayer) peekRewardTotals(mode int) (snapshot [4]uint32, exp, gold uint32)` | See the source definition and the subsystem ownership contract. |
-| [`ackRewardTotals`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L214)<br>`func (p *ConnectedPlayer) ackRewardTotals(snapshot [4]uint32, gold uint32)` | See the source definition and the subsystem ownership contract. |
-| [`TakeRewards`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L222)<br>`func (p *ConnectedPlayer) TakeRewards() (exp, gold []uint32)` | See the source definition and the subsystem ownership contract. |
-| [`maxPendingCombat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L233)<br>`const maxPendingCombat = 4096` | See the source definition and the subsystem ownership contract. |
-| [`maxPendingItemGrants`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L234)<br>`const maxPendingItemGrants = 256` | See the source definition and the subsystem ownership contract. |
-| [`mailboxOverflows`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L236)<br>`var mailboxOverflows` | See the source definition and the subsystem ownership contract. |
-| [`mailboxOverflow`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L238)<br>`func (p *ConnectedPlayer) mailboxOverflow()` | See the source definition and the subsystem ownership contract. |
-| [`bucket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L247)<br>`func bucket(mapID uint16) map[uint32]*ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
-| [`RegisterPlayer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L257)<br>`func RegisterPlayer(ch db.Character, items []db.Item, isAdmin bool, faction uint8, out *connWriter, log *logx.Logger, owner ...*Session) *ConnectedPlayer` | RegisterPlayer adds a player to its map's realm.registry. |
-| [`Unregister`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L271)<br>`func (p *ConnectedPlayer) Unregister()` | Unregister removes the player and cancels any trade it was part of. |
-| [`SetMap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L285)<br>`func (p *ConnectedPlayer) SetMap(mapID uint16)` | See the source definition and the subsystem ownership contract. |
-| [`MapID`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L301)<br>`func (p *ConnectedPlayer) MapID() uint16` | See the source definition and the subsystem ownership contract. |
-| [`Faction`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L307)<br>`func (p *ConnectedPlayer) Faction() uint8` | See the source definition and the subsystem ownership contract. |
-| [`PositionXZ`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L313)<br>`func (p *ConnectedPlayer) PositionXZ() (float32, float32)` | See the source definition and the subsystem ownership contract. |
-| [`UpdateCharacter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L319)<br>`func (p *ConnectedPlayer) UpdateCharacter(ch db.Character)` | See the source definition and the subsystem ownership contract. |
-| [`Snapshot`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L325)<br>`func (p *ConnectedPlayer) Snapshot() db.Character` | See the source definition and the subsystem ownership contract. |
-| [`UpdateItems`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L331)<br>`func (p *ConnectedPlayer) UpdateItems(items []db.Item)` | See the source definition and the subsystem ownership contract. |
-| [`UpdateMotion`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L337)<br>`func (p *ConnectedPlayer) UpdateMotion(motion uint8, direction uint16)` | See the source definition and the subsystem ownership contract. |
-| [`SetSitting`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L343)<br>`func (p *ConnectedPlayer) SetSitting(v bool)` | See the source definition and the subsystem ownership contract. |
-| [`IsSitting`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L349)<br>`func (p *ConnectedPlayer) IsSitting() bool` | See the source definition and the subsystem ownership contract. |
-| [`GMVisible`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L355)<br>`func (p *ConnectedPlayer) GMVisible() bool` | See the source definition and the subsystem ownership contract. |
-| [`IsAlive`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L361)<br>`func (p *ConnectedPlayer) IsAlive() bool` | See the source definition and the subsystem ownership contract. |
-| [`SetAlive`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L362)<br>`func (p *ConnectedPlayer) SetAlive(v bool)` | See the source definition and the subsystem ownership contract. |
-| [`QueueTeleport`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L364)<br>`func (p *ConnectedPlayer) QueueTeleport(mapID uint16, x, y, z float32)` | See the source definition and the subsystem ownership contract. |
-| [`TakeTeleport`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L370)<br>`func (p *ConnectedPlayer) TakeTeleport() *pendingTeleport` | See the source definition and the subsystem ownership contract. |
-| [`tradeRefresh`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L381)<br>`type tradeRefresh` | tradeRefresh tells the other side of a completed trade to reload its items and apply the money change itself (only the owner mutates its character). |
-| [`QueueTradeRefresh`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L386)<br>`func (p *ConnectedPlayer) QueueTradeRefresh(packets [][]byte, moneyDelta int64)` | See the source definition and the subsystem ownership contract. |
-| [`TakeTradeRefresh`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L392)<br>`func (p *ConnectedPlayer) TakeTradeRefresh() *tradeRefresh` | See the source definition and the subsystem ownership contract. |
-| [`QueueDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L400)<br>`func (p *ConnectedPlayer) QueueDamage(d pendingDamage)` | See the source definition and the subsystem ownership contract. |
-| [`TakeDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L411)<br>`func (p *ConnectedPlayer) TakeDamage() []pendingDamage` | See the source definition and the subsystem ownership contract. |
-| [`SitMotionPacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L419)<br>`func (p *ConnectedPlayer) SitMotionPacket() []byte` | See the source definition and the subsystem ownership contract. |
-| [`EnteredMapPacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L424)<br>`func (p *ConnectedPlayer) EnteredMapPacket() []byte` | EnteredMapPacket introduces an already-present character to a viewer. |
-| [`ShapePacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L432)<br>`func (p *ConnectedPlayer) ShapePacket() []byte` | ShapePacket never embeds sitting; sit is sent as a separate 0x0506. |
-| [`MovePacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L439)<br>`func (p *ConnectedPlayer) MovePacket() []byte` | See the source definition and the subsystem ownership contract. |
-| [`EquipmentPacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L445)<br>`func (p *ConnectedPlayer) EquipmentPacket(slot uint8) []byte` | See the source definition and the subsystem ownership contract. |
-| [`Send`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L453)<br>`func (p *ConnectedPlayer) Send(frame []byte, label string) error` | Send writes a frame to this player with the post-handshake expanded XOR encoding, which is stateless and safe from any goroutine. |
-| [`playersWhere`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L465)<br>`func playersWhere(mapID uint16, keep func(*ConnectedPlayer) bool) []*ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
-| [`PlayersOnMap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L481)<br>`func PlayersOnMap(mapID uint16) []*ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
-| [`PlayersNear`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L485)<br>`func PlayersNear(mapID uint16, x, z, radius float32) []*ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
-| [`PlayersNearExcluding`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L492)<br>`func PlayersNearExcluding(mapID uint16, characterID uint32, x, z, radius float32) []*ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
-| [`AllPlayers`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L502)<br>`func AllPlayers() []*ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
-| [`FindPlayerByName`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L514)<br>`func FindPlayerByName(name string) *ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
-| [`FindPlayerByID`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L523)<br>`func FindPlayerByID(id uint32) *ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
-| [`canSeeCharacter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L533)<br>`func canSeeCharacter(viewerIsAdmin, subjectIsAdmin, subjectGMVisible bool) bool` | Hidden GMs are visible only to other GMs. |
-| [`broadcast`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L538)<br>`func broadcast(players []*ConnectedPlayer, frame []byte, label string, log *logx.Logger)` | broadcast sends frame to each player, logging failures. |
-| [`UpdateElements`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L548)<br>`func (p *ConnectedPlayer) UpdateElements(attack, defense uint8)` | UpdateElements publishes the owning session's native event state for detection; no other session reads or mutates its applied skill list. |
-| [`QueueTradeCommit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L555)<br>`func (p *ConnectedPlayer) QueueTradeCommit(trade *tradeSession)` | See the source definition and the subsystem ownership contract. |
-| [`takeTradeCommit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L560)<br>`func (p *ConnectedPlayer) takeTradeCommit() *tradeSession` | See the source definition and the subsystem ownership contract. |
+| [`QueueQuestKill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L131)<br>`func (p *ConnectedPlayer) QueueQuestKill(mobID uint16)` | QueueQuestKill credits a kill to the player's quests (party members get it too, as mob_death does). |
+| [`pendingQuestKills`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L152)<br>`func (p *ConnectedPlayer) pendingQuestKills() map[uint16]uint8` | See the source definition and the subsystem ownership contract. |
+| [`ackQuestKills`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L161)<br>`func (p *ConnectedPlayer) ackQuestKills(id uint16, count uint8)` | See the source definition and the subsystem ownership contract. |
+| [`setQuests`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L171)<br>`func (p *ConnectedPlayer) setQuests(ids []uint16)` | See the source definition and the subsystem ownership contract. |
+| [`hasQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L181)<br>`func (p *ConnectedPlayer) hasQuest(id uint16) bool` | See the source definition and the subsystem ownership contract. |
+| [`experienceScaled`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L189)<br>`func experienceScaled(amount uint32, mode int) uint32` | QueueExp / QueueGold carry a party member's share of a kill to its own session, the only one that mutates its character. |
+| [`QueueExp`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L193)<br>`func (p *ConnectedPlayer) QueueExp(amount uint32)` | See the source definition and the subsystem ownership contract. |
+| [`QueueGold`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L202)<br>`func (p *ConnectedPlayer) QueueGold(amount uint32)` | See the source definition and the subsystem ownership contract. |
+| [`takeRewardTotals`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L207)<br>`func (p *ConnectedPlayer) takeRewardTotals(mode int) (uint32, uint32)` | See the source definition and the subsystem ownership contract. |
+| [`peekRewardTotals`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L215)<br>`func (p *ConnectedPlayer) peekRewardTotals(mode int) (snapshot [4]uint32, exp, gold uint32)` | See the source definition and the subsystem ownership contract. |
+| [`ackRewardTotals`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L220)<br>`func (p *ConnectedPlayer) ackRewardTotals(snapshot [4]uint32, gold uint32)` | See the source definition and the subsystem ownership contract. |
+| [`TakeRewards`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L228)<br>`func (p *ConnectedPlayer) TakeRewards() (exp, gold []uint32)` | See the source definition and the subsystem ownership contract. |
+| [`maxPendingCombat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L239)<br>`const maxPendingCombat = 4096` | See the source definition and the subsystem ownership contract. |
+| [`maxPendingItemGrants`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L240)<br>`const maxPendingItemGrants = 256` | See the source definition and the subsystem ownership contract. |
+| [`mailboxOverflows`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L242)<br>`var mailboxOverflows` | See the source definition and the subsystem ownership contract. |
+| [`mailboxOverflow`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L244)<br>`func (p *ConnectedPlayer) mailboxOverflow()` | See the source definition and the subsystem ownership contract. |
+| [`bucket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L253)<br>`func bucket(mapID uint16) map[uint32]*ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
+| [`RegisterPlayer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L263)<br>`func RegisterPlayer(ch db.Character, items []db.Item, isAdmin bool, faction uint8, out *connWriter, log *logx.Logger, owner ...*Session) *ConnectedPlayer` | RegisterPlayer adds a player to its map's realm.registry. |
+| [`Unregister`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L277)<br>`func (p *ConnectedPlayer) Unregister()` | Unregister removes the player and cancels any trade it was part of. |
+| [`SetMap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L291)<br>`func (p *ConnectedPlayer) SetMap(mapID uint16)` | See the source definition and the subsystem ownership contract. |
+| [`MapID`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L307)<br>`func (p *ConnectedPlayer) MapID() uint16` | See the source definition and the subsystem ownership contract. |
+| [`Faction`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L313)<br>`func (p *ConnectedPlayer) Faction() uint8` | See the source definition and the subsystem ownership contract. |
+| [`PositionXZ`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L319)<br>`func (p *ConnectedPlayer) PositionXZ() (float32, float32)` | See the source definition and the subsystem ownership contract. |
+| [`UpdateCharacter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L325)<br>`func (p *ConnectedPlayer) UpdateCharacter(ch db.Character)` | See the source definition and the subsystem ownership contract. |
+| [`Snapshot`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L331)<br>`func (p *ConnectedPlayer) Snapshot() db.Character` | See the source definition and the subsystem ownership contract. |
+| [`UpdateItems`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L337)<br>`func (p *ConnectedPlayer) UpdateItems(items []db.Item)` | See the source definition and the subsystem ownership contract. |
+| [`UpdateMotion`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L343)<br>`func (p *ConnectedPlayer) UpdateMotion(motion uint8, direction uint16)` | See the source definition and the subsystem ownership contract. |
+| [`SetSitting`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L349)<br>`func (p *ConnectedPlayer) SetSitting(v bool)` | See the source definition and the subsystem ownership contract. |
+| [`IsSitting`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L355)<br>`func (p *ConnectedPlayer) IsSitting() bool` | See the source definition and the subsystem ownership contract. |
+| [`GMVisible`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L361)<br>`func (p *ConnectedPlayer) GMVisible() bool` | See the source definition and the subsystem ownership contract. |
+| [`IsAlive`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L367)<br>`func (p *ConnectedPlayer) IsAlive() bool` | See the source definition and the subsystem ownership contract. |
+| [`SetAlive`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L368)<br>`func (p *ConnectedPlayer) SetAlive(v bool)` | See the source definition and the subsystem ownership contract. |
+| [`QueueTeleport`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L370)<br>`func (p *ConnectedPlayer) QueueTeleport(mapID uint16, x, y, z float32)` | See the source definition and the subsystem ownership contract. |
+| [`TakeTeleport`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L376)<br>`func (p *ConnectedPlayer) TakeTeleport() *pendingTeleport` | See the source definition and the subsystem ownership contract. |
+| [`tradeRefresh`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L387)<br>`type tradeRefresh` | tradeRefresh tells the other side of a completed trade to reload its items and apply the money change itself (only the owner mutates its character). |
+| [`QueueTradeRefresh`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L392)<br>`func (p *ConnectedPlayer) QueueTradeRefresh(packets [][]byte, moneyDelta int64)` | See the source definition and the subsystem ownership contract. |
+| [`TakeTradeRefresh`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L398)<br>`func (p *ConnectedPlayer) TakeTradeRefresh() *tradeRefresh` | See the source definition and the subsystem ownership contract. |
+| [`QueueDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L406)<br>`func (p *ConnectedPlayer) QueueDamage(d pendingDamage)` | See the source definition and the subsystem ownership contract. |
+| [`TakeDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L417)<br>`func (p *ConnectedPlayer) TakeDamage() []pendingDamage` | See the source definition and the subsystem ownership contract. |
+| [`SitMotionPacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L425)<br>`func (p *ConnectedPlayer) SitMotionPacket() []byte` | See the source definition and the subsystem ownership contract. |
+| [`EnteredMapPacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L430)<br>`func (p *ConnectedPlayer) EnteredMapPacket() []byte` | EnteredMapPacket introduces an already-present character to a viewer. |
+| [`ShapePacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L438)<br>`func (p *ConnectedPlayer) ShapePacket() []byte` | ShapePacket never embeds sitting; sit is sent as a separate 0x0506. |
+| [`MovePacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L445)<br>`func (p *ConnectedPlayer) MovePacket() []byte` | See the source definition and the subsystem ownership contract. |
+| [`EquipmentPacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L451)<br>`func (p *ConnectedPlayer) EquipmentPacket(slot uint8) []byte` | See the source definition and the subsystem ownership contract. |
+| [`Send`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L459)<br>`func (p *ConnectedPlayer) Send(frame []byte, label string) error` | Send writes a frame to this player with the post-handshake expanded XOR encoding, which is stateless and safe from any goroutine. |
+| [`playersWhere`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L471)<br>`func playersWhere(mapID uint16, keep func(*ConnectedPlayer) bool) []*ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
+| [`PlayersOnMap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L487)<br>`func PlayersOnMap(mapID uint16) []*ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
+| [`PlayersNear`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L491)<br>`func PlayersNear(mapID uint16, x, z, radius float32) []*ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
+| [`PlayersNearExcluding`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L498)<br>`func PlayersNearExcluding(mapID uint16, characterID uint32, x, z, radius float32) []*ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
+| [`AllPlayers`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L508)<br>`func AllPlayers() []*ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
+| [`FindPlayerByName`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L520)<br>`func FindPlayerByName(name string) *ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
+| [`FindPlayerByID`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L529)<br>`func FindPlayerByID(id uint32) *ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
+| [`canSeeCharacter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L539)<br>`func canSeeCharacter(viewerIsAdmin, subjectIsAdmin, subjectGMVisible bool) bool` | Hidden GMs are visible only to other GMs. |
+| [`broadcast`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L544)<br>`func broadcast(players []*ConnectedPlayer, frame []byte, label string, log *logx.Logger)` | broadcast sends frame to each player, logging failures. |
+| [`UpdateElements`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L554)<br>`func (p *ConnectedPlayer) UpdateElements(attack, defense uint8)` | UpdateElements publishes the owning session's native event state for detection; no other session reads or mutates its applied skill list. |
+| [`QueueTradeCommit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L561)<br>`func (p *ConnectedPlayer) QueueTradeCommit(trade *tradeSession)` | See the source definition and the subsystem ownership contract. |
+| [`takeTradeCommit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/players.go#L566)<br>`func (p *ConnectedPlayer) takeTradeCommit() *tradeSession` | See the source definition and the subsystem ownership contract. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -2357,6 +2537,8 @@ type ConnectedPlayer struct {
 
 	mailMu       sync.Mutex
 	teleport     *pendingTeleport
+	summonOffer  *partySummonOffer
+	forced       *forcedTeleport // a GM's /asummon waiting for this user's session
 	tradeRefresh *tradeRefresh
 	damage       []pendingDamage
 	lifeSkill    *pendingLifeSkill
@@ -2369,13 +2551,16 @@ type ConnectedPlayer struct {
 
 	guild    playerGuildState // guarded by guildMu
 	soulKill bool
+	reveal   bool // an enemy's Detection found this user: stealth ends
 
-	hidden      atomic.Bool
-	immune      atomic.Bool
-	noMobTarget atomic.Bool
-	alive       atomic.Bool
-	debuffed    atomic.Bool // an active debuff (PvPHaveDebuff), refreshed by its session
-	kcRefresh   atomic.Bool // the country tier changed (ApplyKillCount)
+	hidden atomic.Bool
+
+	transformMob atomic.Uint32 // monster the user looks like (Degeneration), 0 none
+	immune       atomic.Bool
+	noMobTarget  atomic.Bool
+	alive        atomic.Bool
+	debuffed     atomic.Bool // an active debuff (PvPHaveDebuff), refreshed by its session
+	kcRefresh    atomic.Bool // the country tier changed (ApplyKillCount)
 
 	duel duelState // guarded by duelMu
 
@@ -2383,6 +2568,7 @@ type ConnectedPlayer struct {
 	party          *party
 	inviterID      uint32
 	inviteDeadline time.Time
+	inviteAnyMap   bool // the pending party invitation was global (/party name)
 
 	rewardMu   sync.Mutex
 	experience [4]uint32
@@ -2404,6 +2590,18 @@ type tradeRefresh struct {
 ```
 
 </details>
+
+### potential.go
+
+[server/internal/world/potential.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/potential.go#L1)
+
+Direct GX dependencies: `internal/potential`, `internal/skilltiming`, `server/internal/db`.
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`isPotential`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/potential.go#L11)<br>`func isPotential(def *db.SkillDef) bool` | See the source definition and the subsystem ownership contract. |
+| [`tickPotentials`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/potential.go#L22)<br>`func (s *Session) tickPotentials(now time.Time)` | tickPotentials runs the Potential skills (TypeEffect 0, TypeDetail 6): a learned Potential whose LimitHP percent is above the character's current HP percent applies itself as an ordinary buff for its KeepTime and starts its reuse timer. It cannot be cast, so the reuse only ever starts here. Its abilities are the ones in the definition (Potential Motive's ability 19 is a cooldown reduction, see cooldown_reduction.go). The effect is applied before the Potential's own reuse starts, and a reduction never shortens it. |
+| [`hasBuff`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/potential.go#L55)<br>`func (s *Session) hasBuff(skillID uint16) bool` | hasBuff reports whether this skill is already applied. |
 
 ### protocol.go
 
@@ -2463,21 +2661,21 @@ Direct GX dependencies: `internal/attackspeed`, `server/internal/db`, `server/in
 | [`userAttackRange`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L37)<br>`const userAttackRange = 2.3` | See the source definition and the subsystem ownership contract. |
 | [`pvpCritReduction`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L38)<br>`const pvpCritReduction = 0.034` | See the source definition and the subsystem ownership contract. |
 | [`pendingUserHit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L43)<br>`type pendingUserHit` | pendingUserHit is a user's normal attack (or a mirrored one coming back) to resolve in the target's session. |
-| [`QueueUserHit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L59)<br>`func (p *ConnectedPlayer) QueueUserHit(h pendingUserHit)` | See the source definition and the subsystem ownership contract. |
-| [`TakeUserHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L70)<br>`func (p *ConnectedPlayer) TakeUserHits() []pendingUserHit` | See the source definition and the subsystem ownership contract. |
-| [`isTeam`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L82)<br>`func (s *Session) isTeam(p *ConnectedPlayer) bool` | isTeam is CUser::IsTeam without duels (none exist yet): the user itself, anyone on a WarType P map, or the same country. isTeam is CUser::IsTeam: the user itself, else not the duel opponent, then a WarType P map or the same country. |
-| [`hostileUser`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L96)<br>`func (s *Session) hostileUser(id uint32) *ConnectedPlayer` | hostileUser finds an attackable user for a normal attack. |
-| [`userHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L108)<br>`func userHits(att, def *CharacterStats, kind int) bool` | userHits is CUser::AttackSuccess against a user for a normal attack. |
-| [`userDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L122)<br>`func userDamage(att, def *CharacterStats, kind int, closeRanged bool) (int32, bool)` | userDamage is CUser::AttackDamage against a user for a normal attack. |
-| [`userWeaponDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L135)<br>`func userWeaponDamage(att, def *CharacterStats, kind int, damage *[3]int32, element, defElement uint8, closeRanged bool) bool` | userWeaponDamage is the weapon part of CUser::AttackDamage 0x00457030 against a user; damage[0] seeds it (skill DamageType 1). Melee and ranged: attack - guard + variance, the close-range bow cut, element, LUC/10, critical. Magic: the magic attack reduced by a level term (1..50) plus the target's magic guard over the attacker's weapon attack + INT (1..70) percent, element, LUC/10, critical. Every melee/ranged step stores an integer; the magic steps keep floats. |
-| [`userSkillDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L198)<br>`func userSkillDamage(att, def *CharacterStats, sk *db.SkillDef, caster [3]uint32, closeRanged bool) ([3]int32, bool)` | userSkillDamage is CUser::AttackDamage against a user with a skill, the same DamageType modes as on a mob (0 raw, 1 seeds the weapon damage, 2 multiplies it, 3 the caster's own pools, 4/5 a percentage of the target's maximum/current pools) on the user-target weapon formula. |
-| [`userSkillHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L261)<br>`func userSkillHits(att, def *CharacterStats, sk *db.SkillDef) bool` | userSkillHits is CUser::AttackSuccess 0x00456b10 with a skill: SuccessType 1 rolls SuccessValue, 2 and 3 add LUC or WIS as an integer ratio, otherwise the category's normal chance (a category above magic always hits). The target's HP-ability shields (7/8) and state resistances are not modeled. |
-| [`userAttackSwing`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L283)<br>`func (s *Session) userAttackSwing(target uint32) bool` | userAttackSwing is one UpdateAttack step on a user target; false ends the auto-attack. |
-| [`tickUserHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L328)<br>`func (s *Session) tickUserHits()` | tickUserHits resolves the user attacks queued on this session. |
-| [`applyUserHit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L346)<br>`func (s *Session) applyUserHit(h pendingUserHit) bool` | applyUserHit is the target side of CUser::AttackUser; true when this character died. |
-| [`takeUserDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L422)<br>`func (s *Session) takeUserDamage(attackerID, damage uint32) bool` | takeUserDamage is CUser::Damage's HP part; true when it killed. |
-| [`afterUserDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L444)<br>`func (s *Session) afterUserDamage(killerID uint32, killed bool)` | See the source definition and the subsystem ownership contract. |
-| [`buildCharacterUserAttack`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L465)<br>`func buildCharacterUserAttack(attackerID, targetID uint32, result uint8, damage uint16) []byte` | See the source definition and the subsystem ownership contract. |
+| [`QueueUserHit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L61)<br>`func (p *ConnectedPlayer) QueueUserHit(h pendingUserHit)` | See the source definition and the subsystem ownership contract. |
+| [`TakeUserHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L72)<br>`func (p *ConnectedPlayer) TakeUserHits() []pendingUserHit` | See the source definition and the subsystem ownership contract. |
+| [`isTeam`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L84)<br>`func (s *Session) isTeam(p *ConnectedPlayer) bool` | isTeam is CUser::IsTeam without duels (none exist yet): the user itself, anyone on a WarType P map, or the same country. isTeam is CUser::IsTeam: the user itself, else not the duel opponent, then a WarType P map or the same country. |
+| [`hostileUser`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L98)<br>`func (s *Session) hostileUser(id uint32) *ConnectedPlayer` | hostileUser finds an attackable user for a normal attack. |
+| [`userHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L110)<br>`func userHits(att, def *CharacterStats, kind int) bool` | userHits is CUser::AttackSuccess against a user for a normal attack. |
+| [`userDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L124)<br>`func userDamage(att, def *CharacterStats, kind int, closeRanged bool) (int32, bool)` | userDamage is CUser::AttackDamage against a user for a normal attack. |
+| [`userWeaponDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L137)<br>`func userWeaponDamage(att, def *CharacterStats, kind int, damage *[3]int32, element, defElement uint8, closeRanged bool) bool` | userWeaponDamage is the weapon part of CUser::AttackDamage 0x00457030 against a user; damage[0] seeds it (skill DamageType 1). Melee and ranged: attack - guard + variance, the close-range bow cut, element, LUC/10, critical. Magic: the magic attack reduced by a level term (1..50) plus the target's magic guard over the attacker's weapon attack + INT (1..70) percent, element, LUC/10, critical. Every melee/ranged step stores an integer; the magic steps keep floats. |
+| [`userSkillDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L200)<br>`func userSkillDamage(att, def *CharacterStats, sk *db.SkillDef, caster [3]uint32, closeRanged bool) ([3]int32, bool)` | userSkillDamage is CUser::AttackDamage against a user with a skill, the same DamageType modes as on a mob (0 raw, 1 seeds the weapon damage, 2 multiplies it, 3 the caster's own pools, 4/5 a percentage of the target's maximum/current pools) on the user-target weapon formula. |
+| [`userSkillHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L263)<br>`func userSkillHits(att, def *CharacterStats, sk *db.SkillDef) bool` | userSkillHits is CUser::AttackSuccess 0x00456b10 with a skill: SuccessType 1 rolls SuccessValue, 2 and 3 add LUC or WIS as an integer ratio, otherwise the category's normal chance (a category above magic always hits). The target's HP-ability shields (7/8) and state resistances are not modeled. |
+| [`userAttackSwing`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L285)<br>`func (s *Session) userAttackSwing(target uint32) bool` | userAttackSwing is one UpdateAttack step on a user target; false ends the auto-attack. |
+| [`tickUserHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L330)<br>`func (s *Session) tickUserHits()` | tickUserHits resolves the user attacks queued on this session. |
+| [`applyUserHit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L348)<br>`func (s *Session) applyUserHit(h pendingUserHit) bool` | applyUserHit is the target side of CUser::AttackUser; true when this character died. |
+| [`takeUserDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L431)<br>`func (s *Session) takeUserDamage(attackerID, damage uint32) bool` | takeUserDamage is CUser::Damage's HP part; true when it killed. |
+| [`afterUserDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L458)<br>`func (s *Session) afterUserDamage(killerID uint32, killed bool)` | See the source definition and the subsystem ownership contract. |
+| [`buildCharacterUserAttack`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L479)<br>`func buildCharacterUserAttack(attackerID, targetID uint32, result uint8, damage uint16) []byte` | See the source definition and the subsystem ownership contract. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -2488,6 +2686,8 @@ type pendingUserHit struct {
 	Kind       int
 	X, Z       float32 // the attacker's position
 	Reflected  bool    // a mirrored hit: Damage is final
+	Fixed      bool    // fixed skill damage (Fire Thorn): Damage is final, Skill names it
+	Trap       bool    // a trap sprang on this user: the damage is worked out here (TrabDamage), Skill names it
 	Damage     [3]uint32
 	Skill      *db.SkillDef // a hostile skill (pvpskill.go), nil for a normal attack
 	First      bool         // the skill's selected target (0x0511/0x0512), else 0x0513
@@ -2505,38 +2705,32 @@ type pendingUserHit struct {
 
 [server/internal/world/pvpdeath.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L1)
 
-Direct GX dependencies: `internal/pvprank`, `server/internal/db`, `server/internal/packet`.
+Direct GX dependencies: `internal/proto`, `internal/pvprank`, `server/internal/db`, `server/internal/packet`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`damageByUser`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L55)<br>`const damageByUser = 1` | See the source definition and the subsystem ownership contract. |
-| [`damageByMob`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L56)<br>`const damageByMob = 2` | See the source definition and the subsystem ownership contract. |
-| [`pvpKillCap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L57)<br>`const pvpKillCap = pvprank.CounterCap` | See the source definition and the subsystem ownership contract. |
-| [`pvpDeathCap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L58)<br>`const pvpDeathCap = pvprank.CounterCap` | See the source definition and the subsystem ownership contract. |
-| [`pvpExpFactor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L59)<br>`const pvpExpFactor = 1.2` | See the source definition and the subsystem ownership contract. |
-| [`pvpDropLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L60)<br>`const pvpDropLevel = 10` | See the source definition and the subsystem ownership contract. |
-| [`pvpNoDropAbility`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L61)<br>`const pvpNoDropAbility = 37` | See the source definition and the subsystem ownership contract. |
-| [`pvpUndroppableType`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L62)<br>`const pvpUndroppableType = 94` | See the source definition and the subsystem ownership contract. |
-| [`pvpGoldChance`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L63)<br>`const pvpGoldChance = 30` | See the source definition and the subsystem ownership contract. |
-| [`damageEntry`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L67)<br>`type damageEntry` | damageEntry is one CDamage node. |
-| [`addDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L74)<br>`func (s *Session) addDamage(kind uint8, id, amount uint32)` | addDamage is CDamage::Add. |
-| [`topDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L85)<br>`func (s *Session) topDamage() (damageEntry, bool)` | topDamage is CDamage::GetMax: the first entry with the highest damage. |
-| [`pvpExp`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L100)<br>`func pvpExp(deadLevel, killerLevel uint16) uint32` | pvpExp is CUser::GetExp: the dead user's level x 50 x ((dead - killer + 1) x 0.2 + 1), at least 1, and 0 when the dead user is 10+ levels above. |
-| [`pvpKill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L110)<br>`type pvpKill` | pvpKill is a kill credited to a user's session (KillPCTo). |
-| [`QueuePvPKill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L112)<br>`func (p *ConnectedPlayer) QueuePvPKill(k pvpKill)` | See the source definition and the subsystem ownership contract. |
-| [`takePvPKillCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L117)<br>`func (p *ConnectedPlayer) takePvPKillCount() uint32` | See the source definition and the subsystem ownership contract. |
-| [`QueueItemGrant`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L126)<br>`func (p *ConnectedPlayer) QueueItemGrant(it db.Item) bool` | QueueItemGrant hands an item straight to a user (ItemGet). |
-| [`TakeItemGrants`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L137)<br>`func (p *ConnectedPlayer) TakeItemGrants() []db.Item` | See the source definition and the subsystem ownership contract. |
-| [`tickPvP`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L146)<br>`func (s *Session) tickPvP()` | tickPvP applies the kills and items other sessions credited to this one. |
-| [`killPCTo`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L171)<br>`func (s *Session) killPCTo()` | killPCTo is CUser::KillPCTo on this (the killing) user. |
-| [`killPCToCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L172)<br>`func (s *Session) killPCToCount(count uint32)` | See the source definition and the subsystem ownership contract. |
-| [`questKillPC`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L198)<br>`func (s *Session) questKillPC()` | questKillPC is CUser::QuestUpdateKillPC: the first active quest that ends on player kills counts one. |
-| [`deathByUser`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L215)<br>`func (s *Session) deathByUser(reported uint32)` | deathByUser runs CUser::Death's reward part on this (the dead) user. |
-| [`killPCFrom`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L283)<br>`func (s *Session) killPCFrom(killer *ConnectedPlayer)` | killPCFrom is CUser::KillPCFrom: the killer's KillPCTo, then this user's death count. |
-| [`itemDropByUser`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L295)<br>`func (s *Session) itemDropByUser(killer *ConnectedPlayer)` | itemDropByUser is CUser::ItemDropByUser on this (the dead) user. |
-| [`pvpDropChance`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L368)<br>`func pvpDropChance(vg int16) int` | pvpDropChance is ItemDropByUser's Vg table. |
-| [`itemDropByUserDeath`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L388)<br>`func (s *Session) itemDropByUserDeath(it db.Item, killer *ConnectedPlayer)` | itemDropByUserDeath is CUser::ItemDropByUserDeath for one inventory item. |
-| [`placeGroundItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L458)<br>`func (s *Session) placeGroundItem(it db.Item, owner uint32, noParty bool)` | placeGroundItem drops an item at this user's feet (drop type 3). |
+| [`damageByUser`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L40)<br>`const damageByUser = 1` | See the source definition and the subsystem ownership contract. |
+| [`damageByMob`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L41)<br>`const damageByMob = 2` | See the source definition and the subsystem ownership contract. |
+| [`pvpKillCap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L42)<br>`const pvpKillCap = pvprank.CounterCap` | See the source definition and the subsystem ownership contract. |
+| [`pvpDeathCap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L43)<br>`const pvpDeathCap = pvprank.CounterCap` | See the source definition and the subsystem ownership contract. |
+| [`pvpExpFactor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L44)<br>`const pvpExpFactor = 1.2` | See the source definition and the subsystem ownership contract. |
+| [`damageEntry`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L48)<br>`type damageEntry` | damageEntry is one CDamage node. |
+| [`addDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L55)<br>`func (s *Session) addDamage(kind uint8, id, amount uint32)` | addDamage is CDamage::Add. |
+| [`topDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L66)<br>`func (s *Session) topDamage() (damageEntry, bool)` | topDamage is CDamage::GetMax: the first entry with the highest damage. |
+| [`pvpExp`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L81)<br>`func pvpExp(deadLevel, killerLevel uint16) uint32` | pvpExp is CUser::GetExp: the dead user's level x 50 x ((dead - killer + 1) x 0.2 + 1), at least 1, and 0 when the dead user is 10+ levels above. |
+| [`pvpKill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L91)<br>`type pvpKill` | pvpKill is a kill credited to a user's session (KillPCTo). |
+| [`QueuePvPKill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L93)<br>`func (p *ConnectedPlayer) QueuePvPKill(k pvpKill)` | See the source definition and the subsystem ownership contract. |
+| [`takePvPKillCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L98)<br>`func (p *ConnectedPlayer) takePvPKillCount() uint32` | See the source definition and the subsystem ownership contract. |
+| [`QueueItemGrant`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L107)<br>`func (p *ConnectedPlayer) QueueItemGrant(it db.Item) bool` | QueueItemGrant hands an item straight to a user (ItemGet). |
+| [`TakeItemGrants`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L118)<br>`func (p *ConnectedPlayer) TakeItemGrants() []db.Item` | See the source definition and the subsystem ownership contract. |
+| [`tickPvP`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L127)<br>`func (s *Session) tickPvP()` | tickPvP applies the kills and items other sessions credited to this one. |
+| [`killPCTo`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L152)<br>`func (s *Session) killPCTo()` | killPCTo is CUser::KillPCTo on this (the killing) user. |
+| [`killPCToCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L153)<br>`func (s *Session) killPCToCount(count uint32)` | See the source definition and the subsystem ownership contract. |
+| [`questKillPC`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L179)<br>`func (s *Session) questKillPC()` | questKillPC is CUser::QuestUpdateKillPC: the first active quest that ends on player kills counts one. |
+| [`deathByUser`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L196)<br>`func (s *Session) deathByUser()` | deathByUser runs CUser::Death's reward part on this (the dead) user. |
+| [`notifyKill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L243)<br>`func (s *Session) notifyKill(killer *ConnectedPlayer)` | notifyKill tells a user who gets the credit for this user's death which player it killed; the client shows it in red (SysMsg 8). |
+| [`killPCFrom`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L251)<br>`func (s *Session) killPCFrom(killer *ConnectedPlayer)` | killPCFrom is CUser::KillPCFrom: the killer's KillPCTo, then this user's death count. |
+| [`placeGroundItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L263)<br>`func (s *Session) placeGroundItem(it db.Item, owner uint32, noParty bool)` | placeGroundItem drops an item at this user's feet (drop type 3). |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -2585,9 +2779,9 @@ Direct GX dependencies: `internal/skillrange`, `server/internal/db`, `server/int
 | [`afterSkillStrikes`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L147)<br>`func (s *Session) afterSkillStrikes(def *db.SkillDef)` | afterSkillStrikes is detail 23's sacrifice of the caster after the hits. |
 | [`queueSkillHits`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L153)<br>`func (s *Session) queueSkillHits(p *ConnectedPlayer, def *db.SkillDef, first bool, n uint8)` | See the source definition and the subsystem ownership contract. |
 | [`applyUserSkillHit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L165)<br>`func (s *Session) applyUserSkillHit(h pendingUserHit, stats CharacterStats) bool` | applyUserSkillHit is the target side of CUser::AttackUser(skill); true when this character died. |
-| [`takeUserSkillDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L254)<br>`func (s *Session) takeUserSkillDamage(attackerID uint32, d [3]uint32) bool` | takeUserSkillDamage is CUser::Damage with SP and MP damage too. |
-| [`applyDrainHeal`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L272)<br>`func (s *Session) applyDrainHeal(h pendingUserHit)` | applyDrainHeal is CUser::Heal on the drain's caster. |
-| [`buildUserSkillExtra`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L284)<br>`func buildUserSkillExtra(caster, target uint32, skillID uint16, level uint8, add [3]uint32) []byte` | buildUserSkillExtra (0x0514): caster, target, skill, level, the AddDamage HP/SP/MP. |
+| [`takeUserSkillDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L266)<br>`func (s *Session) takeUserSkillDamage(attackerID uint32, d [3]uint32) bool` | takeUserSkillDamage is CUser::Damage with SP and MP damage too. |
+| [`applyDrainHeal`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L285)<br>`func (s *Session) applyDrainHeal(h pendingUserHit)` | applyDrainHeal is CUser::Heal on the drain's caster. |
+| [`buildUserSkillExtra`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L297)<br>`func buildUserSkillExtra(caster, target uint32, skillID uint16, level uint8, add [3]uint32) []byte` | buildUserSkillExtra (0x0514): caster, target, skill, level, the AddDamage HP/SP/MP. |
 
 ### quest_map.go
 
@@ -2628,54 +2822,53 @@ type questNPCCatalogState struct {
 
 [server/internal/world/quests.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L1)
 
-Direct GX dependencies: `server/internal/db`, `server/internal/packet`.
+Direct GX dependencies: `internal/npcquest`, `server/internal/db`, `server/internal/packet`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`questItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L19)<br>`type questItem` | See the source definition and the subsystem ownership contract. |
-| [`questResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L21)<br>`type questResult` | See the source definition and the subsystem ownership contract. |
-| [`questDef`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L34)<br>`type questDef` | See the source definition and the subsystem ownership contract. |
-| [`questItemLink`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L69)<br>`type questItemLink` | See the source definition and the subsystem ownership contract. |
-| [`questDefs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L72)<br>`var questDefs []questDef` | See the source definition and the subsystem ownership contract. |
-| [`questItemLinks`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L73)<br>`var questItemLinks` | See the source definition and the subsystem ownership contract. |
-| [`mobQuestLinks`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L74)<br>`var mobQuestLinks` | See the source definition and the subsystem ownership contract. |
-| [`readQuestItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L77)<br>`func readQuestItem(r *sdataReader) questItem` | See the source definition and the subsystem ownership contract. |
-| [`readQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L81)<br>`func readQuest(r *sdataReader, q *questDef)` | See the source definition and the subsystem ownership contract. |
-| [`findQuestDef`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L132)<br>`func findQuestDef(id uint16) *questDef` | findQuestDef is GetQuest: by row (1-based), not the embedded id. |
-| [`buildMobQuestLinks`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L141)<br>`func buildMobQuestLinks()` | buildMobQuestLinks maps mobs to the mob-kill quests that count them, ascending by minimum level (MobQuestLinks::build). |
-| [`activeQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L173)<br>`type activeQuest` | activeQuest is a quest in progress. |
-| [`delayMinutes`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L183)<br>`func (q *activeQuest) delayMinutes() int16` | See the source definition and the subsystem ownership contract. |
-| [`row`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L190)<br>`func (q *activeQuest) row() db.CharQuest` | See the source definition and the subsystem ownership contract. |
-| [`loadQuests`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L195)<br>`func (s *Session) loadQuests() error` | loadQuests restores the character's quests as PacketUserDBSetInfo does. |
-| [`questListPackets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L230)<br>`func (s *Session) questListPackets() [][]byte` | questListPackets are 0x0901 (id, minutes left, counters) and 0x0906 (id, success), up to 255 entries each. |
-| [`saveQuests`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L261)<br>`func (s *Session) saveQuests()` | saveQuests writes every active quest's delay and counters. |
-| [`findQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L272)<br>`func (s *Session) findQuest(id uint16) *activeQuest` | See the source definition and the subsystem ownership contract. |
-| [`questFinished`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L281)<br>`func (s *Session) questFinished(id uint16, onlySuccess bool) bool` | See the source definition and the subsystem ownership contract. |
-| [`questPrerequisites`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L291)<br>`func (s *Session) questPrerequisites(q *questDef) bool` | questPrerequisites: PrevQuest, HG or VG finished successfully (any). |
-| [`questEnableStart`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L306)<br>`func (s *Session) questEnableStart(q *questDef) bool` | questEnableStart is CUser::QuestEnableStart: level range, race (Faction), job, mode and prerequisites. |
-| [`raceAllowed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L332)<br>`func raceAllowed(country, race uint8) bool` | raceAllowed is the Country/Faction race rule shared with items. |
-| [`npcMatches`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L348)<br>`func (s *Session) npcMatches(npcID uint32, npcType uint8, typeID uint16) (MapNpc, bool)` | See the source definition and the subsystem ownership contract. |
-| [`findInventoryItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L354)<br>`func (s *Session) findInventoryItem(t, id uint8, consume bool) bool` | findInventoryItem finds (and optionally consumes one of) an item. |
-| [`handleQuestStart`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L370)<br>`func (s *Session) handleQuestStart(p []byte)` | handleQuestStart (0x0902): npc id, quest id (CUser::QuestStartRequest). |
-| [`startQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L406)<br>`func (s *Session) startQuest(q *questDef, id uint16, npcID uint32)` | startQuest adds the quest, saves it, tells the client and hands out the start items. |
-| [`giveQuestItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L434)<br>`func (s *Session) giveQuestItem(t, id, count uint8) *db.Item` | giveQuestItem adds an item to the inventory and tells the client; it returns the item's placement, if any. |
-| [`questFindItems`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L456)<br>`func (s *Session) questFindItems(q *activeQuest) bool` | questFindItems is QuestFindItem (0x0047f8e0): the farm items must all be held; counters take the held totals; consuming removes what the chosen reward variant needs (whole stacks for quest-type items). |
-| [`planQuestItems`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L461)<br>`func planQuestItems(q *activeQuest, original []db.Item, consume bool) (items []db.Item, packets [][]byte, ok bool)` | See the source definition and the subsystem ownership contract. |
-| [`handleQuestEnd`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L535)<br>`func (s *Session) handleQuestEnd(p []byte)` | handleQuestEnd (0x0903): npc id, quest id (quest_end_request). |
-| [`completeQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L576)<br>`func (s *Session) completeQuest(q *activeQuest, ctx uint32, success bool)` | completeQuest is quest_requests_complete. |
-| [`handleQuestChoose`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L624)<br>`func (s *Session) handleQuestChoose(p []byte)` | handleQuestChoose (0x0907): quest id, reward index. |
-| [`handleQuestAbandon`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L641)<br>`func (s *Session) handleQuestAbandon(p []byte)` | handleQuestAbandon (0x0908): quest id. |
-| [`awardQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L653)<br>`func (s *Session) awardQuest(q *activeQuest, variant uint8, ctx uint32)` | awardQuest is award_quest_reward: exp (doubled unless the quest is ultimate-only), gold and an item; 0x0903 reports them. |
-| [`removeQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L740)<br>`func (s *Session) removeQuest(q *activeQuest, success uint8)` | removeQuest is QuestRuntime::remove: repeatable quests (TickReceive) are deleted, others finish with their success flag. |
-| [`removeQuestFromMemory`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L754)<br>`func (s *Session) removeQuestFromMemory(q *activeQuest, success uint8)` | See the source definition and the subsystem ownership contract. |
-| [`bumpQuestCounter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L766)<br>`func (s *Session) bumpQuestCounter(q *activeQuest, slot int)` | See the source definition and the subsystem ownership contract. |
-| [`questKill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L784)<br>`func (s *Session) questKill(mobID uint16)` | questKill is update_mob_kill_quests for one kill of mobID. |
-| [`questKillCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L785)<br>`func (s *Session) questKillCount(mobID uint16, count uint8) bool` | See the source definition and the subsystem ownership contract. |
-| [`questNeeds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L845)<br>`func (s *Session) questNeeds(t, id uint8) bool` | questNeeds: an item that starts a quest, or one an active quest ends with. |
-| [`questPickup`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L862)<br>`func (s *Session) questPickup(t, id uint8)` | questPickup is quest_requests_progress_pick_item. |
-| [`questTimers`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L887)<br>`func (s *Session) questTimers()` | questTimers fails timed quests whose time ran out. |
-| [`questItemDrop`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L901)<br>`func questItemDrop(mob *MapMob, recipients []*ConnectedPlayer) *db.ItemDef` | questItemDrop is mob_loot's quest item: Mobs.QuestItemID drops (chance = the item's Quality per cent) when it starts a quest or any recipient has a quest it ends. |
-| [`syncQuestIDs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L925)<br>`func (s *Session) syncQuestIDs()` | syncQuestIDs publishes the active quest ids for other sessions' loot. |
+| [`questItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L20)<br>`type questItem` | See the source definition and the subsystem ownership contract. |
+| [`questResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L22)<br>`type questResult` | See the source definition and the subsystem ownership contract. |
+| [`questDef`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L35)<br>`type questDef` | See the source definition and the subsystem ownership contract. |
+| [`questItemLink`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L70)<br>`type questItemLink` | See the source definition and the subsystem ownership contract. |
+| [`questDefs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L73)<br>`var questDefs []questDef` | See the source definition and the subsystem ownership contract. |
+| [`questItemLinks`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L74)<br>`var questItemLinks` | See the source definition and the subsystem ownership contract. |
+| [`mobQuestLinks`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L75)<br>`var mobQuestLinks` | See the source definition and the subsystem ownership contract. |
+| [`sqliteQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L79)<br>`func sqliteQuest(row npcquest.Row) questDef` | sqliteQuest follows the native field order declared by QuestDetails. |
+| [`findQuestDef`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L130)<br>`func findQuestDef(id uint16) *questDef` | findQuestDef is GetQuest: by row (1-based), not the embedded id. |
+| [`buildMobQuestLinks`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L139)<br>`func buildMobQuestLinks()` | buildMobQuestLinks maps mobs to the mob-kill quests that count them, ascending by minimum level (MobQuestLinks::build). |
+| [`activeQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L171)<br>`type activeQuest` | activeQuest is a quest in progress. |
+| [`delayMinutes`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L181)<br>`func (q *activeQuest) delayMinutes() int16` | See the source definition and the subsystem ownership contract. |
+| [`row`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L188)<br>`func (q *activeQuest) row() db.CharQuest` | See the source definition and the subsystem ownership contract. |
+| [`loadQuests`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L193)<br>`func (s *Session) loadQuests() error` | loadQuests restores the character's quests as PacketUserDBSetInfo does. |
+| [`questListPackets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L228)<br>`func (s *Session) questListPackets() [][]byte` | questListPackets are 0x0901 (id, minutes left, counters) and 0x0906 (id, success), up to 255 entries each. |
+| [`saveQuests`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L259)<br>`func (s *Session) saveQuests()` | saveQuests writes every active quest's delay and counters. |
+| [`findQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L270)<br>`func (s *Session) findQuest(id uint16) *activeQuest` | See the source definition and the subsystem ownership contract. |
+| [`questFinished`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L279)<br>`func (s *Session) questFinished(id uint16, onlySuccess bool) bool` | See the source definition and the subsystem ownership contract. |
+| [`questPrerequisites`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L289)<br>`func (s *Session) questPrerequisites(q *questDef) bool` | questPrerequisites: PrevQuest, HG or VG finished successfully (any). |
+| [`questEnableStart`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L304)<br>`func (s *Session) questEnableStart(q *questDef) bool` | questEnableStart is CUser::QuestEnableStart: level range, race (Faction), job, mode and prerequisites. |
+| [`raceAllowed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L330)<br>`func raceAllowed(country, race uint8) bool` | raceAllowed is the Country/Faction race rule shared with items. |
+| [`npcMatches`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L346)<br>`func (s *Session) npcMatches(npcID uint32, npcType uint8, typeID uint16) (MapNpc, bool)` | See the source definition and the subsystem ownership contract. |
+| [`findInventoryItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L352)<br>`func (s *Session) findInventoryItem(t, id uint8, consume bool) bool` | findInventoryItem finds (and optionally consumes one of) an item. |
+| [`handleQuestStart`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L368)<br>`func (s *Session) handleQuestStart(p []byte)` | handleQuestStart (0x0902): npc id, quest id (CUser::QuestStartRequest). |
+| [`startQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L404)<br>`func (s *Session) startQuest(q *questDef, id uint16, npcID uint32)` | startQuest adds the quest, saves it, tells the client and hands out the start items. |
+| [`giveQuestItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L432)<br>`func (s *Session) giveQuestItem(t, id, count uint8) *db.Item` | giveQuestItem adds an item to the inventory and tells the client; it returns the item's placement, if any. |
+| [`questFindItems`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L454)<br>`func (s *Session) questFindItems(q *activeQuest) bool` | questFindItems is QuestFindItem (0x0047f8e0): the farm items must all be held; counters take the held totals; consuming removes what the chosen reward variant needs (whole stacks for quest-type items). |
+| [`planQuestItems`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L459)<br>`func planQuestItems(q *activeQuest, original []db.Item, consume bool) (items []db.Item, packets [][]byte, ok bool)` | See the source definition and the subsystem ownership contract. |
+| [`handleQuestEnd`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L533)<br>`func (s *Session) handleQuestEnd(p []byte)` | handleQuestEnd (0x0903): npc id, quest id (quest_end_request). |
+| [`completeQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L574)<br>`func (s *Session) completeQuest(q *activeQuest, ctx uint32, success bool)` | completeQuest is quest_requests_complete. |
+| [`handleQuestChoose`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L622)<br>`func (s *Session) handleQuestChoose(p []byte)` | handleQuestChoose (0x0907): quest id, reward index. |
+| [`handleQuestAbandon`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L639)<br>`func (s *Session) handleQuestAbandon(p []byte)` | handleQuestAbandon (0x0908): quest id. |
+| [`awardQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L651)<br>`func (s *Session) awardQuest(q *activeQuest, variant uint8, ctx uint32)` | awardQuest is award_quest_reward: exp (doubled unless the quest is ultimate-only), gold and an item; 0x0903 reports them. |
+| [`removeQuest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L738)<br>`func (s *Session) removeQuest(q *activeQuest, success uint8)` | removeQuest is QuestRuntime::remove: repeatable quests (TickReceive) are deleted, others finish with their success flag. |
+| [`removeQuestFromMemory`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L752)<br>`func (s *Session) removeQuestFromMemory(q *activeQuest, success uint8)` | See the source definition and the subsystem ownership contract. |
+| [`bumpQuestCounter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L764)<br>`func (s *Session) bumpQuestCounter(q *activeQuest, slot int)` | See the source definition and the subsystem ownership contract. |
+| [`questKill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L782)<br>`func (s *Session) questKill(mobID uint16)` | questKill is update_mob_kill_quests for one kill of mobID. |
+| [`questKillCount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L783)<br>`func (s *Session) questKillCount(mobID uint16, count uint8) bool` | See the source definition and the subsystem ownership contract. |
+| [`questNeeds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L843)<br>`func (s *Session) questNeeds(t, id uint8) bool` | questNeeds: an item that starts a quest, or one an active quest ends with. |
+| [`questPickup`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L860)<br>`func (s *Session) questPickup(t, id uint8)` | questPickup is quest_requests_progress_pick_item. |
+| [`questTimers`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L885)<br>`func (s *Session) questTimers()` | questTimers fails timed quests whose time ran out. |
+| [`questItemDrop`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L899)<br>`func questItemDrop(mob *MapMob, recipients []*ConnectedPlayer) *db.ItemDef` | questItemDrop is mob_loot's quest item: Mobs.QuestItemID drops (chance = the item's Quality per cent) when it starts a quest or any recipient has a quest it ends. |
+| [`syncQuestIDs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L923)<br>`func (s *Session) syncQuestIDs()` | syncQuestIDs publishes the active quest ids for other sessions' loot. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -2779,10 +2972,10 @@ Direct GX dependencies: `server/internal/packet`.
 | [`handleRaidSettings`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L167)<br>`func (s *Session) handleRaidSettings(op packet.Opcode, p []byte)` | handleRaidSettings covers 0x0B0E (convert), 0x0B0F (item division), 0x0B10 (auto-join) and 0x0B16 (disband), all leader-only. |
 | [`mayInvite`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L234)<br>`func (pt *party) mayInvite(p *ConnectedPlayer) bool` | See the source definition and the subsystem ownership contract. |
 | [`handleRaidInvite`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L240)<br>`func (s *Session) handleRaidInvite(op packet.Opcode, p []byte)` | handleRaidInvite (0x0B14 id / 0x0B18 name): the leader or sub-leader invites; outside a raid it starts a new party as raid-capable. |
-| [`handleRaidAnswer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L297)<br>`func (s *Session) handleRaidAnswer(p []byte)` | handleRaidAnswer (0x0B15): 0 accepts; joins the inviter's raid (or creates its party). |
-| [`handleRaidAutoJoin`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L334)<br>`func (s *Session) handleRaidAutoJoin(p []byte)` | handleRaidAutoJoin (0x0B11): join the raid of the named member when it allows auto-join. |
-| [`handleRaidRoles`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L362)<br>`func (s *Session) handleRaidRoles(op packet.Opcode, p []byte)` | handleRaidRoles covers 0x0B12 (swap wire slots; leader or sub-leader), 0x0B13 (sub-leader) and 0x0B17 (leader). |
-| [`handleRaidExpel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L432)<br>`func (s *Session) handleRaidExpel(p []byte)` | handleRaidExpel (0x0B1A): leader only. |
+| [`handleRaidAnswer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L298)<br>`func (s *Session) handleRaidAnswer(p []byte)` | handleRaidAnswer (0x0B15): 0 accepts; joins the inviter's raid (or creates its party). |
+| [`handleRaidAutoJoin`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L335)<br>`func (s *Session) handleRaidAutoJoin(p []byte)` | handleRaidAutoJoin (0x0B11): join the raid of the named member when it allows auto-join. |
+| [`handleRaidRoles`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L363)<br>`func (s *Session) handleRaidRoles(op packet.Opcode, p []byte)` | handleRaidRoles covers 0x0B12 (swap wire slots; leader or sub-leader), 0x0B13 (sub-leader) and 0x0B17 (leader). |
+| [`handleRaidExpel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L433)<br>`func (s *Session) handleRaidExpel(p []byte)` | handleRaidExpel (0x0B1A): leader only. |
 
 ### realm.go
 
@@ -2852,8 +3045,8 @@ Direct GX dependencies: `server/internal/db`.
 | [`setPools`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rebirth.go#L226)<br>`func (s *Session) setPools(half bool)` | setPools sets current HP/MP/SP to the effective maxima (half when half). |
 | [`halfPools`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rebirth.go#L238)<br>`func (s *Session) halfPools()` | See the source definition and the subsystem ownership contract. |
 | [`rebirth`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rebirth.go#L244)<br>`func (s *Session) rebirth(mapID uint16, x, y, z float32, kind uint8, restore bool, lost uint32)` | rebirth is CUser::Rebirth: full pools when restore, the corpse leaves the view (CZone::LeaveDead 0x0406), then on the same map the user moves and 0x0551 (id, kind, exp, position) goes to the view; on another map 0x0551 goes to the user before the zone change. 0x0505 sends the pools. |
-| [`ultimateDeath`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rebirth.go#L296)<br>`func (s *Session) ultimateDeath()` | ultimateDeath is KillSoul's ultimate-mode end without ability 46 or a rune: ExpDrop, the DB agent's 0x0406 (account, character), logout and LeaveDead. |
-| [`endUltimateCharacter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rebirth.go#L307)<br>`func (s *Session) endUltimateCharacter()` | endUltimateCharacter is the rest of that branch: the character leaves the world, is deleted (usp_Delete_Char_E, the DB agent's 0x0406 effect; the usual restore window applies) and the connection closes (LogoutUser). |
+| [`ultimateDeath`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rebirth.go#L300)<br>`func (s *Session) ultimateDeath()` | ultimateDeath is KillSoul's ultimate-mode end without ability 46 or a rune: ExpDrop, the DB agent's 0x0406 (account, character), logout and LeaveDead. |
+| [`endUltimateCharacter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rebirth.go#L311)<br>`func (s *Session) endUltimateCharacter()` | endUltimateCharacter is the rest of that branch: the character leaves the world, is deleted (usp_Delete_Char_E, the DB agent's 0x0406 effect; the usual restore window applies) and the connection closes (LogoutUser). |
 
 ### recreation_runes.go
 
@@ -2991,28 +3184,28 @@ Direct GX dependencies: `server/internal/db`, `server/internal/logx`, `server/in
 | [`buildRelicNotice`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L83)<br>`func buildRelicNotice(mob uint16, old, next uint8) []byte` | See the source definition and the subsystem ownership contract. |
 | [`publishEvents`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L90)<br>`func publishEvents(list []eventPublication)` | See the source definition and the subsystem ownership contract. |
 | [`LoadRelics`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L102)<br>`func LoadRelics(log *logx.Logger) error` | LoadRelics restores the existing Keeps table, then populates primary maps. No schema/seed rewrite and no synthetic character/quest/kill credit occurs. |
-| [`allocateEventActor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L183)<br>`func allocateEventActor(s *mapShard, mapID uint16, r *relic, b *linkedBoss, g *eventSpawn, principal bool) *eventActor` | See the source definition and the subsystem ownership contract. |
-| [`spawnEventActor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L192)<br>`func spawnEventActor(s *mapShard, a *eventActor, id uint16, pos [3]float32, now time.Time) bool` | See the source definition and the subsystem ownership contract. |
-| [`removeEventActor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L220)<br>`func removeEventActor(s *mapShard, a *eventActor)` | See the source definition and the subsystem ownership contract. |
-| [`eventSpawnPosition`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L229)<br>`func eventSpawnPosition(mapID uint16, g *eventSpawn) ([3]float32, bool)` | See the source definition and the subsystem ownership contract. |
-| [`populateEventSpawn`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L247)<br>`func populateEventSpawn(s *mapShard, g *eventSpawn, stage int, now time.Time)` | See the source definition and the subsystem ownership contract. |
-| [`spawnRelicLocked`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L262)<br>`func spawnRelicLocked(s *mapShard, r *relic, now time.Time)` | See the source definition and the subsystem ownership contract. |
-| [`tickEventSpawn`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L272)<br>`func tickEventSpawn(s *mapShard, g *eventSpawn, stage int, now time.Time)` | See the source definition and the subsystem ownership contract. |
-| [`eventMobDestroyed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L291)<br>`func eventMobDestroyed(killer *ConnectedPlayer, mapID uint16, m *MapMob, log logPrinter)` | eventMobDestroyed receives the already resolved single mob death, including DoTs. It removes dependent populations immediately; controller ticks never depend on nearby players and cannot resurrect a stale guard generation. |
-| [`commitRelicCapture`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L347)<br>`func commitRelicCapture(r *relic, out *[]eventPublication, log logPrinter) *relicCapture` | See the source definition and the subsystem ownership contract. |
-| [`scoreRelicCapture`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L372)<br>`func scoreRelicCapture(c relicCapture, log logPrinter)` | See the source definition and the subsystem ownership contract. |
-| [`syncEventVisibility`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L384)<br>`func syncEventVisibility(mapID uint16)` | See the source definition and the subsystem ownership contract. |
-| [`TickRelics`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L419)<br>`func TickRelics(now time.Time, log logPrinter)` | TickRelics runs independently of map viewers. The mutex also serializes captures/reset/portal changes; packet transmission follows the lock release. |
-| [`ResetRelics`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L479)<br>`func ResetRelics(now time.Time, log logPrinter)` | ResetRelics is the blessing-activation reset: configured base ownership, guards removed, no capture scoring/notices, then a ten-minute spawn delay. |
-| [`relicListFor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L535)<br>`func relicListFor(mapID uint16) [][]byte` | See the source definition and the subsystem ownership contract. |
-| [`sendRelicList`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L569)<br>`func (s *Session) sendRelicList()` | See the source definition and the subsystem ownership contract. |
-| [`stationary`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L574)<br>`func (m *MapMob) stationary() bool` | See the source definition and the subsystem ownership contract. |
-| [`mobFriendly`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L577)<br>`func mobFriendly(def *db.MobDef, faction uint8) bool` | See the source definition and the subsystem ownership contract. |
-| [`eventDamageEntry`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L583)<br>`type eventDamageEntry` | Managed principals always use the original fair-combat damage owner, even when another player landed the final hit. Aggro cannot substitute for damage. |
-| [`recordEventDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L588)<br>`func (m *MapMob) recordEventDamage(id, damage uint32)` | See the source definition and the subsystem ownership contract. |
-| [`eventDamageWinner`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L600)<br>`func eventDamageWinner(m *MapMob) uint32` | See the source definition and the subsystem ownership contract. |
-| [`eventCreditedPlayer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L609)<br>`func eventCreditedPlayer(last *ConnectedPlayer, mapID uint16, m *MapMob) *ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
-| [`mobDeathCredit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L624)<br>`func mobDeathCredit(m *MapMob, last uint32) uint32` | See the source definition and the subsystem ownership contract. |
+| [`allocateEventActor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L182)<br>`func allocateEventActor(s *mapShard, mapID uint16, r *relic, b *linkedBoss, g *eventSpawn, principal bool) *eventActor` | See the source definition and the subsystem ownership contract. |
+| [`spawnEventActor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L191)<br>`func spawnEventActor(s *mapShard, a *eventActor, id uint16, pos [3]float32, now time.Time) bool` | See the source definition and the subsystem ownership contract. |
+| [`removeEventActor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L219)<br>`func removeEventActor(s *mapShard, a *eventActor)` | See the source definition and the subsystem ownership contract. |
+| [`eventSpawnPosition`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L228)<br>`func eventSpawnPosition(mapID uint16, g *eventSpawn) ([3]float32, bool)` | See the source definition and the subsystem ownership contract. |
+| [`populateEventSpawn`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L246)<br>`func populateEventSpawn(s *mapShard, g *eventSpawn, stage int, now time.Time)` | See the source definition and the subsystem ownership contract. |
+| [`spawnRelicLocked`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L261)<br>`func spawnRelicLocked(s *mapShard, r *relic, now time.Time)` | See the source definition and the subsystem ownership contract. |
+| [`tickEventSpawn`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L271)<br>`func tickEventSpawn(s *mapShard, g *eventSpawn, stage int, now time.Time)` | See the source definition and the subsystem ownership contract. |
+| [`eventMobDestroyed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L290)<br>`func eventMobDestroyed(killer *ConnectedPlayer, mapID uint16, m *MapMob, log logPrinter)` | eventMobDestroyed receives the already resolved single mob death, including DoTs. It removes dependent populations immediately; controller ticks never depend on nearby players and cannot resurrect a stale guard generation. |
+| [`commitRelicCapture`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L346)<br>`func commitRelicCapture(r *relic, out *[]eventPublication, log logPrinter) *relicCapture` | See the source definition and the subsystem ownership contract. |
+| [`scoreRelicCapture`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L371)<br>`func scoreRelicCapture(c relicCapture, log logPrinter)` | See the source definition and the subsystem ownership contract. |
+| [`syncEventVisibility`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L383)<br>`func syncEventVisibility(mapID uint16)` | See the source definition and the subsystem ownership contract. |
+| [`TickRelics`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L418)<br>`func TickRelics(now time.Time, log logPrinter)` | TickRelics runs independently of map viewers. The mutex also serializes captures/reset/portal changes; packet transmission follows the lock release. |
+| [`ResetRelics`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L478)<br>`func ResetRelics(now time.Time, log logPrinter)` | ResetRelics is the blessing-activation reset: configured base ownership, guards removed, no capture scoring/notices, then a ten-minute spawn delay. |
+| [`relicListFor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L534)<br>`func relicListFor(mapID uint16) [][]byte` | See the source definition and the subsystem ownership contract. |
+| [`sendRelicList`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L568)<br>`func (s *Session) sendRelicList()` | See the source definition and the subsystem ownership contract. |
+| [`stationary`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L573)<br>`func (m *MapMob) stationary() bool` | See the source definition and the subsystem ownership contract. |
+| [`mobFriendly`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L576)<br>`func mobFriendly(def *db.MobDef, faction uint8) bool` | See the source definition and the subsystem ownership contract. |
+| [`eventDamageEntry`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L582)<br>`type eventDamageEntry` | Managed principals always use the original fair-combat damage owner, even when another player landed the final hit. Aggro cannot substitute for damage. |
+| [`recordEventDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L587)<br>`func (m *MapMob) recordEventDamage(id, damage uint32)` | See the source definition and the subsystem ownership contract. |
+| [`eventDamageWinner`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L599)<br>`func eventDamageWinner(m *MapMob) uint32` | See the source definition and the subsystem ownership contract. |
+| [`eventCreditedPlayer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L608)<br>`func eventCreditedPlayer(last *ConnectedPlayer, mapID uint16, m *MapMob) *ConnectedPlayer` | See the source definition and the subsystem ownership contract. |
+| [`mobDeathCredit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L623)<br>`func mobDeathCredit(m *MapMob, last uint32) uint32` | See the source definition and the subsystem ownership contract. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -3070,7 +3263,7 @@ Direct GX dependencies: `server/internal/db`.
 | [`growScale`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rules.go#L33)<br>`func growScale(grow uint8) float64` | growScale is the HP/SP/MP multiplier of hard (1.1, single precision as in the original) and ultimate (1.5) modes. |
 | [`startingStats`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rules.go#L45)<br>`func startingStats(family, job uint8) (str, dex, rec, intel, wis, luc uint16)` | startingStats are CUser::ProcessCharacterCreate (0x00480e90)'s base stats per job (str, dex, rec, int, wis, luc) plus the family bonus. |
 | [`familyPoolBonus`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rules.go#L66)<br>`func familyPoolBonus(family uint8) (hp, mp, sp uint32)` | familyPoolBonus is the per-family flat HP/MP/SP of CUser::InitEquipment. |
-| [`statusRow`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rules.go#L82)<br>`func statusRow(level uint16, job uint8) db.Status` | statusRow is StatusDefs for a job and level (levels 0..60, falling back to the last defined level). |
+| [`statusRow`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rules.go#L82)<br>`func statusRow(level uint16, job uint8) db.Status` | statusRow is StatusDefs for a job and level (falling back to the last defined level). |
 | [`basePools`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rules.go#L97)<br>`func basePools(ch *db.Character) (hp, mp, sp uint32)` | basePools are a character's base max HP/MP/SP per CUser::InitEquipment (0x00454560): StatusDefs scaled by grow mode, the family bonus and 5 per point of REC (HP), DEX (SP) and WIS (MP). Equipment adds on top. |
 | [`newCharacterPools`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rules.go#L113)<br>`func newCharacterPools(family, job, grow uint8, rec, dex, wis uint16) (hp, mp, sp uint16)` | newCharacterPools are the HP/MP/SP CUser::ProcessCharacterCreate stores: level-1 StatusDefs times the single-precision grow multiplier, plus the family bonus and the stat-derived part. |
 | [`starterItems`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/rules.go#L129)<br>`func starterItems(family, job uint8) []db.Item` | starterItems places BaseItemsDefs as CGameData::LoadBaseItem (0x004bf800) does: the configured Slot and Quality are ignored, the first item of type 1..19 is equipped as the weapon (slot 5) and the rest fill bag 1. |
@@ -3096,40 +3289,46 @@ Direct GX dependencies: `internal/proto`, `internal/skilltiming`, `server/intern
 | [`recoveryInterval`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L25)<br>`const recoveryInterval = 5 * time.Second` | See the source definition and the subsystem ownership contract. |
 | [`characterListSize`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L26)<br>`const characterListSize = MaxCharacterSlots` | See the source definition and the subsystem ownership contract. |
 | [`Session`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L31)<br>`type Session` | Session is one client connection. Its loop owns its fields under stateMu. A paired trade may also update them while holding both sessions' state locks. |
-| [`acquireAccount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L117)<br>`func acquireAccount(uid uint32, id int64) bool` | See the source definition and the subsystem ownership contract. |
-| [`releaseAccount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L135)<br>`func releaseAccount(uid uint32, id int64)` | See the source definition and the subsystem ownership contract. |
-| [`Serve`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L146)<br>`func Serve(conn net.Conn, logger *logx.Logger, log *logx.Tag) error` | Serve runs one client connection until it closes. |
-| [`processInput`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L180)<br>`func (s *Session) processInput(n int, buf []byte, frames *netx.Frames) error` | processInput never holds the session lock while waiting for socket input. |
-| [`close`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L224)<br>`func (s *Session) close()` | close persists the active character and releases the account. |
-| [`leaveWorld`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L237)<br>`func (s *Session) leaveWorld()` | leaveWorld saves and unregisters the active character. |
-| [`send`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L261)<br>`func (s *Session) send(frame []byte, label string)` | send writes a frame to this client: AES-CTR until the initial character state, the stateless expanded XOR afterwards. |
-| [`equipment`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L283)<br>`func (s *Session) equipment() EquipmentStats` | See the source definition and the subsystem ownership contract. |
-| [`stats`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L295)<br>`func (s *Session) stats() CharacterStats` | See the source definition and the subsystem ownership contract. |
-| [`sendStatPackets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L303)<br>`func (s *Session) sendStatPackets()` | See the source definition and the subsystem ownership contract. |
-| [`drainRewards`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L316)<br>`func (s *Session) drainRewards(p *ConnectedPlayer)` | drainRewards applies bounded, coalesced rewards before normal simulation or logout. Aggregation keeps individual scaling/rounding and caps unchanged. |
-| [`normalize`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L353)<br>`func normalize(ch *db.Character)` | normalize derives the base pools from StatusDefs (Chars only stores the current HP/MP/SP). Effective clamping waits for equipment and buffs. |
-| [`tick`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L360)<br>`func (s *Session) tick(idle bool)` | tick runs the per-iteration work: mailboxes, buffs, regen, casts and the auto-attack swing. |
-| [`applyTradeRefresh`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L435)<br>`func (s *Session) applyTradeRefresh(r *tradeRefresh)` | See the source definition and the subsystem ownership contract. |
-| [`recoveryTick`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L460)<br>`func (s *Session) recoveryTick()` | recoveryTick is CUser::UpdateRecover every 5 seconds: the mode seen at the previous tick decides the amount (0 sitting: 5% of each maximum plus the sitting abilities' percent plus the flat sitting recovery; 1 standing: the flat standing recovery; 2 in combat: the flat in-combat recovery), then the mode for the next tick is taken (in combat, else sitting or standing). Viewers get 0x0505 (absolute pools) and the character 0x0521. |
-| [`inCombat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L503)<br>`func (s *Session) inCombat() bool` | inCombat approximates the original attack mode: swinging, or a hit given or taken within the last recovery interval. |
-| [`deadGated`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L508)<br>`func deadGated(op packet.Opcode) bool` | deadGated lists the inputs ignored while dead (revive is 0x0553). |
-| [`frame`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L517)<br>`func (s *Session) frame(f []byte) error` | See the source definition and the subsystem ownership contract. |
-| [`handshake`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L541)<br>`func (s *Session) handshake(f []byte) error` | See the source definition and the subsystem ownership contract. |
-| [`sendCharacterSelect`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L582)<br>`func (s *Session) sendCharacterSelect()` | See the source definition and the subsystem ownership contract. |
-| [`logErr`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L604)<br>`func (s *Session) logErr(what string, err error)` | See the source definition and the subsystem ownership contract. |
-| [`handleCreateCharacter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L611)<br>`func (s *Session) handleCreateCharacter(p []byte)` | See the source definition and the subsystem ownership contract. |
-| [`createCharacter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L620)<br>`func (s *Session) createCharacter(nc db.NewCharacter)` | See the source definition and the subsystem ownership contract. |
-| [`handleRename`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L666)<br>`func (s *Session) handleRename(p []byte)` | See the source definition and the subsystem ownership contract. |
-| [`selectCharacter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L687)<br>`func (s *Session) selectCharacter(id uint32)` | See the source definition and the subsystem ownership contract. |
-| [`sendInitialState`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L783)<br>`func (s *Session) sendInitialState(st *CharacterStats)` | sendInitialState is the captured character-select sequence; afterwards the server->client direction switches to the expanded XOR scheme. |
-| [`handleMapLoaded`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L833)<br>`func (s *Session) handleMapLoaded()` | handleMapLoaded (0x0201 from the client): send the map state, register the player and exchange visibility with nearby players. |
-| [`handleMotion`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L873)<br>`func (s *Session) handleMotion(p []byte)` | handleMotion (0x0506): sit/stand persist; other motions are one-shot. The sender gets its own echo, which the client needs to play it. |
-| [`handleLogout`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L902)<br>`func (s *Session) handleLogout()` | handleLogout (0x0107) returns to character select on the same connection; the account stays held. |
+| [`acquireAccount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L130)<br>`func acquireAccount(uid uint32, id int64) bool` | See the source definition and the subsystem ownership contract. |
+| [`releaseAccount`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L148)<br>`func releaseAccount(uid uint32, id int64)` | See the source definition and the subsystem ownership contract. |
+| [`Serve`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L159)<br>`func Serve(conn net.Conn, logger *logx.Logger, log *logx.Tag) error` | Serve runs one client connection until it closes. |
+| [`processInput`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L193)<br>`func (s *Session) processInput(n int, buf []byte, frames *netx.Frames) error` | processInput never holds the session lock while waiting for socket input. |
+| [`close`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L237)<br>`func (s *Session) close()` | close persists the active character and releases the account. |
+| [`leaveWorld`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L250)<br>`func (s *Session) leaveWorld()` | leaveWorld saves and unregisters the active character. |
+| [`send`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L274)<br>`func (s *Session) send(frame []byte, label string)` | send writes a frame to this client: AES-CTR until the initial character state, the stateless expanded XOR afterwards. |
+| [`equipment`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L296)<br>`func (s *Session) equipment() EquipmentStats` | See the source definition and the subsystem ownership contract. |
+| [`stats`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L321)<br>`func (s *Session) stats() CharacterStats` | See the source definition and the subsystem ownership contract. |
+| [`sendStatPackets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L329)<br>`func (s *Session) sendStatPackets()` | See the source definition and the subsystem ownership contract. |
+| [`drainRewards`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L342)<br>`func (s *Session) drainRewards(p *ConnectedPlayer)` | drainRewards applies bounded, coalesced rewards before normal simulation or logout. Aggregation keeps individual scaling/rounding and caps unchanged. |
+| [`normalize`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L381)<br>`func normalize(ch *db.Character)` | normalize derives the base pools from StatusDefs (Chars only stores the current HP/MP/SP). Effective clamping waits for equipment and buffs. |
+| [`tick`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L388)<br>`func (s *Session) tick(idle bool)` | tick runs the per-iteration work: mailboxes, buffs, regen, casts and the auto-attack swing. |
+| [`applyTradeRefresh`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L474)<br>`func (s *Session) applyTradeRefresh(r *tradeRefresh)` | See the source definition and the subsystem ownership contract. |
+| [`recoveryTick`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L499)<br>`func (s *Session) recoveryTick()` | recoveryTick is CUser::UpdateRecover every 5 seconds: the mode seen at the previous tick decides the amount (0 sitting: 5% of each maximum plus the sitting abilities' percent plus the flat sitting recovery; 1 standing: the flat standing recovery; 2 in combat: the flat in-combat recovery), then the mode for the next tick is taken (in combat, else sitting or standing). Viewers get 0x0505 (absolute pools) and the character 0x0521. |
+| [`inCombat`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L542)<br>`func (s *Session) inCombat() bool` | inCombat approximates the original attack mode: swinging, or a hit given or taken within the last recovery interval. |
+| [`deadGated`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L547)<br>`func deadGated(op packet.Opcode) bool` | deadGated lists the inputs ignored while dead (revive is 0x0553). |
+| [`frame`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L556)<br>`func (s *Session) frame(f []byte) error` | See the source definition and the subsystem ownership contract. |
+| [`handshake`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L580)<br>`func (s *Session) handshake(f []byte) error` | See the source definition and the subsystem ownership contract. |
+| [`sendCharacterSelect`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L621)<br>`func (s *Session) sendCharacterSelect()` | See the source definition and the subsystem ownership contract. |
+| [`logErr`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L643)<br>`func (s *Session) logErr(what string, err error)` | See the source definition and the subsystem ownership contract. |
+| [`handleCreateCharacter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L650)<br>`func (s *Session) handleCreateCharacter(p []byte)` | See the source definition and the subsystem ownership contract. |
+| [`createCharacter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L659)<br>`func (s *Session) createCharacter(nc db.NewCharacter)` | See the source definition and the subsystem ownership contract. |
+| [`handleRename`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L705)<br>`func (s *Session) handleRename(p []byte)` | See the source definition and the subsystem ownership contract. |
+| [`selectCharacter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L726)<br>`func (s *Session) selectCharacter(id uint32)` | See the source definition and the subsystem ownership contract. |
+| [`sendInitialState`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L836)<br>`func (s *Session) sendInitialState(st *CharacterStats)` | sendInitialState is the captured character-select sequence; afterwards the server->client direction switches to the expanded XOR scheme. |
+| [`handleMapLoaded`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L886)<br>`func (s *Session) handleMapLoaded()` | handleMapLoaded (0x0201 from the client): send the map state, register the player and exchange visibility with nearby players. |
+| [`handleMotion`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L934)<br>`func (s *Session) handleMotion(p []byte)` | handleMotion (0x0506): sit/stand persist; other motions are one-shot. The sender gets its own echo, which the client needs to play it. |
+| [`handleLogout`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L963)<br>`func (s *Session) handleLogout()` | handleLogout (0x0107) returns to character select on the same connection; the account stays held. |
 
 <details><summary>Type definitions and owned fields</summary>
 
 ```go
 type Session struct {
+	gmForced          bool      // a GM's /asummon is moving this user: no party or guild instance redirection
+	assisted          [3]uint32 // HP, SP, MP of the last hit after Health Assistant
+	targetHealthSent  [3]uint32 // user, HP and maximum last told for the selected user
+	moveRune          *movementRuneCast
+	traps             []placedTrap
+	nextTrapAt        time.Time
 	economy           *netx.RateLimiter
 	awaitingMapLoad   bool
 	inputReads        *netx.RateLimiter
@@ -3202,17 +3401,24 @@ type Session struct {
 	lastActionAt     time.Time
 	attackMoveUntil  time.Time
 
-	positionDirty    bool
-	lastPositionSave time.Time
-	lastRegenAt      time.Time
-	lastQuestCheck   time.Time
-	usingNpc         uint32
-	quests           []*activeQuest
-	finishedQuests   []db.FinishedQuest
-	regenMode        int // CUser +0x1274: 0 sitting, 1 standing, 2 in combat (next tick's recovery)
-	lastCombatAt     time.Time
-	shoutReadyAt     time.Time // 0x1107 cooldown (CUser +0x5848)
-	returnAt         time.Time // 0x0556 pending move (CUser +0x581c, type 0)
+	positionDirty        bool
+	lastPositionSave     time.Time
+	lastRegenAt          time.Time
+	lastQuestCheck       time.Time
+	lastWeather          uint8
+	weatherOverride      uint8
+	weatherOverrideUntil time.Time
+	weatherCheck         time.Time
+	usingNpc             uint32
+	quests               []*activeQuest
+	finishedQuests       []db.FinishedQuest
+	regenMode            int // CUser +0x1274: 0 sitting, 1 standing, 2 in combat (next tick's recovery)
+	lastCombatAt         time.Time
+	teleportStone        db.Item
+	teleportCast         *teleportStoneCast
+	summonCastEnd        time.Time
+	shoutReadyAt         time.Time // 0x1107 cooldown (CUser +0x5848)
+	returnAt             time.Time // 0x0556 pending move (CUser +0x581c, type 0)
 }
 ```
 
@@ -3275,10 +3481,10 @@ Direct GX dependencies: `internal/skillrange`, `server/internal/db`, `server/int
 | [`sacrifice`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L138)<br>`func (s *Session) sacrifice()` | sacrifice is detail 23's CUser::Damage of the caster's whole HP. |
 | [`skillMobsWithin`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L168)<br>`func (s *Session) skillMobsWithin(x, y, z, r float32) []uint32` | See the source definition and the subsystem ownership contract. |
 | [`skillHit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L180)<br>`func (s *Session) skillHit(target uint32, def *db.SkillDef, k db.CharacterSkill, first bool) bool` | skillHit is CUser::AttackMob with a skill. It returns whether the mob is still alive. |
-| [`buildSkillDrainResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L269)<br>`func buildSkillDrainResult(result uint8, sender, target uint32, skillID uint16, level uint8, damage, healed [3]uint16) []byte` | buildSkillDrainResult (0x0518): the 0x0517 layout plus the healed HP/SP/MP. |
-| [`buildDrainPacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L275)<br>`func buildDrainPacket(op packet.Opcode, result uint8, sender, target uint32, skillID uint16, level uint8, damage, healed [3]uint16) []byte` | buildDrainPacket is the drain layout shared by 0x0518 (on a mob) and 0x0512 (on a user). |
-| [`inSkillRange`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L293)<br>`func (s *Session) inSkillRange(m *MapMob, def *db.SkillDef, st *CharacterStats) bool` | inSkillRange checks launch reach, including mob size and body allowance, current height and line of sight. Release grace is reserved for prepared casts. |
-| [`clearBuffsOnDeath`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L299)<br>`func (s *Session) clearBuffsOnDeath()` | clearBuffsOnDeath is CUser::ClearApplySkillByDeath: every active skill ends except those with FixRange set. |
+| [`buildSkillDrainResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L280)<br>`func buildSkillDrainResult(result uint8, sender, target uint32, skillID uint16, level uint8, damage, healed [3]uint16) []byte` | buildSkillDrainResult (0x0518): the 0x0517 layout plus the healed HP/SP/MP. |
+| [`buildDrainPacket`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L286)<br>`func buildDrainPacket(op packet.Opcode, result uint8, sender, target uint32, skillID uint16, level uint8, damage, healed [3]uint16) []byte` | buildDrainPacket is the drain layout shared by 0x0518 (on a mob) and 0x0512 (on a user). |
+| [`inSkillRange`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L304)<br>`func (s *Session) inSkillRange(m *MapMob, def *db.SkillDef, st *CharacterStats) bool` | inSkillRange checks launch reach, including mob size and body allowance, current height and line of sight. Release grace is reserved for prepared casts. |
+| [`clearBuffsOnDeath`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L310)<br>`func (s *Session) clearBuffsOnDeath()` | clearBuffsOnDeath is CUser::ClearApplySkillByDeath: every active skill ends except those with FixRange set. |
 
 ### skillcast.go
 
@@ -3294,30 +3500,33 @@ Direct GX dependencies: `internal/skilltiming`, `server/internal/db`, `server/in
 | [`targetTypeEnemiesNearTarget`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L16)<br>`const targetTypeEnemiesNearTarget = 7` | See the source definition and the subsystem ownership contract. |
 | [`periodicHealTick`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L18)<br>`const periodicHealTick = 3 * time.Second` | See the source definition and the subsystem ownership contract. |
 | [`ActiveBuff`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L23)<br>`type ActiveBuff` | ActiveBuff is a self-buff on the session's character: stat bonuses and/or a heal-over-time. |
-| [`pendingCast`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L40)<br>`type pendingCast` | See the source definition and the subsystem ownership contract. |
-| [`buffAbility`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L48)<br>`type buffAbility` | See the source definition and the subsystem ownership contract. |
-| [`addBuffs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L55)<br>`func addBuffs(e EquipmentStats, buffs []ActiveBuff) EquipmentStats` | addBuffs accumulates numeric abilities. Elemental application/removal is event-driven in elementstate.go; replaying the remaining list is not native. |
-| [`newBuff`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L69)<br>`func newBuff(id uint32, def *db.SkillDef, ends time.Time, log logPrinter) ActiveBuff` | See the source definition and the subsystem ownership contract. |
-| [`buildCharacterActiveBuffs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L88)<br>`func buildCharacterActiveBuffs(buffs []ActiveBuff) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildSkillUseResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L101)<br>`func buildSkillUseResult(op packet.Opcode, result uint8, sender, target uint32, skillID uint16, level uint8, hp, sp, mp uint16) []byte` | See the source definition and the subsystem ownership contract. |
-| [`buildSkillUsedSpMp`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L114)<br>`func buildSkillUsedSpMp(sp, mp uint32) []byte` | See the source definition and the subsystem ownership contract. |
-| [`knownSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L121)<br>`func (s *Session) knownSkill(number uint8) (db.CharacterSkill, *db.SkillDef, bool)` | See the source definition and the subsystem ownership contract. |
-| [`skillReady`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L131)<br>`func (s *Session) skillReady(id uint16) bool` | See the source definition and the subsystem ownership contract. |
-| [`handleUseSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L138)<br>`func (s *Session) handleUseSkill(op packet.Opcode, p []byte)` | handleUseSkill (0x0517 / 0x0511): bar number, target id. The ack echoes the request opcode. |
-| [`processPendingCast`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L265)<br>`func (s *Session) processPendingCast()` | See the source definition and the subsystem ownership contract. |
-| [`startCooldown`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L275)<br>`func (s *Session) startCooldown(k db.CharacterSkill, def *db.SkillDef, prepared ...bool)` | See the source definition and the subsystem ownership contract. |
-| [`resolveSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L295)<br>`func (s *Session) resolveSkill(target uint32, number uint8, op packet.Opcode, castPos *[2]float32)` | See the source definition and the subsystem ownership contract. |
-| [`sendBuffStats`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L337)<br>`func (s *Session) sendBuffStats(why string)` | See the source definition and the subsystem ownership contract. |
-| [`processBuffs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L347)<br>`func (s *Session) processBuffs()` | processBuffs ticks heal-over-time and debuff damage, then expires applied skills (CUser::ChkKeepSkill / ChkEndTimeSkill). |
-| [`persistBuffs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L388)<br>`func (s *Session) persistBuffs()` | persistBuffs snapshots remaining buff time (frozen while offline). |
-| [`persistSkillDelays`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L402)<br>`func (s *Session) persistSkillDelays()` | persistSkillDelays saves each skill's remaining cooldown. |
-| [`restoreBuffs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L420)<br>`func restoreBuffs(charID uint32, log logPrinter) ([]ActiveBuff, error)` | See the source definition and the subsystem ownership contract. |
+| [`pendingCast`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L41)<br>`type pendingCast` | See the source definition and the subsystem ownership contract. |
+| [`buffAbility`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L49)<br>`type buffAbility` | See the source definition and the subsystem ownership contract. |
+| [`addBuffs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L56)<br>`func addBuffs(e EquipmentStats, buffs []ActiveBuff) EquipmentStats` | addBuffs accumulates numeric abilities. Elemental application/removal is event-driven in elementstate.go; replaying the remaining list is not native. |
+| [`newBuff`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L70)<br>`func newBuff(id uint32, def *db.SkillDef, ends time.Time, log logPrinter) ActiveBuff` | See the source definition and the subsystem ownership contract. |
+| [`buildCharacterActiveBuffs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L95)<br>`func buildCharacterActiveBuffs(buffs []ActiveBuff) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildSkillUseResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L112)<br>`func buildSkillUseResult(op packet.Opcode, result uint8, sender, target uint32, skillID uint16, level uint8, hp, sp, mp uint16) []byte` | See the source definition and the subsystem ownership contract. |
+| [`buildSkillUsedSpMp`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L125)<br>`func buildSkillUsedSpMp(sp, mp uint32) []byte` | See the source definition and the subsystem ownership contract. |
+| [`knownSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L132)<br>`func (s *Session) knownSkill(number uint8) (db.CharacterSkill, *db.SkillDef, bool)` | See the source definition and the subsystem ownership contract. |
+| [`skillReady`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L142)<br>`func (s *Session) skillReady(id uint16) bool` | See the source definition and the subsystem ownership contract. |
+| [`previousSkillCooling`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L150)<br>`func (s *Session) previousSkillCooling(def *db.SkillDef) bool` | previousSkillCooling: PrevSkillID names the skill that must be cooling down for this one to be usable. SysMsg 315 is the client's "A previous skill is required". |
+| [`msgPreviousSkillRequired`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L154)<br>`const msgPreviousSkillRequired = 315` | See the source definition and the subsystem ownership contract. |
+| [`handleUseSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L158)<br>`func (s *Session) handleUseSkill(op packet.Opcode, p []byte)` | handleUseSkill (0x0517 / 0x0511): bar number, target id. The ack echoes the request opcode. |
+| [`processPendingCast`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L293)<br>`func (s *Session) processPendingCast()` | See the source definition and the subsystem ownership contract. |
+| [`startCooldown`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L303)<br>`func (s *Session) startCooldown(k db.CharacterSkill, def *db.SkillDef, prepared ...bool)` | See the source definition and the subsystem ownership contract. |
+| [`resolveSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L329)<br>`func (s *Session) resolveSkill(target uint32, number uint8, op packet.Opcode, castPos *[2]float32)` | See the source definition and the subsystem ownership contract. |
+| [`sendBuffStats`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L382)<br>`func (s *Session) sendBuffStats(why string)` | See the source definition and the subsystem ownership contract. |
+| [`processBuffs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L392)<br>`func (s *Session) processBuffs()` | processBuffs ticks heal-over-time and debuff damage, then expires applied skills (CUser::ChkKeepSkill / ChkEndTimeSkill). |
+| [`persistBuffs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L433)<br>`func (s *Session) persistBuffs()` | persistBuffs snapshots remaining buff time (frozen while offline). |
+| [`persistSkillDelays`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L450)<br>`func (s *Session) persistSkillDelays()` | persistSkillDelays saves each skill's remaining cooldown. |
+| [`restoreBuffs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L468)<br>`func restoreBuffs(charID uint32, log logPrinter) ([]ActiveBuff, error)` | See the source definition and the subsystem ownership contract. |
 
 <details><summary>Type definitions and owned fields</summary>
 
 ```go
 type ActiveBuff struct {
 	ID                     uint32
+	MapCurse               bool
 	SkillID                uint16
 	SkillLevel             uint8
 	EndsAt                 time.Time
@@ -3380,8 +3589,8 @@ Direct GX dependencies: `server/internal/db`, `server/internal/packet`.
 | [`inUserSkillRange`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillonce.go#L97)<br>`func (s *Session) inUserSkillRange(p *ConnectedPlayer, def *db.SkillDef) bool` | inUserSkillRange checks launch reach and visibility without release grace. |
 | [`skillOnceSucceeds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillonce.go#L108)<br>`func (s *Session) skillOnceSucceeds(def *db.SkillDef, self bool) bool` | skillOnceSucceeds is CUser::AttackSuccess 0x00456b10 for these skills: a block (ChkBlock; checked when the caster is the target) fails it, then SuccessType 1 rolls SuccessValue%. Types 2 and 3 add 100 x caster/(caster+target) LUC or WIS in integer division, which is 0 unless the target's stat is 0, so they roll SuccessValue% too. The level-based default and the state resistances are not modelled: every EP4.5 TypeEffect 6 skill is SuccessType 1. |
 | [`skillOnce`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillonce.go#L121)<br>`func (s *Session) skillOnce(k db.CharacterSkill, def *db.SkillDef, target uint32, stats CharacterStats, completed ...bool)` | skillOnce runs a TypeEffect 6 skill after its cast: SP/MP and the reset time are spent whatever the outcome (AttackUser 0x00451d1d). |
-| [`tickSkillOnce`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillonce.go#L193)<br>`func (s *Session) tickSkillOnce()` | tickSkillOnce applies queued skill effects on this (dead) user. |
-| [`lifeSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillonce.go#L209)<br>`func (s *Session) lifeSkill(l *pendingLifeSkill)` | lifeSkill is CUser::LifeSkill 0x00459d20: the corpse leaves the view, 0x0551 kind 4 with the user's exp and the caster's position goes to the view, the pools are full, no exp is lost. |
+| [`tickSkillOnce`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillonce.go#L191)<br>`func (s *Session) tickSkillOnce()` | tickSkillOnce applies queued skill effects on this (dead) user. |
+| [`lifeSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillonce.go#L207)<br>`func (s *Session) lifeSkill(l *pendingLifeSkill)` | lifeSkill is CUser::LifeSkill 0x00459d20: the corpse leaves the view, 0x0551 kind 4 with the user's exp and the caster's position goes to the view, the pools are full, no exp is lost. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -3445,6 +3654,40 @@ Direct GX dependencies: `server/internal/db`, `server/internal/packet`.
 type socialInvite struct {
 	from  uint32
 	until time.Time
+}
+```
+
+</details>
+
+### summon_rune.go
+
+[server/internal/world/summon_rune.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L1)
+
+Direct GX dependencies: `internal/proto`, `server/internal/db`, `server/internal/packet`.
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`specialPartySummon`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L14)<br>`const specialPartySummon = 31` | See the source definition and the subsystem ownership contract. |
+| [`summonCastTime`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L16)<br>`const summonCastTime = 5 * time.Second` | EP4.5 Special 31 at 0x465d1a adds 0x1388 ms at 0x465d9f (move type 4). |
+| [`summonOfferTime`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L17)<br>`const summonOfferTime = time.Minute` | See the source definition and the subsystem ownership contract. |
+| [`partySummonOffer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L20)<br>`type partySummonOffer` | See the source definition and the subsystem ownership contract. |
+| [`summonOfferSerial`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L27)<br>`var summonOfferSerial atomic.Uint32` | See the source definition and the subsystem ownership contract. |
+| [`partySummonTargets`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L31)<br>`func partySummonTargets(caster *ConnectedPlayer) (*party, []*ConnectedPlayer)` | partySummonTargets returns the whole raid for its leader and the caller's own raid group for every other raid member. |
+| [`summonResult`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L58)<br>`func (s *Session) summonResult(message string)` | See the source definition and the subsystem ownership contract. |
+| [`publishSummonCast`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L65)<br>`func (s *Session) publishSummonCast(active bool)` | See the source definition and the subsystem ownership contract. |
+| [`beginPartySummon`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L81)<br>`func (s *Session) beginPartySummon(i int, def *db.ItemDef)` | See the source definition and the subsystem ownership contract. |
+| [`cancelPartySummon`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L123)<br>`func (s *Session) cancelPartySummon()` | See the source definition and the subsystem ownership contract. |
+| [`tickPartySummon`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L134)<br>`func (s *Session) tickPartySummon(now time.Time)` | See the source definition and the subsystem ownership contract. |
+| [`handleSummonRune`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/summon_rune.go#L178)<br>`func (s *Session) handleSummonRune(p []byte)` | See the source definition and the subsystem ownership contract. |
+
+<details><summary>Type definitions and owned fields</summary>
+
+```go
+type partySummonOffer struct {
+	id      uint32
+	caster  *ConnectedPlayer
+	group   *party
+	expires time.Time
 }
 ```
 
@@ -3546,7 +3789,54 @@ Direct GX dependencies: `internal/proto`, `server/internal/packet`.
 |---|---|
 | [`publishPlayerEffects`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/target_effects.go#L11)<br>`func (s *Session) publishPlayerEffects()` | See the source definition and the subsystem ownership contract. |
 | [`handleTargetEffects`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/target_effects.go#L19)<br>`func (s *Session) handleTargetEffects(p []byte)` | See the source definition and the subsystem ownership contract. |
-| [`tickTargetEffects`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/target_effects.go#L33)<br>`func (s *Session) tickTargetEffects(now time.Time)` | See the source definition and the subsystem ownership contract. |
+| [`tickTargetEffects`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/target_effects.go#L34)<br>`func (s *Session) tickTargetEffects(now time.Time)` | See the source definition and the subsystem ownership contract. |
+| [`sendTargetHealth`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/target_effects.go#L90)<br>`func (s *Session) sendTargetHealth(p *ConnectedPlayer)` | sendTargetHealth gives the selected user's HP, once and again whenever it changes. |
+
+### taunt.go
+
+[server/internal/world/taunt.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/taunt.go#L1)
+
+Direct GX dependencies: `server/internal/db`.
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`detailTaunt`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/taunt.go#L9)<br>`const detailTaunt = 69` | buff: pure aggro on the mobs around the caster |
+| [`hitAggro`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/taunt.go#L14)<br>`func hitAggro(stats *CharacterStats, arrow uint16) int64` | hitAggro is the aggro one hit adds to a mob's ledger (CMob::Damage): the attacker's REC times ten plus the skill's Arrow, whatever the damage dealt. Normal attacks have no skill, so only the REC term. |
+| [`tauntMobs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/taunt.go#L23)<br>`func (s *Session) tauntMobs(def *db.SkillDef, stats *CharacterStats)` | tauntMobs is CUser::TauntMob (AddApplySkillBuff, TypeDetail 69): every living hostile mob within ApplyRange of the caster turns to the caster at once and its ledger gains the Arrow plus ten times the caster's REC, with no damage and no other effect. The mob's next retarget may still prefer whoever holds more aggro. |
+
+### teleport_stone.go
+
+[server/internal/world/teleport_stone.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L1)
+
+Direct GX dependencies: `internal/proto`, `server/internal/db`, `server/internal/packet`.
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`specialTeleportStone`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L12)<br>`const specialTeleportStone = 39` | See the source definition and the subsystem ownership contract. |
+| [`teleportStoneCastDuration`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L16)<br>`const teleportStoneCastDuration = 5 * time.Second` | Special 39 branches to 0x466097 in EP4.5 ps_game.exe. At 0x4661f3 it adds 0x1388 milliseconds before scheduling a type-2 move. |
+| [`teleportStoneCast`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L18)<br>`type teleportStoneCast` | See the source definition and the subsystem ownership contract. |
+| [`cancelTravelCast`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L24)<br>`func (s *Session) cancelTravelCast()` | See the source definition and the subsystem ownership contract. |
+| [`cancelRecordedPointCast`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L30)<br>`func (s *Session) cancelRecordedPointCast()` | See the source definition and the subsystem ownership contract. |
+| [`tickTeleportStone`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L39)<br>`func (s *Session) tickTeleportStone(now time.Time)` | See the source definition and the subsystem ownership contract. |
+| [`sendTeleportStone`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L50)<br>`func (s *Session) sendTeleportStone(action uint8, ok bool, message string, points [proto.TeleportPointCount]db.TeleportPoint)` | See the source definition and the subsystem ownership contract. |
+| [`openTeleportStone`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L68)<br>`func (s *Session) openTeleportStone(it db.Item)` | See the source definition and the subsystem ownership contract. |
+| [`teleportStoneField`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L84)<br>`func teleportStoneField(mapID uint16) bool` | See the source definition and the subsystem ownership contract. |
+| [`teleportStoneMapAllowed`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L89)<br>`func (s *Session) teleportStoneMapAllowed(target uint16) bool` | See the source definition and the subsystem ownership contract. |
+| [`handleTeleportStone`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L117)<br>`func (s *Session) handleTeleportStone(p []byte)` | See the source definition and the subsystem ownership contract. |
+| [`resolveTeleportStone`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L132)<br>`func (s *Session) resolveTeleportStone(action, slot uint8, complete bool)` | See the source definition and the subsystem ownership contract. |
+| [`teleportStoneDueling`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/teleport_stone.go#L217)<br>`func (s *Session) teleportStoneDueling() bool` | A recorded point cannot be used to leave a wager or an active match. |
+
+<details><summary>Type definitions and owned fields</summary>
+
+```go
+type teleportStoneCast struct {
+	slot   uint8
+	ends   time.Time
+	points [proto.TeleportPointCount]db.TeleportPoint
+}
+```
+
+</details>
 
 ### trade.go
 
@@ -3623,6 +3913,43 @@ type tradeSession struct {
 
 </details>
 
+### trap.go
+
+[server/internal/world/trap.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L1)
+
+Direct GX dependencies: `internal/proto`, `server/internal/db`, `server/internal/packet`.
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`typeEffectField`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L13)<br>`const typeEffectField = 5` | CUser::SkillField: a trap or field on the ground |
+| [`detailTrap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L14)<br>`const detailTrap = 101` | springs once on the first enemy, then it is gone |
+| [`detailFireBush`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L15)<br>`const detailFireBush = 102` | a curtain of fire: fixed damage to every enemy in it, every half second |
+| [`fireBushTick`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L16)<br>`const fireBushTick = 500 * time.Millisecond` | See the source definition and the subsystem ownership contract. |
+| [`trapSweep`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L17)<br>`const trapSweep = 250 * time.Millisecond` | See the source definition and the subsystem ownership contract. |
+| [`trapDamageMax`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L18)<br>`const trapDamageMax = 30000` | See the source definition and the subsystem ownership contract. |
+| [`placedTrap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L23)<br>`type placedTrap` | placedTrap is a CTrab: owner, position, skill and the time it ends. It is invisible to everybody; only its cast and its hit are announced. |
+| [`skillField`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L35)<br>`func (s *Session) skillField(k db.CharacterSkill, def *db.SkillDef, stats CharacterStats, completed ...bool)` | skillField is CUser::SkillField (AttackUser, TypeEffect 5): the trap is left on the ground where the caster stands, lasts the skill's KeepTime and is announced like any cast (0x0511, result 0, no target). There is no limit of traps: the skill's own reuse time is the only one. |
+| [`trapDamage`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L69)<br>`func trapDamage(def *db.SkillDef, current, maximum [3]uint32) [3]uint32` | trapDamage is TrabDamage 0x00422480. DamageType 4 takes the value as a percentage of the target's maximum pool and 5 of its current pool; any other type is the value itself. Each non-zero part is at least 1 and at most 30000. |
+| [`tickTraps`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L93)<br>`func (s *Session) tickTraps(now time.Time)` | tickTraps is CZone::UpdateTrab for this user's traps: an expired trap goes away, and the first enemy (user or mob) within ApplyRange of a trap springs it. A trap left in another map is dropped. |
+| [`springTrap`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L121)<br>`func (s *Session) springTrap(t placedTrap) bool` | springTrap hits the nearest enemy in reach and reports whether it did. |
+| [`trapHitsMob`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L165)<br>`func (s *Session) trapHitsMob(id uint32, def *db.SkillDef)` | trapHitsMob is the mob branch of UpdateTrab: TrabDamage on the mob's pools, CMob::Damage with the skill's Arrow as aggro, 0x0519 to the view, and the mob turns to the owner when it survives. |
+| [`applyTrapHit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L189)<br>`func (s *Session) applyTrapHit(h pendingUserHit) bool` | applyTrapHit is the victim side of a sprung trap: its stealth ends (RemApplySkillHide), TrabDamage on its pools, CUser::Damage (HP, SP and MP), 0x0513 to the view; true when this character died. |
+| [`mobsNear`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trap.go#L213)<br>`func (s *Session) mobsNear(x, z, r float32, height ...float32) []uint32` | mobsNear lists the living mobs whose centre is within r of a point, measured on the ground plane. The original area loops (UpdateTrab, TauntMob) use the distance in X and Z only, so a slope, a mob's height or a wall between them never narrows a fire's or a trap's reach.  An optional height (y, reach) also keeps only the mobs within reach of it vertically. |
+
+<details><summary>Type definitions and owned fields</summary>
+
+```go
+type placedTrap struct {
+	mapID   uint16
+	x, y, z float32
+	def     *db.SkillDef
+	endsAt  time.Time
+	nextHit time.Time // Fire Bush: the next pulse; zero for a trap
+}
+```
+
+</details>
+
 ### vehicle.go
 
 [server/internal/world/vehicle.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L1)
@@ -3631,7 +3958,7 @@ Direct GX dependencies: `internal/movespeed`, `internal/proto`, `server/internal
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`vehicleBoardRange`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L13)<br>`const vehicleBoardRange = 3` | See the source definition and the subsystem ownership contract. |
+| [`vehicleBoardRange`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L13)<br>`const vehicleBoardRange = 10` | See the source definition and the subsystem ownership contract. |
 | [`vehicleCastDuration`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L14)<br>`const vehicleCastDuration = 2 * time.Second` | See the source definition and the subsystem ownership contract. |
 | [`vehicleMu`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L16)<br>`var vehicleMu sync.Mutex` | See the source definition and the subsystem ownership contract. |
 | [`vehicleCooldowns`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L17)<br>`var vehicleCooldowns` | See the source definition and the subsystem ownership contract. |
@@ -3708,13 +4035,13 @@ Direct GX dependencies: `server/internal/packet`.
 | [`buildUserLeave`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L229)<br>`func buildUserLeave(id uint32) []byte` | buildUserLeave (0x0202): the character id. |
 | [`refreshView`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L239)<br>`func (s *Session) refreshView()` | refreshView is CZone::SendMoveUser for the user's own cell change (and its first placement): the leave packets of what left the 5x5 view, the enter packets of what entered it (SendCellInfoLeave / SendCellInfoEnter), and the user's own enter or leave for the other users concerned. |
 | [`enterFrames`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L318)<br>`func (p *ConnectedPlayer) enterFrames() [][]byte` | enterFrames is what CCell::SendCellInfoEnter shows of a user. |
-| [`userEnterFrames`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L342)<br>`func (s *Session) userEnterFrames() [][]byte` | See the source definition and the subsystem ownership contract. |
-| [`clearView`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L351)<br>`func (s *Session) clearView(sendLeaves bool)` | clearView forgets the user's view: every known entity gets its leave packet (sendLeaves) and the other users that saw it get 0x0202. |
-| [`dropFromOthers`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L374)<br>`func (p *ConnectedPlayer) dropFromOthers()` | dropFromOthers sends 0x0202 to every user that knows this one. |
-| [`sendToViewers`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L384)<br>`func (s *Session) sendToViewers(frame []byte, label string)` | sendToViewers is CZone::SendView for the user's own updates: the users that currently show it. |
-| [`placeView`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L404)<br>`func (s *Session) placeView()` | placeView puts the user at its current position and sends its view. |
-| [`setMountShape`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L412)<br>`func (p *ConnectedPlayer) setMountShape(shape uint8)` | See the source definition and the subsystem ownership contract. |
-| [`mountShape`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L418)<br>`func (p *ConnectedPlayer) mountShape() uint8` | See the source definition and the subsystem ownership contract. |
+| [`userEnterFrames`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L345)<br>`func (s *Session) userEnterFrames() [][]byte` | See the source definition and the subsystem ownership contract. |
+| [`clearView`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L354)<br>`func (s *Session) clearView(sendLeaves bool)` | clearView forgets the user's view: every known entity gets its leave packet (sendLeaves) and the other users that saw it get 0x0202. |
+| [`dropFromOthers`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L377)<br>`func (p *ConnectedPlayer) dropFromOthers()` | dropFromOthers sends 0x0202 to every user that knows this one. |
+| [`sendToViewers`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L387)<br>`func (s *Session) sendToViewers(frame []byte, label string)` | sendToViewers is CZone::SendView for the user's own updates: the users that currently show it. |
+| [`placeView`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L407)<br>`func (s *Session) placeView()` | placeView puts the user at its current position and sends its view. |
+| [`setMountShape`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L415)<br>`func (p *ConnectedPlayer) setMountShape(shape uint8)` | See the source definition and the subsystem ownership contract. |
+| [`mountShape`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L421)<br>`func (p *ConnectedPlayer) mountShape() uint8` | See the source definition and the subsystem ownership contract. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -3795,6 +4122,20 @@ type warehousePlan struct {
 ```
 
 </details>
+
+### weather.go
+
+[server/internal/world/weather.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/weather.go#L1)
+
+Direct GX dependencies: `internal/proto`, `server/internal/packet`.
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`weatherDuration`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/weather.go#L11)<br>`const weatherDuration = 10 * time.Minute` | See the source definition and the subsystem ownership contract. |
+| [`weatherStarted`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/weather.go#L13)<br>`var weatherStarted time.Time` | See the source definition and the subsystem ownership contract. |
+| [`weatherAt`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/weather.go#L15)<br>`func weatherAt(zone ZoneConfig, start, now time.Time) uint8` | See the source definition and the subsystem ownership contract. |
+| [`updateWeather`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/weather.go#L30)<br>`func (s *Session) updateWeather(now time.Time, force bool)` | See the source definition and the subsystem ownership contract. |
+| [`gmWeather`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/weather.go#L49)<br>`func (s *Session) gmWeather(args []string) error` | See the source definition and the subsystem ownership contract. |
 
 ### worldcal.go
 

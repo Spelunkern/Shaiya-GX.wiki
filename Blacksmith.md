@@ -70,7 +70,7 @@ chance = min(100, base + linkingHammerBonus)
 ```
 
 The character's level and Vg do not participate. Blessing remains a faction-wide
-modifier from the loaded KillStatus tiers. With no hammer, its bonus is zero.
+modifier from the loaded SQLite Goddess Blessing tiers. With no hammer, its bonus is zero.
 A recognized linking hammer has real item family 26 and `Special=36`;
 `max(ReqVg, 0)` adds percentage points, not a multiplier.
 
@@ -106,32 +106,18 @@ positive material count also consume only one. The server supplies the chance
 for the placed equipment before consumables are selected; this preview does
 not authorize execution.
 
-All probabilities, the maximum level and resulting stat bonuses are read from
-[`data/game/ItemEnchant.ini`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/data/game/ItemEnchant.ini) at world
-startup. Edit the active server copy and restart gx_world; no rebuild is needed.
-The following table lists the shipped defaults, with cap **+20**.
+GX World loads `PS_GameDefs_EnchantAttack` for weapons and
+`PS_GameDefs_EnchantDefense` for armor. Each table contains consecutive
+`Level` rows starting at +1. The last row sets that table's cap, up to +49.
+The shipped cap is **+20** in both tables. With an empty table, forging cannot
+increase that equipment type's enchant level.
 
-```ini
-[Enchant]
-MaxLevel=20
-
-[LapisianEnchantPercentRate]
-; Step00 is the chance of +0 -> +1, per million.
-WeaponStep00=900000
-DefenseStep00=990000
-
-[LapisianEnchantAddValue]
-; Step20 is the total bonus at +20.
-WeaponStep20=311
-DefenseStep20=100
-```
-
-This is an excerpt; retain every `WeaponStepNN` and `DefenseStepNN` entry
-through MaxLevel in both original sections. The cap supports 0–49. Legacy
-INIs without `[Enchant] MaxLevel` use 20. The file itself is required.
-Rates must be 0–1,000,000; bonuses 0–2,147,483,647. Invalid or missing required
-entries stop startup without partially applying the file. Optional entries
-above the cap remain active bonuses for existing higher-level equipment.
+`SuccessChance` is the rate per million of reaching the listed level
+from the previous one (0–1,000,000). `AttackBonus` and `AbsorptionBonus` are the total bonus
+at the listed level (0–2,147,483,647). Removing levels also removes those
+levels' bonuses for existing gear. A legacy upgrade imports the INI through
+its configured cap when both tables are empty. Edit rules in GX Studio and
+restart gx_world after saving.
 
 | Resulting level | Weapon chance | Armor chance | Weapon attack bonus | Armor absorption |
 |---:|---:|---:|---:|---:|
@@ -156,7 +142,7 @@ above the cap remain active bonuses for existing higher-level equipment.
 | +19 | 0.02% | 0.02% | +286 | 95 |
 | +20 | 0.02% | 0.02% | +311 | 100 |
 
-Rates are stored per million: 900000 means 90%. Index N describes N -> N+1;
+Rates are stored per million: 900000 means 90%. Row N describes N−1 → N;
 bonus arrays instead index the resulting level. Bonuses are totals at that
 level, not a sum of all preceding rows. Weapon bonuses add equipment attack;
 armor absorption subtracts a flat amount from incoming damage, with the
@@ -203,7 +189,7 @@ failed extraction whose socket state cannot be inferred from the result alone.
 Linking, extraction, enhancement and recreation play the original
 `ui_rapis001.ogg` success sound or `ui_rapis002.ogg` failure sound once their
 server result has been resolved. Successful operations flash the original
-`Lensflare/flare0.jpg` over the placed equipment for 500 ms, using additive
+`Lensflare/flare0.png` over the placed equipment for 500 ms, using additive
 blending. A failure clears a previous success flash. Native WAV sources are
 imported as Ogg resources; original game assets remain external to Git.
 
