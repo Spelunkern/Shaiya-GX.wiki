@@ -2581,7 +2581,7 @@ Declarations: [proto.CharacterPvPKills](https://github.com/Spelunkern/Shaiya-GX/
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [gmSet (server/internal/world/gm.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L436), [killPCToCount (server/internal/world/pvpdeath.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L153)
+**S→C serializers:** [gmSet (server/internal/world/gm.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L438), [killPCToCount (server/internal/world/pvpdeath.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpdeath.go#L153)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L375)
 
@@ -2591,7 +2591,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>gmSet — server/internal/world/gm.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L436)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L438)
 
 ```go
 func (s *Session) gmSet(args []string) error {

@@ -292,7 +292,7 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0xA303` | [Ping](Protocol-Authentication#opcode-a303) | yes | yes | — |
 | `0xB101` | [BankItemList](Protocol-Services#opcode-b101) | — | yes | — |
 | `0xF101` | [ChatNormalAdmin](Protocol-Chat#opcode-f101) | yes | — | yes |
-| `0xF103` | [ChatWorldAdmin](Protocol-Chat#opcode-f103) | yes | — | yes |
+| `0xF103` | [ChatWorldAdmin](Protocol-Chat#opcode-f103) | yes | yes | yes |
 | `0xF501` | [GmCommandError](Protocol-Chat#opcode-f501) | — | — | — |
 | `0xF702` | [GmCommandGetItem](Protocol-Chat#opcode-f702) | — | — | — |
 
