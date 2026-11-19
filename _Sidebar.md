@@ -2,6 +2,10 @@
 
 [Home](Home)
 
+- [Chat Controls](Chat-Controls)
+- [Revolver](Revolver)
+- [Auction House](Auction-House)
+- [Teleport Runes](Teleport-Runes)
 - [Map Rules](Map-Rules)
 - [GX Studio](GX-Studio)
 - [Mounts](Mounts)

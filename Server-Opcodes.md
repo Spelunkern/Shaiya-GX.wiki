@@ -201,6 +201,8 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x0E02` | [MapNpcLeave](Protocol-Mobs#opcode-0e02) | — | yes | yes |
 | `0x0E03` | [MapNpcMove](Protocol-Mobs#opcode-0e03) | — | yes | yes |
 | `0x0E04` | [NpcTalk](Protocol-Mobs#opcode-0e04) | yes | yes | — |
+| `0x0E05` | [MapNpcAttackPlayer](Protocol-Mobs#opcode-0e05) | — | — | yes |
+| `0x0E06` | [MapNpcAttackMob](Protocol-Mobs#opcode-0e06) | — | — | yes |
 | `0x1101` | [ChatNormal](Protocol-Chat#opcode-1101) | yes | yes | yes |
 | `0x1102` | [ChatWhisper](Protocol-Chat#opcode-1102) | yes | yes | yes |
 | `0x1103` | [ChatWorld](Protocol-Chat#opcode-1103) | yes | yes | yes |
@@ -284,6 +286,8 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x7F1B` | [GXBlessingSnapshot](Protocol-Extensions#opcode-7f1b) | — | yes | yes |
 | `0x7F1C` | [GXWeather](Protocol-Extensions#opcode-7f1c) | — | yes | yes |
 | `0x7F1D` | [GXServerNotice](Protocol-Extensions#opcode-7f1d) | — | yes | yes |
+| `0x7F1E` | [GXItemCooldownReset](Protocol-Extensions#opcode-7f1e) | — | yes | yes |
+| `0x7F1F` | [GXAuction](Protocol-Extensions#opcode-7f1f) | yes | yes | — |
 | `0xA101` | [LoginHandshake](Protocol-Authentication#opcode-a101) | yes | yes | — |
 | `0xA102` | [LoginRequest](Protocol-Authentication#opcode-a102) | yes | yes | — |
 | `0xA106` | [LoginRequestEx](Protocol-Authentication#opcode-a106) | — | — | — |
@@ -297,6 +301,6 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0xF501` | [GmCommandError](Protocol-Chat#opcode-f501) | — | — | — |
 | `0xF702` | [GmCommandGetItem](Protocol-Chat#opcode-f702) | — | — | — |
 
-Inventory: **286 numeric opcodes**, **481 typed declarations**, **15 families**.
+Inventory: **290 numeric opcodes**, **487 typed declarations**, **15 families**.
 
 Regenerate with `python3 tools/generate_server_reference.py`; verify freshness with `--check`. The generator parses source for both operating systems and tests are excluded from implementation evidence. Source links track main; use Git history when comparing older binaries.

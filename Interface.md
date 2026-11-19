@@ -6,7 +6,7 @@ The interface is being reconstructed incrementally from original EP5 artwork and
 |---|---|---|
 | Account | Login, server list, faction, character selection/creation and account dialogs | Complete visual comparison and remaining variants |
 | HUD | Player portrait, resources, mob level colours, elemental target icon, selection dots, buffs/debuffs with applicable skill levels | Remaining target states and secondary indicators |
-| Action bars and skills | Two draggable/rotatable bars, shortcuts, drag and drop, original single-column skill book, confirmed reuse timers and native press feedback | Additional settings and complete state coverage |
+| Action bars and skills | Three draggable/rotatable bars with five shared shortcut pages, drag and drop, original single-column skill book, confirmed reuse timers and native press feedback | Additional settings and complete state coverage |
 | Inventory | Equipment, bags, drag, left-click use, right-click equipment swaps, tooltips without zero sale prices and larger full-body preview | Remaining contexts and special dialogs |
 | Weapon enchantments | Original Weapon.Seff enchantments plus four ITM-selected innate EFT glows, equipped and remote models, both dual bindings | Full visual comparison across animations; see [weapon enchantments](Weapon-Effects) |
 | Cloaks | Original PC/CTL/3DC loading, equipment slot 7, all body families, native spring modes and animated attachment pins | Body/ground contact adapter, map wind and guild emblem overlay; full physical parity is not yet claimed |
@@ -31,10 +31,10 @@ The interface is being reconstructed incrementally from original EP5 artwork and
 - Options construction: `0x4fbbb0`; subpage placement: `0x4fa800`. Main buttons are at `(64, 77 + 32*i)`, drawn at 128×32 with 128×22 hit regions. Original coordinates take precedence over Phoenix's compact spacing.
 - Cash catalog rendering: `0x4d8b10` calls `0x4a3400` with type 200 and `Cash.Icon - 1`. This selects the type-100 atlas, or type-102 after index 1000; it is not a normal consumable icon.
 - Duration bars: `0x4a2fa0`; a 32×5 black background below the icon contains a 30×3 yellow fill.
-- Status: EXP at `(73,132)`, 183×15; resources at `(73,265 + 20*i)`, 68×15, following Phoenix's restored layout.
+- Status: EXP at `(73,132)`, 183×15; resources at `(73,265 + 20*i)`, 68×15. Values are centered in the original field insets in both layouts. Long values scale to fit their cells, including allocation values on the expanded sheet.
 - Inventory preview: 136×217 opening at `(54,33)`, 34-degree FOV and height-based framing. Bind-pose arm span no longer shrinks the idle actor. This framing is calibrated against the reference composition; the complete native camera matrix has not been recovered.
-- Inventory gold: native comma grouping (`0x4ce790`/`0x4cb420`) and the `0x4cb4a0` colour table. Boundaries are 1,000 (`80FFFF`), 10,000 (`0080FF`), 100,000 (`00FF40`), 1,000,000 (`FFFF00`), 10,000,000 (`FF8000`), 100,000,000 (`FF00FF`) and 1,000,000,000 (`8000FF`); smaller balances are white. The requested coloured presentation is always enabled.
-- Minimap: native frame, button angles −45/−27/40 degrees and a 150×40 information plate at `(9,157)`. Full-map close uses the shared 22px control.
+- Inventory gold: native comma grouping (`0x4ce790`/`0x4cb420`) and the `0x4cb4a0` colour table. Boundaries are 1,000 (`80FFFF`), 10,000 (`0080FF`), 100,000 (`00FF40`), 1,000,000 (`FFFF00`), 10,000,000 (`FF8000`), 100,000,000 (`FF00FF`) and 1,000,000,000 (`B673FF`); smaller balances are white. GX lightens the top violet tier.
+- Minimap: native frame, button angles −45/−27/40 degrees and a 150×40 information plate at `(9,157)`. Full-map close uses the shared 22px control. The compact view uses the original normalized zoom factor, 1 by default and bounded to 0.5–1.5. The default GX circle shows 136/512 of each calibrated map axis (EP5.4 initialization at `0x4c6b08` and UV scale at `0x4c7860`).
 - Bottom bar: atlas slot 5 opens Quest (U); slot 6 opens Guild (G). Both reflect their window's open state. Mouse and keyboard share the same toggle path.
 - Guild: `0x4f2960` selects `guild.tga`, not a cropped `guild_master.tga` directory. Column origins are 36/62/184/247/276, with 25/121/61/27/37px hit widths. `0x4ef9d0` draws rows from Y=112 in 23px steps; management controls are at Y=466. The notice uses `guild_message_input.tga` and its original 256×156 visible area.
 - Quest journal: `0x4fedc0` and `0x4ff2c0`; seven rows at a 31px pitch, alarm icons `(26,63)`, names `(46,65)`, and original separators. Abandon is at `(402,453)`, drawn 128×32 with an 80×26 hit area. Native scrollbars cover the list `(227,52,13,237)`, objective `(227,320,13,130)` and description `(488,52,13,397)`.
@@ -106,7 +106,7 @@ Golden frames, Alpha/filter/help panels and the separate native whisper-recipien
 
 System notices retain runtime wording and the native base palette. Combat amounts are highlighted in yellow; HP damage omits its HP suffix by explicit user request. Healing and MP/SP labels remain localized. Skill-use/area announcements, additional damage and user periodic effects now have their missing chat paths connected. Native mob-periodic and reflection callbacks do not emit chat and retain their floating-number presentation. The picker remains above movable action bars and owns its pointer gestures.
 
-See the [EP5.4 chat audit](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/chat-parity.md) for recovered coordinates, callback/message coverage, intentional differences and remaining editing/filter/service gaps.
+See the [EP5.4 chat audit](Chat-Controls) for recovered coordinates, callback/message coverage, intentional differences and remaining editing/filter/service gaps.
 
 Mob names and target captions share `0x4cb250`'s signed monster-level minus player-level table. This intentionally retains the original high-level grey range. Element tiers repeat the four original target icons using `(element - 1) % 4`.
 
@@ -130,7 +130,7 @@ Item properties use original SysMsg labels, yellow titles/base bonuses, orange r
 
 K has nine rows in one column: icons at `(46,78+43*i)`, names at `(88,81+43*i)`, requirements at y=97+43*i, and 32px learn buttons at `(278,84+43*i)` with 22px hit regions. Original SysMsg labels and red unmet requirements replace the compact two-column labels. Learning, scrolling, drag/drop, tooltips and skill use share those rows.
 
-GX Server already validates skill reuse by SkillID and consumables by ReqIg. The client now suppresses requests during confirmed reuse, restores skill delays from the login snapshot and shares consumable timers across inventory/shortcut instances. ReqIg groups 1/2/3/4/5/6/10/11 mean 15/20/25/30/60/120/600/2 seconds. Timers start on accepted results. Inventory, K and action bars show the native eight-triangle sweep (`0x4a27d0`) and remaining seconds. Action icons use the original white `0x50FFFFFF` press overlay (`0x4e0160`), including held number/keypad keys; completed timers flash briefly. Flash timing is a presentation setting, not a recovered native constant. Consumable reconnect persistence follows the current GX Server session behavior; the protocol supplies no consumable timer snapshot.
+GX Server already validates skill reuse by SkillID and consumables by ReqIg. The client now suppresses requests during confirmed reuse, restores skill delays from the login snapshot and shares consumable timers across inventory/shortcut instances. ReqIg groups 1/2/3/4/5/6/10/11 mean 15/20/25/30/60/120/600/2 seconds. Timers start on accepted results. Inventory, K and action bars show the native eight-triangle sweep (`0x4a27d0`). Inventory and K display remaining seconds. The action bars show item stack quantities and use the native dark cooldown sweep. Skill levels appear in tooltips. Action icons use the original white `0x50FFFFFF` press overlay (`0x4e0160`), including held number/keypad keys; completed timers flash briefly. Flash timing is a presentation setting, not a recovered native constant. Consumable reconnect persistence follows the current GX Server session behavior; the protocol supplies no consumable timer snapshot.
 
 Accepted healing potions followed by the authoritative resource snapshot emit green SysMsg 100 for each restored pool, using the actual clamped gain. Ordinary regeneration does not create potion notices. Buff badges display their transmitted level except absent/special level 100.
 
@@ -452,6 +452,19 @@ Item Mall reads native `Cash.SData`; the server uses SQL ProductList. Purchases,
 gifts and claims use the original workflow without a catalog hash handshake.
 See [catalog format](Item-Mall).
 
+All three action bars can display any of the five shared shortcut pages. Use
+the arrows at the numbered end of each bar to change its page. The +/− buttons
+on the first and second bars show or hide the next bar. The third bar starts
+hidden and opens on page three. The number row controls the primary bar, the
+keypad controls the visible secondary bar, and **Ctrl + 1–0** controls the
+visible third bar. The native icon overlay placement comes from EP5.4
+`0x4df520`, `0x4e0160`, and `0x4a1810`.
+
+The Revolver bar displays the previous, current and next actions in a sequence.
+Press R to use the current action, Alt + R to reset the sequence or Alt + 1–4
+to select a page. Open its editor to arrange learned skills and basic actions.
+Each page has three to six cells. The regular Z/X potion shortcuts are separate.
+
 Action-bar bindings also require an explicit drag outside the bar to remove.
 Left clicks activate and right clicks preserve assignments. Inventory, bars and
 quantity dialogs support 255-item stacks using server-defined stackability.
@@ -515,7 +528,7 @@ lapis inactive. The server uses the same selection for affinity and gem bonuses.
 
 ## Confirmed equipment switching and HUD geometry
 
-Using a carried equipment item from either action bar submits the same native
+Using a carried equipment item from any action bar submits the same native
 inventory-to-equipment swap as inventory equip. The shortcut remains bound to
 its carried bag/slot. The old equipped item returns to that slot and therefore
 becomes the next item on the shortcut. A refused swap leaves both items and the
