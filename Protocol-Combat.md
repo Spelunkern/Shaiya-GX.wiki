@@ -526,7 +526,7 @@ Declarations: [packet.LevelUpSelf](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L610)
+**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L625)
 
 **Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L881)
 
@@ -536,7 +536,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildLevelUp — server/internal/world/combat.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L610)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L625)
 
 ```go
 func buildLevelUp(op packet.Opcode, ch *db.Character) []byte {
@@ -2399,7 +2399,7 @@ Declarations: [packet.LevelUpOther](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L610)
+**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L625)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L881)
 
@@ -2409,7 +2409,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildLevelUp — server/internal/world/combat.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L610)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L625)
 
 ```go
 func buildLevelUp(op packet.Opcode, ch *db.Character) []byte {
