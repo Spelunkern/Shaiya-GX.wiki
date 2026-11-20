@@ -14,7 +14,7 @@ Declarations: [packet.ShopBuy](https://github.com/Spelunkern/Shaiya-GX/blob/main
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L101)
 
-**S→C serializers:** [buildShopBuyResult (server/internal/world/npcquest.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L144)
+**S→C serializers:** [buildShopBuyResult (server/internal/world/npcquest.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L130)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L764)
 
@@ -24,7 +24,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildShopBuyResult — server/internal/world/npcquest.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L144)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L130)
 
 ```go
 func buildShopBuyResult(result, bag, slot, itemType, typeID uint8, count uint16, money uint32) []byte {
@@ -236,7 +236,7 @@ type WarehouseList struct {
 
 **`0x0801` — GemAdd**
 
-Declarations: [packet.GemAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L210), [proto.GemAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L198).
+Declarations: [packet.GemAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L215), [proto.GemAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L203).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L87)
 
@@ -329,11 +329,11 @@ type GemAddResult struct {
 
 **`0x0802` — GemRemove**
 
-Declarations: [packet.GemRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L211), [proto.GemRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L199).
+Declarations: [packet.GemRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L216), [proto.GemRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L204).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L89)
 
-**S→C serializers:** [planGemRemove (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L362)
+**S→C serializers:** [planGemRemove (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L363)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L538)
 
@@ -343,7 +343,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>planGemRemove — server/internal/world/crafting.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L362)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L363)
 
 ```go
 func (s *Session) planGemRemove(p []byte) {
@@ -406,6 +406,8 @@ func (s *Session) planGemRemove(p []byte) {
 		}
 		cost += gemCost(ch, d)
 	}
+	mixRate, _ := s.houseMix()
+	cost = houseRound(float64(cost) * mixRate)
 	if len(positions) == 0 || item.Count != 1 || realType(item.Type) == 24 || ch.Money < cost || len(freeInventorySlots(s.items)) < len(positions) {
 		result(false)
 		return
@@ -532,7 +534,7 @@ type GemRemoveResult struct {
 
 **`0x0805` — EnchantAdd**
 
-Declarations: [packet.EnchantAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L208), [proto.EnchantAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L196).
+Declarations: [packet.EnchantAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L213), [proto.EnchantAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L201).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L85)
 
@@ -621,11 +623,11 @@ type EnchantResult struct {
 
 **`0x0806` — ItemCompose**
 
-Declarations: [packet.ItemCompose](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L209), [proto.ItemCompose](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L197).
+Declarations: [packet.ItemCompose](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L214), [proto.ItemCompose](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L202).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L91)
 
-**S→C serializers:** [buildComposeResult (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L495)
+**S→C serializers:** [buildComposeResult (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L498)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L489)
 
@@ -635,7 +637,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildComposeResult — server/internal/world/crafting.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L495)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L498)
 
 ```go
 func buildComposeResult(result, bag, slot uint8, craft string) []byte {
@@ -693,7 +695,7 @@ type ComposeResult struct {
 
 **`0x0809` — GemAddPossibility**
 
-Declarations: [packet.GemAddPossibility](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L212), [proto.GemAddPossibility](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L200).
+Declarations: [packet.GemAddPossibility](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L217), [proto.GemAddPossibility](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L205).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -707,7 +709,7 @@ The shape is decoded inline, delegated, or only declared. Use the linked adapter
 
 **`0x080A` — GemRemovePossibility**
 
-Declarations: [packet.GemRemovePossibility](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L213), [proto.GemRemovePossibility](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L201).
+Declarations: [packet.GemRemovePossibility](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L218), [proto.GemRemovePossibility](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L206).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -721,7 +723,7 @@ The shape is decoded inline, delegated, or only declared. Use the linked adapter
 
 **`0xB101` — BankItemList**
 
-Declarations: [packet.BankItemList](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L197), [proto.BankItemList](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L185).
+Declarations: [packet.BankItemList](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L202), [proto.BankItemList](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L190).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 

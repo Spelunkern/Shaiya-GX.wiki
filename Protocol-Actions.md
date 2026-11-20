@@ -91,7 +91,7 @@ type UserEnter struct {
 
 **`0x0202` — UserLeave**
 
-Declarations: [proto.UserLeave](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L216).
+Declarations: [proto.UserLeave](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L221).
 
 Source notes: Opcodes not named in Rapture's catalog. client handler 0x0059cf70 case 0x0202
 
@@ -704,7 +704,7 @@ Declarations: [packet.Gatekeeper](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L162)
 
-**S→C serializers:** [buildGatekeeperResult (server/internal/world/npcquest.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L225)
+**S→C serializers:** [buildGatekeeperResult (server/internal/world/npcquest.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L228)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L481)
 
@@ -714,7 +714,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildGatekeeperResult — server/internal/world/npcquest.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L225)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L228)
 
 ```go
 func buildGatekeeperResult(ok bool, money uint32) []byte {
@@ -835,7 +835,7 @@ Declarations: [proto.CountryKillCount](https://github.com/Spelunkern/Shaiya-GX/b
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [kcBroadcast (server/internal/world/killcount.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L247)
+**S→C serializers:** [kcBroadcast (server/internal/world/killcount.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L241)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L301)
 
@@ -845,7 +845,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>kcBroadcast — server/internal/world/killcount.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L247)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L241)
 
 ```go
 func kcBroadcast(c int, snapshot bool) {
@@ -913,7 +913,7 @@ Declarations: [packet.BlessInit](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildKCStatus (server/internal/world/killcount.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L281), [buildBlessInit (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L80)
+**S→C serializers:** [buildKCStatus (server/internal/world/killcount.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L275), [buildBlessInit (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L80)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L301)
 
@@ -923,7 +923,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildKCStatus — server/internal/world/killcount.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L281)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/killcount.go#L275)
 
 ```go
 func buildKCStatus(c uint8) []byte {

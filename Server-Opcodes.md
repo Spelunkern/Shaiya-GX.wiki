@@ -188,6 +188,8 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x0D21` | [GuildCreate](Protocol-Guilds#opcode-0d21) | yes | yes | yes |
 | `0x0D22` | [GuildCreateAgree](Protocol-Guilds#opcode-0d22) | yes | yes | yes |
 | `0x0D23` | [GuildEtin](Protocol-Guilds#opcode-0d23) | yes | yes | yes |
+| `0x0D24` | [GuildNpcList](Protocol-Guilds#opcode-0d24) | — | yes | yes |
+| `0x0D25` | [GuildNpcUpgrade](Protocol-Guilds#opcode-0d25) | yes | yes | yes |
 | `0x0D26` | [GuildRankingNotice](Protocol-Guilds#opcode-0d26) | — | yes | yes |
 | `0x0D27` | [GuildRankingPoints](Protocol-Guilds#opcode-0d27) | — | yes | yes |
 | `0x0D28` | [GuildBankResult](Protocol-Guilds#opcode-0d28) | — | yes | yes |
@@ -196,6 +198,9 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x0D30` | [GuildNew](Protocol-Guilds#opcode-0d30) | — | yes | yes |
 | `0x0D31` | [GuildBankPlaced](Protocol-Guilds#opcode-0d31) | — | yes | yes |
 | `0x0D32` | [GuildBankTaken](Protocol-Guilds#opcode-0d32) | — | yes | yes |
+| `0x0D33` | [GuildHouseKeepEtin](Protocol-Guilds#opcode-0d33) | — | — | — |
+| `0x0D34` | [GuildHouseBuy](Protocol-Guilds#opcode-0d34) | yes | yes | yes |
+| `0x0D35` | [GuildDonate](Protocol-Guilds#opcode-0d35) | yes | yes | yes |
 | `0x0D37` | [GuildRankingList](Protocol-Guilds#opcode-0d37) | — | yes | yes |
 | `0x0E01` | [MapNpcEnter](Protocol-Mobs#opcode-0e01) | — | yes | yes |
 | `0x0E02` | [MapNpcLeave](Protocol-Mobs#opcode-0e02) | — | yes | yes |
@@ -301,6 +306,6 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0xF501` | [GmCommandError](Protocol-Chat#opcode-f501) | — | — | — |
 | `0xF702` | [GmCommandGetItem](Protocol-Chat#opcode-f702) | — | — | — |
 
-Inventory: **290 numeric opcodes**, **487 typed declarations**, **15 families**.
+Inventory: **295 numeric opcodes**, **497 typed declarations**, **15 families**.
 
 Regenerate with `python3 tools/generate_server_reference.py`; verify freshness with `--check`. The generator parses source for both operating systems and tests are excluded from implementation evidence. Source links track main; use Git history when comparing older binaries.

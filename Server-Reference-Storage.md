@@ -484,12 +484,12 @@ type Defs struct {
 
 [server/internal/db/enchant_legacy.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/enchant_legacy.go#L1)
 
-Direct GX dependencies: `internal/enchantrules`, `server/internal/config`.
+Direct GX dependencies: `internal/catalogfiles`, `internal/enchantrules`, `server/internal/config`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
 | [`ReadLegacyEnchant`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/enchant_legacy.go#L17)<br>`func ReadLegacyEnchant(path string) (enchantrules.Catalog, error)` | ReadLegacyEnchant is used only to initialize a pre-migration installation. |
-| [`initializeEnchant11`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/enchant_legacy.go#L68)<br>`func initializeEnchant11(ctx context.Context, tx *sql.Tx) error` | initializeEnchant11 runs inside migration 11 and never imports an INI again after that migration is recorded, including when both caps are later zero. |
+| [`initializeEnchant11`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/enchant_legacy.go#L23)<br>`func initializeEnchant11(ctx context.Context, tx *sql.Tx) error` | initializeEnchant11 runs inside migration 11 and never imports an INI again after that migration is recorded, including when both caps are later zero. |
 
 ### errors.go
 
@@ -589,6 +589,30 @@ type QuestCompletion struct {
 |---|---|
 | [`CommitGuildBank`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/guildbank.go#L9)<br>`func CommitGuildBank(guildID uint32, change CharacterChange, before, after []Item) error` | See the source definition and the subsystem ownership contract. |
 | [`writeGuildBankChange`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/guildbank.go#L33)<br>`func writeGuildBankChange(c context.Context, tx *sql.Tx, guildID uint32, before, after []Item) error` | See the source definition and the subsystem ownership contract. |
+
+### guildhouse.go
+
+[server/internal/db/guildhouse.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/guildhouse.go#L1)
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`GuildNpcRow`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/guildhouse.go#L10)<br>`type GuildNpcRow` | GuildNpcRow is one usp_Read_GuildNpcLv_R row: a guild house NPC and its level in the guild's slot (Number). |
+| [`LoadGuildNpcLevels`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/guildhouse.go#L18)<br>`func LoadGuildNpcLevels() ([]GuildNpcRow, error)` | LoadGuildNpcLevels reads every live guild NPC level (usp_Read_GuildNpcLv_R). |
+| [`CommitGuildHouse`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/guildhouse.go#L47)<br>`func CommitGuildHouse(g GuildRow, npc *GuildNpcRow, change *CharacterChange) error` | CommitGuildHouse stores a guild house change atomically: GuildDetails' house fields (the DB agent's 0x0B0F/0x0B10/0x0B12 writes), optionally the NPC level row (usp_Save_GuildNpcLv_Add_E / _Mod_E: the row of that type takes the level and slot) and the character's own change (money or the consumed etin items). |
+| [`saveGuildHouseTx`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/guildhouse.go#L74)<br>`func saveGuildHouseTx(c context.Context, tx *sql.Tx, g GuildRow) error` | See the source definition and the subsystem ownership contract. |
+
+<details><summary>Type definitions and owned fields</summary>
+
+```go
+type GuildNpcRow struct {
+	GuildID uint32
+	Type    uint16
+	Level   uint8
+	Slot    uint8
+}
+```
+
+</details>
 
 ### guilds.go
 
@@ -795,28 +819,6 @@ Direct GX dependencies: `internal/blessingrules`, `internal/enchantrules`, `inte
 type migration struct {
 	Version   int
 	Name, SQL string
-}
-```
-
-</details>
-
-### notices.go
-
-[server/internal/db/notices.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/notices.go#L1)
-
-| Declaration | Responsibility / source comment |
-|---|---|
-| [`ServerNotice`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/notices.go#L4)<br>`type ServerNotice` | ServerNotice is a configured global announcement. |
-| [`ServerNotices`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/notices.go#L11)<br>`func ServerNotices() ([]ServerNotice, error)` | See the source definition and the subsystem ownership contract. |
-
-<details><summary>Type definitions and owned fields</summary>
-
-```go
-type ServerNotice struct {
-	Index     uint32
-	Message   string
-	Frequency uint32
-	Fixed     [5]string
 }
 ```
 
