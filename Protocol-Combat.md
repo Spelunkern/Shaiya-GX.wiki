@@ -526,7 +526,7 @@ Declarations: [packet.LevelUpSelf](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L646)
+**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L639)
 
 **Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L953)
 
@@ -536,7 +536,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildLevelUp — server/internal/world/combat.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L646)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L639)
 
 ```go
 func buildLevelUp(op packet.Opcode, ch *db.Character) []byte {
@@ -2264,7 +2264,7 @@ Declarations: [proto.SkillMobReflectedDamage](https://github.com/Spelunkern/Shai
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [reflectToMob (server/internal/world/playereffects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L501)
+**S→C serializers:** [reflectToMob (server/internal/world/playereffects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L487)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L933)
 
@@ -2274,7 +2274,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>reflectToMob — server/internal/world/playereffects.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L501)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L487)
 
 ```go
 func (s *Session) reflectToMob(mobGlobalID uint32, damage [3]uint16) {
@@ -2479,7 +2479,7 @@ Declarations: [packet.LevelUpOther](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L646)
+**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L639)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L953)
 
@@ -2489,7 +2489,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildLevelUp — server/internal/world/combat.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L646)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L639)
 
 ```go
 func buildLevelUp(op packet.Opcode, ch *db.Character) []byte {
