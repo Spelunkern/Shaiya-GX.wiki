@@ -16,7 +16,7 @@ Declarations: [packet.QuestList](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [questListPackets (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L228)
 
-**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L601)
+**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L601), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L11)
 
 ### Wire layouts and validation
 
@@ -103,7 +103,7 @@ Declarations: [packet.QuestStart](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** [startQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L404)
 
-**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L623)
+**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L601), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L33)
 
 ### Wire layouts and validation
 
@@ -183,7 +183,7 @@ Declarations: [packet.QuestEnd](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **S→C serializers:** [completeQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L574), [awardQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L651)
 
-**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L650)
+**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L601), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L60)
 
 ### Wire layouts and validation
 
@@ -408,7 +408,7 @@ Declarations: [packet.QuestCounter](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** [bumpQuestCounter (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L764), [questKillCount (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L783)
 
-**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L632)
+**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L601), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L42)
 
 ### Wire layouts and validation
 
@@ -532,7 +532,7 @@ Declarations: [packet.QuestFinishedList](https://github.com/Spelunkern/Shaiya-GX
 
 **S→C serializers:** [questListPackets (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L228)
 
-**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L612)
+**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L601), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L22)
 
 ### Wire layouts and validation
 
@@ -614,7 +614,7 @@ Declarations: [packet.QuestChoose](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [completeQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L574)
 
-**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
+**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L601), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L54)
 
 ### Wire layouts and validation
 
