@@ -113,7 +113,7 @@ func LoginRequestPacket(user, password string) []byte {
 
 **`0xA106` — LoginRequestEx**
 
-Declarations: [proto.LoginRequestEx](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L228).
+Declarations: [proto.LoginRequestEx](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L230).
 
 Source notes: Opcodes not named in Rapture's catalog. 0x5992f0 with its flag set: 33-byte password
 
@@ -263,7 +263,7 @@ func WorldHelloPacket(userUID uint32, token [16]byte) []byte {
 
 Declarations: [packet.Ping](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L214), [proto.Ping](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L202).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L285)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L289)
 
 **S→C serializers:** [buildPing (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L101)
 
