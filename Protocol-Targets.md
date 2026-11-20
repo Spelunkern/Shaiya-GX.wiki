@@ -10,13 +10,13 @@ Client codecs operate on opcode + body; server packet.Writer emits length + opco
 
 **`0x0303` — CharacterShape**
 
-Declarations: [packet.CharacterShape](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L88), [proto.CharacterShape](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L73).
+Declarations: [packet.CharacterShape](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L94), [proto.CharacterShape](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L79).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildCharacterShapeGuild (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L608)
+**S→C serializers:** [buildCharacterShapeGuild (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L600)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1180), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L86)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1180), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L89)
 
 ### Wire layouts and validation
 
@@ -24,7 +24,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterShapeGuild — server/internal/world/character.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L608)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L600)
 
 ```go
 func buildCharacterShapeGuild(ch *db.Character, faction uint8, items []db.Item, motion uint8, guildName string) []byte {
@@ -117,11 +117,11 @@ type UserShape struct {
 
 **`0x0304` — TargetMobGetState**
 
-Declarations: [packet.TargetMobGetState](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L75), [proto.TargetMobGetState](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L59).
+Declarations: [packet.TargetMobGetState](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L81), [proto.TargetMobGetState](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L65).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L257)
 
-**S→C serializers:** [buildMobState (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1400), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
+**S→C serializers:** [buildMobState (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1401), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L927)
 
@@ -131,7 +131,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildMobState — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1400)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1401)
 
 ```go
 func buildMobState(m *MapMob) []byte {
@@ -193,11 +193,11 @@ type Reader struct {
 
 **`0x0305` — TargetMobHpUpdate**
 
-Declarations: [packet.TargetMobHpUpdate](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L76), [proto.TargetMobHpUpdate](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L60).
+Declarations: [packet.TargetMobHpUpdate](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L82), [proto.TargetMobHpUpdate](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L66).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L257)
 
-**S→C serializers:** [buildMobTargetHP (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1392)
+**S→C serializers:** [buildMobTargetHP (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1393)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L978)
 
@@ -207,7 +207,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildMobTargetHP — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1392)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1393)
 
 ```go
 func buildMobTargetHP(m *MapMob) []byte {
@@ -245,7 +245,7 @@ type MobHealth struct {
 
 **`0x030A` — TargetClear**
 
-Declarations: [packet.TargetClear](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L77), [proto.TargetClear](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L61).
+Declarations: [packet.TargetClear](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L83), [proto.TargetClear](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L67).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L214)
 
@@ -521,7 +521,7 @@ func Op(payload []byte) Opcode {
 
 **`0x0401` — MapAddItem**
 
-Declarations: [packet.MapAddItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L99), [proto.MapAddItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L83).
+Declarations: [packet.MapAddItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L105), [proto.MapAddItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L89).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -587,7 +587,7 @@ type GroundItem struct {
 
 **`0x0402` — MapRemoveItem**
 
-Declarations: [packet.MapRemoveItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L100), [proto.MapRemoveItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L84).
+Declarations: [packet.MapRemoveItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L106), [proto.MapRemoveItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L90).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -627,7 +627,7 @@ func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); retu
 
 **`0x0404` — WorldDay**
 
-Declarations: [packet.WorldDay](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L91), [proto.WorldDay](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L75).
+Declarations: [packet.WorldDay](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L97), [proto.WorldDay](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L81).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -657,11 +657,11 @@ func buildWorldDay() []byte {
 
 **`0x0406` — CharacterReviveInit**
 
-Declarations: [packet.CharacterReviveInit](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L101), [proto.CharacterReviveInit](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L85).
+Declarations: [packet.CharacterReviveInit](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L107), [proto.CharacterReviveInit](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L91).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildCharacterReviveInit (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1448)
+**S→C serializers:** [buildCharacterReviveInit (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1449)
 
 **Client receive reducers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -671,7 +671,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterReviveInit — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1448)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1449)
 
 ```go
 func buildCharacterReviveInit(characterID uint32) []byte {

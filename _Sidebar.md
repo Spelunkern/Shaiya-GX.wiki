@@ -14,6 +14,7 @@
 - [Obelisks](Obelisks)
 - [Movement Speed](Movement-Speed)
 - [Attack Speed](Attack-Speed)
+- [Combat Stats](Combat-Stats)
 - [Quests and Map](Quests-and-Map)
 - [Stealth and GM Protection](Stealth-and-GM-Protection)
 - [Elements](Elements)

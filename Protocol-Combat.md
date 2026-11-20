@@ -10,13 +10,13 @@ Client codecs operate on opcode + body; server packet.Writer emits length + opco
 
 **`0x0501` — CharacterMove**
 
-Declarations: [packet.CharacterMove](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L92), [proto.CharacterMove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L76).
+Declarations: [packet.CharacterMove](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L98), [proto.CharacterMove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L82).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L198)
 
-**S→C serializers:** [buildCharacterMove (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L533)
+**S→C serializers:** [buildCharacterMove (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L525)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1180), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L102)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1180), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L105)
 
 ### Wire layouts and validation
 
@@ -24,7 +24,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterMove — server/internal/world/character.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L533)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L525)
 
 ```go
 func buildCharacterMove(ch *db.Character, motion uint8, direction uint16) []byte {
@@ -93,11 +93,11 @@ type UserMove struct {
 
 **`0x0502` — CharacterUserAutoAttack**
 
-Declarations: [packet.CharacterUserAutoAttack](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L94), [proto.CharacterUserAutoAttack](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L78).
+Declarations: [packet.CharacterUserAutoAttack](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L100), [proto.CharacterUserAutoAttack](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L84).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L23), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L243)
 
-**S→C serializers:** [buildCharacterUserAttack (server/internal/world/pvp.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L479), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
+**S→C serializers:** [buildCharacterUserAttack (server/internal/world/pvp.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L293), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L988)
 
@@ -107,7 +107,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterUserAttack — server/internal/world/pvp.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L479)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L293)
 
 ```go
 func buildCharacterUserAttack(attackerID, targetID uint32, result uint8, damage uint16) []byte {
@@ -166,11 +166,11 @@ type AttackResult struct {
 
 **`0x0503` — CharacterMobAutoAttack**
 
-Declarations: [packet.CharacterMobAutoAttack](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L95), [proto.CharacterMobAutoAttack](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L79).
+Declarations: [packet.CharacterMobAutoAttack](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L101), [proto.CharacterMobAutoAttack](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L85).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L23), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L234)
 
-**S→C serializers:** [buildCharacterMobAttack (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1410), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
+**S→C serializers:** [buildCharacterMobAttack (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1411), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L988)
 
@@ -180,7 +180,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterMobAttack — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1410)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1411)
 
 ```go
 func buildCharacterMobAttack(characterID, mobID uint32, result uint8, damage uint16) []byte {
@@ -239,11 +239,11 @@ type AttackResult struct {
 
 **`0x0504` — CharacterDeath**
 
-Declarations: [packet.CharacterDeath](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L96), [proto.CharacterDeath](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L80).
+Declarations: [packet.CharacterDeath](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L102), [proto.CharacterDeath](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L86).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildCharacterDeath (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1432)
+**S→C serializers:** [buildCharacterDeath (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1433)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L994)
 
@@ -253,7 +253,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterDeath — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1432)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1433)
 
 ```go
 func buildCharacterDeath(characterID uint32, deathType uint8, killerID uint32) []byte {
@@ -299,11 +299,11 @@ type Reader struct {
 
 **`0x0505` — CharacterReviveHitpoints**
 
-Declarations: [packet.CharacterReviveHitpoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L93), [proto.CharacterReviveHitpoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L77).
+Declarations: [packet.CharacterReviveHitpoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L99), [proto.CharacterReviveHitpoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L83).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildCharacterReviveHitpoints (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1467)
+**S→C serializers:** [buildCharacterReviveHitpoints (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1468)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L962)
 
@@ -313,7 +313,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterReviveHitpoints — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1467)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1468)
 
 ```go
 func buildCharacterReviveHitpoints(characterID, hp, mp, sp uint32) []byte {
@@ -360,11 +360,11 @@ type Reader struct {
 
 **`0x0506` — CharacterMotion**
 
-Declarations: [packet.CharacterMotion](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L97), [proto.CharacterMotion](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L81).
+Declarations: [packet.CharacterMotion](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L103), [proto.CharacterMotion](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L87).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L23), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L200)
 
-**S→C serializers:** [buildCharacterMotion (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L545)
+**S→C serializers:** [buildCharacterMotion (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L537)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L268)
 
@@ -374,7 +374,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterMotion — server/internal/world/character.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L545)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L537)
 
 ```go
 func buildCharacterMotion(characterID uint32, motion uint8) []byte {
@@ -450,13 +450,13 @@ func GestureAction(motion uint8) (int, bool) {
 
 **`0x0507` — CharacterEquipment**
 
-Declarations: [packet.CharacterEquipment](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L98), [proto.CharacterEquipment](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L82).
+Declarations: [packet.CharacterEquipment](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L104), [proto.CharacterEquipment](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L88).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildCharacterEquipment (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L574)
+**S→C serializers:** [buildCharacterEquipment (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L566)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1180), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L69)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1180), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L72)
 
 ### Wire layouts and validation
 
@@ -464,7 +464,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterEquipment — server/internal/world/character.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L574)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L566)
 
 ```go
 func buildCharacterEquipment(ch *db.Character, items []db.Item, slot uint8) []byte {
@@ -522,11 +522,11 @@ type EquipmentChange struct {
 
 **`0x0508` — LevelUpSelf**
 
-Declarations: [packet.LevelUpSelf](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L73), [proto.LevelUpSelf](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L57).
+Declarations: [packet.LevelUpSelf](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L79), [proto.LevelUpSelf](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L63).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L625)
+**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L639)
 
 **Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L881)
 
@@ -536,7 +536,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildLevelUp — server/internal/world/combat.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L625)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L639)
 
 ```go
 func buildLevelUp(op packet.Opcode, ch *db.Character) []byte {
@@ -586,7 +586,7 @@ type Reader struct {
 
 **`0x050A` — UseItem**
 
-Declarations: [packet.UseItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L114), [proto.UseItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L98).
+Declarations: [packet.UseItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L120), [proto.UseItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L104).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L23), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L81)
 
@@ -661,11 +661,11 @@ type ItemUseResult struct {
 
 **`0x050B` — CharacterMaxEnergy**
 
-Declarations: [packet.CharacterMaxEnergy](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L115), [proto.CharacterMaxEnergy](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L99).
+Declarations: [packet.CharacterMaxEnergy](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L121), [proto.CharacterMaxEnergy](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L105).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildMaxEnergy (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L485)
+**S→C serializers:** [buildMaxEnergy (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L477)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L665)
 
@@ -675,7 +675,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildMaxEnergy — server/internal/world/character.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L485)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L477)
 
 ```go
 func buildMaxEnergy(ch *db.Character, hitpointType uint8, value uint32) []byte {
@@ -715,11 +715,11 @@ type MaxEnergy struct {
 
 **`0x050C` — SkillUsedSpMp**
 
-Declarations: [packet.SkillUsedSpMp](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L116), [proto.SkillUsedSpMp](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L100).
+Declarations: [packet.SkillUsedSpMp](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L122), [proto.SkillUsedSpMp](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L106).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildSkillUsedSpMp (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L125)
+**S→C serializers:** [buildSkillUsedSpMp (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L126)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L865)
 
@@ -729,7 +729,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildSkillUsedSpMp — server/internal/world/skillcast.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L125)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L126)
 
 ```go
 func buildSkillUsedSpMp(sp, mp uint32) []byte {
@@ -774,11 +774,11 @@ type Reader struct {
 
 **`0x050D` — BuffAdd**
 
-Declarations: [packet.BuffAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L118), [proto.BuffAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L102).
+Declarations: [packet.BuffAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L124), [proto.BuffAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L108).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildBuffAdd (server/internal/world/playereffects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L99)
+**S→C serializers:** [buildBuffAdd (server/internal/world/playereffects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L100)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L622)
 
@@ -788,7 +788,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildBuffAdd — server/internal/world/playereffects.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L99)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L100)
 
 ```go
 func buildBuffAdd(id uint32, skillID uint16, level uint8) []byte {
@@ -830,11 +830,11 @@ type ActiveBuff struct {
 
 **`0x050E` — BuffRemove**
 
-Declarations: [packet.BuffRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L119), [proto.BuffRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L103).
+Declarations: [packet.BuffRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L125), [proto.BuffRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L109).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [removeEffectsInternal (server/internal/world/playereffects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L205), [clearBuffsOnDeath (server/internal/world/skillattack.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L310)
+**S→C serializers:** [removeEffectsInternal (server/internal/world/playereffects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L206), [clearBuffsOnDeath (server/internal/world/skillattack.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L310)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L631)
 
@@ -844,7 +844,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>removeEffectsInternal — server/internal/world/playereffects.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L205)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L206)
 
 ```go
 func (s *Session) removeEffectsInternal(match func(*ActiveBuff) bool, why string, includeMapCurses bool) {
@@ -867,6 +867,7 @@ func (s *Session) removeEffectsInternal(match func(*ActiveBuff) bool, why string
 		w := packet.New(packet.BuffRemove)
 		w.U32(b.ID)
 		s.send(w.MustFinish(), "0x050E applied skill removed "+why)
+		s.partyEffect(false, b.SkillID, b.SkillLevel)
 	}
 	s.syncVisibility()
 	s.sendBuffStats(why)
@@ -894,6 +895,7 @@ func (s *Session) clearBuffsOnDeath() {
 	s.startRebirthTimer()
 	kept := s.buffs[:0]
 	var removed []uint32
+	var gone []ActiveBuff
 	for _, b := range s.buffs {
 		if b.MapCurse || (duelDeath && b.SkillID > 200 && b.SkillLevel != db.NPCSkillWireLevel) {
 			kept = append(kept, b)
@@ -904,6 +906,7 @@ func (s *Session) clearBuffsOnDeath() {
 			continue
 		}
 		removed = append(removed, b.ID)
+		gone = append(gone, b)
 	}
 	s.buffs = kept
 	s.syncVisibility()
@@ -911,6 +914,9 @@ func (s *Session) clearBuffsOnDeath() {
 		w := packet.New(packet.BuffRemove)
 		w.U32(id)
 		s.send(w.MustFinish(), "0x050E buff removed by death")
+	}
+	for _, b := range gone {
+		s.partyEffect(false, b.SkillID, b.SkillLevel)
 	}
 	if len(removed) > 0 {
 		s.sendBuffStats("after death")
@@ -934,11 +940,11 @@ func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); retu
 
 **`0x050F` — SkillKeep**
 
-Declarations: [packet.SkillKeep](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L120), [proto.SkillKeep](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L104).
+Declarations: [packet.SkillKeep](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L126), [proto.SkillKeep](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L110).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [applyFixedHit (server/internal/world/firethorn.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/firethorn.go#L99), [tickDebuffs (server/internal/world/playereffects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L262), [processBuffs (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L392)
+**S→C serializers:** [applyFixedHit (server/internal/world/firethorn.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/firethorn.go#L99), [tickDebuffs (server/internal/world/playereffects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L264), [processBuffs (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L393)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L835)
 
@@ -953,8 +959,16 @@ These are the exact source serializers/decoders. Parameter names and assignments
 ```go
 func (s *Session) applyFixedHit(h pendingUserHit) bool {
 	ch := s.char
-	killed := s.takeUserSkillDamage(h.AttackerID, h.Damage)
-	shown := h.Damage
+	damage := h.Damage
+	var back [3]uint32
+	if damage[0]+damage[1]+damage[2] > 0 && s.reflects(min(int(h.Skill.Kind), 2), nil) {
+		back, damage = damage, [3]uint32{} // a mirror returns the fixed damage to its caster
+	}
+	killed := false
+	if back == ([3]uint32{}) {
+		killed = s.takeUserSkillDamage(h.AttackerID, damage)
+	}
+	shown := damage
 	if shown[0] > 0 { // Health Assistant moved part of it to SP / MP
 		shown = [3]uint32{s.assisted[0], shown[1] + s.assisted[1], shown[2] + s.assisted[2]}
 	}
@@ -966,6 +980,10 @@ func (s *Session) applyFixedHit(h pendingUserHit) bool {
 		w.U16(uint16(min(v, 65535)))
 	}
 	sendNear(ch.MapID, ch.PosX, ch.PosZ, CombatRadius, w.MustFinish(), "0x050F fire thorn damage")
+	if back != ([3]uint32{}) {
+		s.mirrorDamage(h.AttackerID, 0, back)
+		return false
+	}
 	s.afterUserDamage(h.AttackerID, killed)
 	return killed
 }
@@ -975,7 +993,7 @@ func (s *Session) applyFixedHit(h pendingUserHit) bool {
 
 <details><summary>tickDebuffs — server/internal/world/playereffects.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L262)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L264)
 
 ```go
 func (s *Session) tickDebuffs(now time.Time) bool {
@@ -1017,6 +1035,14 @@ func (s *Session) tickDebuffs(now time.Time) bool {
 		}
 		hp := uint32(max(damage[0], 0))
 		sp, mp := uint32(max(damage[1], 0)), uint32(max(damage[2], 0))
+		// A mirror also turns periodic damage back on whoever applied it.
+		var back [3]uint32
+		mirrored := b.Detail == detailTimeDamage && hp+sp+mp > 0 && s.reflects(min(int(def.Kind), 2), nil)
+		if mirrored {
+			back = [3]uint32{hp, sp, mp}
+			hp, sp, mp = 0, 0, 0
+			damage = [3]int32{}
+		}
 		if sp > 0 || mp > 0 {
 			s.spendDelta(mp, sp)
 			if hp == 0 {
@@ -1024,7 +1050,9 @@ func (s *Session) tickDebuffs(now time.Time) bool {
 			}
 		}
 		var killed bool
-		if b.CasterUser != 0 {
+		if mirrored {
+			// nothing reaches this character
+		} else if b.CasterUser != 0 {
 			killed = s.takeUserDamage(b.CasterUser, hp)
 		} else {
 			killed = s.takeMobDamage(pendingDamage{MobGlobalID: b.CasterMob}, hp, nil)
@@ -1041,6 +1069,9 @@ func (s *Session) tickDebuffs(now time.Time) bool {
 		w.U16(uint16(min(max(damage[1], 0), 65535)))
 		w.U16(uint16(min(max(damage[2], 0), 65535)))
 		sendNear(ch.MapID, ch.PosX, ch.PosZ, CombatRadius, w.MustFinish(), "0x050F debuff damage")
+		if mirrored {
+			s.mirrorDamage(b.CasterUser, b.CasterMob, back)
+		}
 		if killed {
 			if b.CasterUser != 0 {
 				s.afterUserDamage(b.CasterUser, true)
@@ -1062,7 +1093,7 @@ func (s *Session) tickDebuffs(now time.Time) bool {
 
 <details><summary>processBuffs — server/internal/world/skillcast.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L392)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L393)
 
 ```go
 func (s *Session) processBuffs() {
@@ -1136,11 +1167,11 @@ type PeriodicEffect struct {
 
 **`0x0510` — SkillCastStarted**
 
-Declarations: [packet.SkillCastStarted](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L117), [proto.SkillCastStarted](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L101).
+Declarations: [packet.SkillCastStarted](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L123), [proto.SkillCastStarted](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L107).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [applyRequest (server/internal/world/bots.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/bots.go#L303), [handleUseSkill (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L158)
+**S→C serializers:** [applyRequest (server/internal/world/bots.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/bots.go#L303), [handleUseSkill (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L159)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L745)
 
@@ -1211,7 +1242,7 @@ func (a *worldBotArena) applyRequest(i int, payload []byte, target int, now time
 
 <details><summary>handleUseSkill — server/internal/world/skillcast.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L158)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L159)
 
 ```go
 func (s *Session) handleUseSkill(op packet.Opcode, p []byte) {
@@ -1378,11 +1409,11 @@ type SkillCast struct {
 
 **`0x0511` — SkillUseNoTarget**
 
-Declarations: [packet.SkillUseNoTarget](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L141), [proto.SkillUseNoTarget](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L126).
+Declarations: [packet.SkillUseNoTarget](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L147), [proto.SkillUseNoTarget](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L132).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L23), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L255)
 
-**S→C serializers:** [buildSkillUseResult (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L112)
+**S→C serializers:** [buildSkillUseResult (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L113)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L847)
 
@@ -1392,7 +1423,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildSkillUseResult — server/internal/world/skillcast.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L112)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L113)
 
 ```go
 func buildSkillUseResult(op packet.Opcode, result uint8, sender, target uint32, skillID uint16, level uint8, hp, sp, mp uint16) []byte {
@@ -1456,7 +1487,7 @@ type SkillResult struct {
 
 **`0x0512` — SkillUserDrain**
 
-Declarations: [proto.SkillUserDrain](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L127).
+Declarations: [proto.SkillUserDrain](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L133).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -1513,11 +1544,11 @@ type SkillResult struct {
 
 **`0x0513` — SkillPartyMember**
 
-Declarations: [packet.SkillPartyMember](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L142), [proto.SkillPartyMember](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L128).
+Declarations: [packet.SkillPartyMember](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L148), [proto.SkillPartyMember](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L134).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildSkillUseResult (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L112)
+**S→C serializers:** [buildSkillUseResult (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L113)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L847)
 
@@ -1527,7 +1558,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildSkillUseResult — server/internal/world/skillcast.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L112)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L113)
 
 ```go
 func buildSkillUseResult(op packet.Opcode, result uint8, sender, target uint32, skillID uint16, level uint8, hp, sp, mp uint16) []byte {
@@ -1591,11 +1622,11 @@ type SkillResult struct {
 
 **`0x0514` — SkillUserExtraDamage**
 
-Declarations: [proto.SkillUserExtraDamage](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L129).
+Declarations: [proto.SkillUserExtraDamage](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L135).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildUserSkillExtra (server/internal/world/pvpskill.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L297)
+**S→C serializers:** [buildUserSkillExtra (server/internal/world/pvpskill.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L304)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L853)
 
@@ -1605,7 +1636,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildUserSkillExtra — server/internal/world/pvpskill.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L297)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L304)
 
 ```go
 func buildUserSkillExtra(caster, target uint32, skillID uint16, level uint8, add [3]uint32) []byte {
@@ -1660,11 +1691,11 @@ type SkillResult struct {
 
 **`0x0515` — SkillUserReflectedDamage**
 
-Declarations: [proto.SkillUserReflectedDamage](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L130).
+Declarations: [proto.SkillUserReflectedDamage](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L136).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [applyUserHit (server/internal/world/pvp.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L348)
+**S→C serializers:** [applyUserHit (server/internal/world/pvp.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L163)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L859)
 
@@ -1674,7 +1705,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>applyUserHit — server/internal/world/pvp.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L348)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L163)
 
 ```go
 func (s *Session) applyUserHit(h pendingUserHit) bool {
@@ -1727,9 +1758,8 @@ func (s *Session) applyUserHit(h pendingUserHit) bool {
 		return false
 	}
 	duelHitBy(s.player, h.AttackerID) // PvPChkLeaveByAttack
-	closeRanged := DistanceXZ(h.X, h.Z, ch.PosX, ch.PosZ) <= closeRangeDistance
 	mirrored := s.reflects(h.Kind, nil)
-	value, crit := userDamage(&h.Stats, &stats, h.Kind, closeRanged)
+	value, crit := userDamage(&h.Stats, &stats, h.Kind)
 	damage := uint32(max(value, 0))
 	if stats.Absorption > 0 {
 		damage = max(satSub(damage, stats.Absorption), 1)
@@ -1794,11 +1824,11 @@ type ReflectedDamage struct {
 
 **`0x0517` — SkillUse**
 
-Declarations: [packet.SkillUse](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L192), [proto.SkillUse](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L179).
+Declarations: [packet.SkillUse](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L198), [proto.SkillUse](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L185).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L23), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L255)
 
-**S→C serializers:** [buildSkillUseResult (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L112)
+**S→C serializers:** [buildSkillUseResult (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L113)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L847)
 
@@ -1808,7 +1838,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildSkillUseResult — server/internal/world/skillcast.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L112)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L113)
 
 ```go
 func buildSkillUseResult(op packet.Opcode, result uint8, sender, target uint32, skillID uint16, level uint8, hp, sp, mp uint16) []byte {
@@ -1872,7 +1902,7 @@ type SkillResult struct {
 
 **`0x0518` — SkillMobDrain**
 
-Declarations: [proto.SkillMobDrain](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L131).
+Declarations: [proto.SkillMobDrain](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L137).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -1953,11 +1983,11 @@ type SkillResult struct {
 
 **`0x0519` — SkillMobOther**
 
-Declarations: [proto.SkillMobOther](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L132).
+Declarations: [proto.SkillMobOther](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L138).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildSkillUseResult (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L112)
+**S→C serializers:** [buildSkillUseResult (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L113)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L847)
 
@@ -1967,7 +1997,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildSkillUseResult — server/internal/world/skillcast.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L112)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L113)
 
 ```go
 func buildSkillUseResult(op packet.Opcode, result uint8, sender, target uint32, skillID uint16, level uint8, hp, sp, mp uint16) []byte {
@@ -2031,7 +2061,7 @@ type SkillResult struct {
 
 **`0x051A` — SkillExtraDamage**
 
-Declarations: [packet.SkillExtraDamage](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L193), [proto.SkillExtraDamage](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L180).
+Declarations: [packet.SkillExtraDamage](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L199), [proto.SkillExtraDamage](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L186).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -2085,10 +2115,9 @@ func (s *Session) skillHit(target uint32, def *db.SkillDef, k db.CharacterSkill,
 		sendNear(ch.MapID, mob.PosX, mob.PosZ, CombatRadius, frame, "skill use (miss)")
 		return true
 	}
-	t := skillTarget{MaxHP: mob.MaxHP, HP: mob.CurrentHP, MaxMP: md.MaxMP, MaxSP: md.MaxSP, MP: md.MaxMP, SP: md.MaxSP}
-	caster := [3]uint32{stats.CurrentHP, stats.CurrentSP, stats.CurrentMP}
-	close := DistanceXZ(ch.PosX, ch.PosZ, mob.PosX, mob.PosZ) <= closeRangeDistance
-	damage, crit := playerSkillDamage(&stats, &mc, def, t, caster, close)
+	current := damagePools{mob.CurrentHP, md.MaxSP, md.MaxMP}
+	maximum := damagePools{mob.MaxHP, md.MaxSP, md.MaxMP}
+	damage, crit := playerSkillDamage(&stats, &mc, def, current, maximum)
 	r, ok := DamageMobFrom(ch.MapID, target, uint32(max(damage[0], 0)), ch.ID)
 	if !ok {
 		return false
@@ -2116,15 +2145,16 @@ func (s *Session) skillHit(target uint32, def *db.SkillDef, k db.CharacterSkill,
 	}
 	alive := s.resolveMobDamage(&r)
 	if alive && !drain && (def.AddDamageHP != 0 || def.AddDamageSP != 0 || def.AddDamageMP != 0) {
-		if x, ok := DamageMobFrom(ch.MapID, target, uint32(uint16(def.AddDamageHP)), ch.ID); ok {
+		add := extraSkillDamage(def, 100-mobLevelPenalty(stats.Level, mc.Level))
+		if x, ok := DamageMobFrom(ch.MapID, target, add[0], ch.ID); ok {
 			w := packet.New(packet.SkillExtraDamage)
 			w.U32(ch.ID)
 			w.U32(x.Mob.ID)
 			w.U16(k.SkillID)
 			w.U8(k.Level)
 			w.U16(x.DamageHP)
-			w.U16(uint16(def.AddDamageSP))
-			w.U16(uint16(def.AddDamageMP))
+			w.U16(uint16(add[1]))
+			w.U16(uint16(add[2]))
 			sendNear(ch.MapID, x.Mob.PosX, x.Mob.PosZ, CombatRadius, w.MustFinish(), "0x051A skill extra damage")
 			alive = s.resolveMobDamage(&x)
 		}
@@ -2186,11 +2216,11 @@ type SkillResult struct {
 
 **`0x051B` — SkillMobReflectedDamage**
 
-Declarations: [proto.SkillMobReflectedDamage](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L181).
+Declarations: [proto.SkillMobReflectedDamage](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L187).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [reflectToMob (server/internal/world/playereffects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L454)
+**S→C serializers:** [reflectToMob (server/internal/world/playereffects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L482)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L859)
 
@@ -2200,7 +2230,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>reflectToMob — server/internal/world/playereffects.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L454)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L482)
 
 ```go
 func (s *Session) reflectToMob(mobGlobalID uint32, damage [3]uint16) {
@@ -2254,11 +2284,11 @@ type ReflectedDamage struct {
 
 **`0x051C` — CharacterDeathState**
 
-Declarations: [packet.CharacterDeathState](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L195), [proto.CharacterDeathState](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L183).
+Declarations: [packet.CharacterDeathState](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L201), [proto.CharacterDeathState](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L189).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildCharacterDeathState (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1440), [buildCharacterSpeed (server/internal/world/playereffects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L157)
+**S→C serializers:** [buildCharacterDeathState (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1441), [buildCharacterSpeed (server/internal/world/playereffects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L158)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L680)
 
@@ -2268,7 +2298,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterDeathState — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1440)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1441)
 
 ```go
 func buildCharacterDeathState(characterID uint32) []byte {
@@ -2284,7 +2314,7 @@ func buildCharacterDeathState(characterID uint32) []byte {
 
 <details><summary>buildCharacterSpeed — server/internal/world/playereffects.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L157)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L158)
 
 ```go
 func buildCharacterSpeed(id uint32, sp playerSpeeds) []byte {
@@ -2323,7 +2353,7 @@ type CharacterSpeed struct {
 
 **`0x051D` — CharacterMountShape**
 
-Declarations: [packet.CharacterMountShape](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L194), [proto.CharacterMountShape](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L182).
+Declarations: [packet.CharacterMountShape](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L200), [proto.CharacterMountShape](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L188).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -2395,11 +2425,11 @@ type MountShape struct {
 
 **`0x051E` — LevelUpOther**
 
-Declarations: [packet.LevelUpOther](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L74), [proto.LevelUpOther](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L58).
+Declarations: [packet.LevelUpOther](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L80), [proto.LevelUpOther](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L64).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L625)
+**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L639)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L881)
 
@@ -2409,7 +2439,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildLevelUp — server/internal/world/combat.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L625)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L639)
 
 ```go
 func buildLevelUp(op packet.Opcode, ch *db.Character) []byte {
@@ -2459,11 +2489,11 @@ type Reader struct {
 
 **`0x051F` — CharacterMaxHpMpSp**
 
-Declarations: [packet.CharacterMaxHpMpSp](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L121), [proto.CharacterMaxHpMpSp](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L105).
+Declarations: [packet.CharacterMaxHpMpSp](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L127), [proto.CharacterMaxHpMpSp](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L111).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildMaxHPMPSP (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L475)
+**S→C serializers:** [buildMaxHPMPSP (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L467)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L906)
 
@@ -2473,7 +2503,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildMaxHPMPSP — server/internal/world/character.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L475)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L467)
 
 ```go
 func buildMaxHPMPSP(ch *db.Character, s *CharacterStats) []byte {
@@ -2524,9 +2554,9 @@ Declarations: [packet.PartyBadge](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [partyBadge (server/internal/world/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L123)
+**S→C serializers:** [partyBadge (server/internal/world/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L214)
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L145), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L603)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L161), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L603)
 
 ### Wire layouts and validation
 
@@ -2534,7 +2564,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>partyBadge — server/internal/world/party.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L123)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L214)
 
 ```go
 func partyBadge(p *ConnectedPlayer) {
@@ -2588,11 +2618,11 @@ type Reader struct {
 
 **`0x0521` — CharacterCurrentHitpoints**
 
-Declarations: [packet.CharacterCurrentHitpoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L122), [proto.CharacterCurrentHitpoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L106).
+Declarations: [packet.CharacterCurrentHitpoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L128), [proto.CharacterCurrentHitpoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L112).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildCurrentHitpoints (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L467)
+**S→C serializers:** [buildCurrentHitpoints (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L459)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L972)
 
@@ -2602,7 +2632,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCurrentHitpoints — server/internal/world/character.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L467)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L459)
 
 ```go
 func buildCurrentHitpoints(s *CharacterStats) []byte {
@@ -2638,7 +2668,7 @@ type Pools struct{ HP, MP, SP uint32 }
 
 **`0x0522` — CharacterPvPKills**
 
-Declarations: [proto.CharacterPvPKills](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L107).
+Declarations: [proto.CharacterPvPKills](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L113).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -2795,11 +2825,11 @@ type VisiblePvPKills struct{ ID, Kills uint32 }
 
 **`0x0526` — CharacterAdditionalStats**
 
-Declarations: [packet.CharacterAdditionalStats](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L123), [proto.CharacterAdditionalStats](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L108).
+Declarations: [packet.CharacterAdditionalStats](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L129), [proto.CharacterAdditionalStats](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L114).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildAdditionalStats (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L449)
+**S→C serializers:** [buildAdditionalStats (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L441)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L659)
 
@@ -2809,7 +2839,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildAdditionalStats — server/internal/world/character.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L449)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L441)
 
 ```go
 func buildAdditionalStats(s *CharacterStats) []byte {
@@ -2851,13 +2881,13 @@ type AdditionalStats struct {
 
 **`0x0551` — CharacterResurrect**
 
-Declarations: [packet.CharacterResurrect](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L191), [proto.CharacterResurrect](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L178).
+Declarations: [packet.CharacterResurrect](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L197), [proto.CharacterResurrect](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L184).
 
 Source notes: charId:u32, 5-byte blob 04 46 AF 37 01 (verbatim), x,y,z:f32.
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildCharacterResurrect (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1456)
+**S→C serializers:** [buildCharacterResurrect (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1457)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L941)
 
@@ -2867,7 +2897,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterResurrect — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1456)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1457)
 
 ```go
 func buildCharacterResurrect(characterID uint32, kind uint8, exp uint32, x, y, z float32) []byte {
@@ -2912,7 +2942,7 @@ type Resurrection struct {
 
 **`0x0553` — ResurrectRequest**
 
-Declarations: [packet.ResurrectRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L143), [proto.ResurrectRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L133).
+Declarations: [packet.ResurrectRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L149), [proto.ResurrectRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L139).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L220)
 
@@ -2946,7 +2976,7 @@ type ReviveMode uint8
 
 **`0x0554` — ItemRepair**
 
-Declarations: [packet.ItemRepair](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L144), [proto.ItemRepair](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L134).
+Declarations: [packet.ItemRepair](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L150), [proto.ItemRepair](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L140).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L222)
 
@@ -3003,7 +3033,7 @@ type ItemRepairResult struct {
 
 **`0x0556` — ReturnToTown**
 
-Declarations: [packet.ReturnToTown](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L145), [proto.ReturnToTown](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L135).
+Declarations: [packet.ReturnToTown](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L151), [proto.ReturnToTown](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L141).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L23), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L224)
 
@@ -3017,7 +3047,7 @@ The shape is decoded inline, delegated, or only declared. Use the linked adapter
 
 **`0x0558` — SkillDetectInfo**
 
-Declarations: [packet.SkillDetectInfo](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L189), [proto.SkillDetectInfo](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L177).
+Declarations: [packet.SkillDetectInfo](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L195), [proto.SkillDetectInfo](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L183).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 

@@ -10,11 +10,11 @@ Client codecs operate on opcode + body; server packet.Writer emits length + opco
 
 **`0x0901` — QuestList**
 
-Declarations: [packet.QuestList](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L126), [proto.QuestList](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L111).
+Declarations: [packet.QuestList](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L132), [proto.QuestList](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L117).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [questListPackets (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L228)
+**S→C serializers:** [questListPackets (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L253)
 
 **Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L601), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L11)
 
@@ -24,7 +24,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>questListPackets — server/internal/world/quests.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L228)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L253)
 
 ```go
 func (s *Session) questListPackets() [][]byte {
@@ -36,8 +36,8 @@ func (s *Session) questListPackets() [][]byte {
 		for _, q := range s.quests[start:end] {
 			w.U16(q.ID)
 			left := uint16(0)
-			if q.def.MaxMinutes != 0 {
-				left = uint16(max(time.Until(q.endAt), 0) / time.Minute)
+			if !q.endAt.IsZero() {
+				left = uint16(min(max(time.Until(q.endAt), 0)/time.Minute, 65535))
 			}
 			w.U16(left)
 			w.Bytes(q.counters[:])
@@ -97,11 +97,11 @@ type ActiveQuest struct {
 
 **`0x0902` — QuestStart**
 
-Declarations: [packet.QuestStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L127), [proto.QuestStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L112).
+Declarations: [packet.QuestStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L133), [proto.QuestStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L118).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L103)
 
-**S→C serializers:** [startQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L401)
+**S→C serializers:** [startQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L459)
 
 **Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L601), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L33)
 
@@ -111,31 +111,87 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>startQuest — server/internal/world/quests.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L401)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L459)
 
 ```go
 func (s *Session) startQuest(q *questDef, id uint16, npcID uint32) {
 	now := time.Now()
 	aq := &activeQuest{ID: id, def: q, startAt: now}
-	if q.MaxMinutes != 0 {
-		aq.endAt = now.Add(time.Duration(q.MaxMinutes) * time.Minute)
+	limit := npcquest.Deadline(q.MaxMinutes, q.TickKeep)
+	if limit > 0 {
+		aq.endAt = now.Add(limit)
 	}
 	if q.MinMinutes != 0 {
-		aq.successAt = now.Add(time.Duration(q.MinMinutes) * time.Minute)
+		aq.successAt = now.Add(npcquest.Deadline(q.MinMinutes, 0))
 	}
-	if err := db.AddCharacterQuest(s.char.ID, db.CharQuest{QuestID: id, Delay: int16(min(q.MaxMinutes, 32767))}); err != nil {
-		s.log.Printf("GX Server World quest %d start failed: %v", id, err)
+	after := slices.Clone(s.items)
+	var removed *db.Item
+	pendingUID := int64(0)
+	if q.StartType == 4 {
+		pendingUID = s.lastQuestItem.pendingUID
+	}
+	if q.StartType == 2 || q.StartType == 3 || pendingUID != 0 {
+		i := slices.IndexFunc(after, func(it db.Item) bool {
+			return it.Bag >= InventoryFirstBag && it.Bag <= InventoryLastBag && it.Count > 0 &&
+				it.Type == q.StartItemType && it.TypeID == q.StartItemID && (pendingUID == 0 || it.UID == pendingUID)
+		})
+		if i < 0 {
+			return
+		}
+		if q.StartType == 2 || pendingUID != 0 {
+			after[i].Count--
+			item := after[i]
+			removed = &item
+			if item.Count == 0 {
+				after = slices.Delete(after, i, i+1)
+			}
+		}
+	}
+	var grants [][]byte
+	for _, it := range q.StartItems {
+		if it.Type == 0 {
+			continue
+		}
+		def := db.MustDefs().Item(it.Type, it.TypeID)
+		if def == nil {
+			return
+		}
+		tpl := db.Item{Type: it.Type, TypeID: it.TypeID, Quality: def.Quality, MakeType: "Q"}
+		adds, left := planGiveItem(&after, &tpl, uint16(max(it.Count, 1)), def.MaxStack())
+		if left != 0 {
+			s.send(buildAddItemError(1), "quest start inventory full")
+			return
+		}
+		grants = append(grants, adds...)
+	}
+	row := aq.row()
+	row.Delay = int16(min(limit/time.Minute, 32767))
+	if err := db.CommitQuestStart(s.char.ID, row, s.items, after, time.Duration(q.TickStart)*time.Second); err != nil {
+		if errors.Is(err, db.ErrQuestStartTerm) {
+			s.questFeedback("This quest's start interval has not elapsed.")
+		} else {
+			s.logErr("quest start transaction", err)
+		}
 		return
 	}
+	s.items = after
 	s.quests = append(s.quests, aq)
+	if s.player != nil {
+		s.player.UpdateItems(s.items)
+	}
+	if removed != nil {
+		s.send(buildRemoveItem(removed, removed.Count == 0), "quest start cost")
+	}
+	if pendingUID != 0 {
+		s.lastQuestItem = questItemUse{}
+		s.broadcastNear(buildUseItemResult(s.char.ID, removed), "0x050A quest item used", false)
+	}
 	w := packet.New(packet.QuestStart)
 	w.U32(npcID)
 	w.U16(id)
 	s.send(w.MustFinish(), "0x0902 quest start")
-	for _, it := range q.StartItems {
-		if it.Type != 0 {
-			s.giveQuestItem(it.Type, it.TypeID, max(it.Count, 1))
-		}
+	for _, frame := range grants {
+		s.send(frame, "quest start item")
 	}
 	s.log.Printf("GX Server World quest %d %q started", id, q.Name)
 }
@@ -177,11 +233,11 @@ func DecodeQuestStart(p []byte) (npc uint32, id uint16, err error) {
 
 **`0x0903` — QuestEnd**
 
-Declarations: [packet.QuestEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L128), [proto.QuestEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L113).
+Declarations: [packet.QuestEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L134), [proto.QuestEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L119).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L105)
 
-**S→C serializers:** [completeQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L571), [awardQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L648)
+**S→C serializers:** [completeQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L630), [awardQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L733)
 
 **Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L601), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L60)
 
@@ -191,53 +247,67 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>completeQuest — server/internal/world/quests.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L571)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L630)
 
 ```go
-func (s *Session) completeQuest(q *activeQuest, ctx uint32, success bool) {
+func (s *Session) completeQuest(q *activeQuest, ctx uint32, success, requested bool) {
 	d := q.def
 	if !success {
+		if !s.removeQuest(q, 0) {
+			return
+		}
 		w := packet.New(packet.QuestEnd)
 		w.U32(ctx)
 		w.U16(q.ID)
 		w.Bytes(make([]byte, 14))
 		s.send(w.MustFinish(), "0x0903 quest failed")
-		s.removeQuest(q, 0)
 		s.log.Printf("GX Server World quest %d failed", q.ID)
 		return
 	}
-	if d.MinMinutes != 0 && time.Now().Before(q.successAt) {
+	now := time.Now()
+	if q.expired(now) {
+		s.completeQuest(q, ctx, false, requested)
 		return
 	}
-	if d.ResultType == 1 {
-		s.awardQuest(q, 0, ctx)
+	totals, ready := s.questObjectives(q)
+	if !ready {
 		return
 	}
-	if d.UserSelect != 0 {
-		q.success = 1
-		w := packet.New(packet.QuestChoose)
-		w.U16(q.ID)
-		s.send(w.MustFinish(), "0x0907 quest reward choice")
-		return
-	}
-	for v := 2; v >= 0; v-- {
-		var sel, req uint16
-		switch d.EndType {
-		case 1:
-			sel, req = uint16(d.Results[v].NeedItemID), uint16(d.Results[v].NeedItemCount)
-			if sel > 3 {
-				sel = 0
-			}
-		case 2:
-			sel, req = d.Results[v].NeedMobID, uint16(d.Results[v].NeedMobCount)
-			if sel > 2 {
-				sel = 0
-			}
+	if now.Before(q.successAt) {
+		if requested {
+			s.questFeedback("The minimum quest time has not elapsed.")
 		}
-		if v == 0 || (sel != 0 && req != 0 && uint16(q.counters[sel-1]) >= req) {
-			s.awardQuest(q, uint8(v), ctx)
+		return
+	}
+	eligible := func(i int) bool {
+		return s.questRewardEligible(q, d.Results[i], totals, now)
+	}
+	switch {
+	case d.ResultType == 1:
+		if eligible(0) {
+			s.awardQuest(q, 0, ctx)
 			return
 		}
+	case d.UserSelect != 0:
+		for i := 0; i < min(int(d.UserSelect), len(d.Results)); i++ {
+			if eligible(i) {
+				q.success = 1
+				w := packet.New(packet.QuestChoose)
+				w.U16(q.ID)
+				s.send(w.MustFinish(), "0x0907 quest reward choice")
+				return
+			}
+		}
+	default:
+		for i := len(d.Results) - 1; i >= 0; i-- {
+			if (i == 0 || d.Results[i].hasRequirements()) && eligible(i) {
+				s.awardQuest(q, uint8(i), ctx)
+				return
+			}
+		}
+	}
+	if requested {
+		s.questFeedback("No quest reward is available yet. Check the reward requirements.")
 	}
 }
 ```
@@ -246,7 +316,7 @@ func (s *Session) completeQuest(q *activeQuest, ctx uint32, success bool) {
 
 <details><summary>awardQuest — server/internal/world/quests.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L648)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L733)
 
 ```go
 func (s *Session) awardQuest(q *activeQuest, variant uint8, ctx uint32) {
@@ -261,9 +331,8 @@ func (s *Session) awardQuest(q *activeQuest, variant uint8, ctx uint32) {
 	change := db.CharacterChange{Before: *s.char, After: *s.char, ItemsBefore: s.items, ItemsAfter: append([]db.Item(nil), s.items...)}
 	var packets [][]byte
 	if q.def.EndType == 1 {
-		plannedQuest := *q
 		var ok bool
-		change.ItemsAfter, packets, ok = planQuestItems(&plannedQuest, s.items, true)
+		change.ItemsAfter, packets, ok = planQuestItems(q.def, res, s.items)
 		if !ok {
 			return
 		}
@@ -388,7 +457,7 @@ type QuestEndResult struct {
 
 **`0x0904` — QuestStartAlt**
 
-Declarations: [packet.QuestStartAlt](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L129), [proto.QuestStartAlt](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L114).
+Declarations: [packet.QuestStartAlt](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L135), [proto.QuestStartAlt](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L120).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L103)
 
@@ -402,11 +471,11 @@ The shape is decoded inline, delegated, or only declared. Use the linked adapter
 
 **`0x0905` — QuestCounter**
 
-Declarations: [packet.QuestCounter](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L130), [proto.QuestCounter](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L115).
+Declarations: [packet.QuestCounter](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L136), [proto.QuestCounter](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L121).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [bumpQuestCounter (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L761), [questKillCount (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L780)
+**S→C serializers:** [bumpQuestCounter (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L846), [questKillCount (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L865)
 
 **Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L601), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L42)
 
@@ -416,7 +485,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>bumpQuestCounter — server/internal/world/quests.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L761)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L846)
 
 ```go
 func (s *Session) bumpQuestCounter(q *activeQuest, slot int) {
@@ -441,7 +510,7 @@ func (s *Session) bumpQuestCounter(q *activeQuest, slot int) {
 
 <details><summary>questKillCount — server/internal/world/quests.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L780)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L865)
 
 ```go
 func (s *Session) questKillCount(mobID uint16, count uint8) bool {
@@ -497,7 +566,7 @@ func (s *Session) questKillCount(mobID uint16, count uint8) bool {
 	for _, change := range changes {
 		q := change.quest
 		if s.findQuest(q.ID) == q && q.def.EndNpcType == 0 && q.counters[0] >= q.def.MobCounts[0] && q.counters[1] >= q.def.MobCounts[1] {
-			s.completeQuest(q, 0, true)
+			s.completeQuest(q, 0, true, false)
 		}
 	}
 	return true
@@ -526,11 +595,11 @@ func DecodeQuestCounter(p []byte) (id uint16, slot, value uint8, err error) {
 
 **`0x0906` — QuestFinishedList**
 
-Declarations: [packet.QuestFinishedList](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L134), [proto.QuestFinishedList](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L119).
+Declarations: [packet.QuestFinishedList](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L140), [proto.QuestFinishedList](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L125).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [questListPackets (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L228)
+**S→C serializers:** [questListPackets (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L253)
 
 **Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L601), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L22)
 
@@ -540,7 +609,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>questListPackets — server/internal/world/quests.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L228)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L253)
 
 ```go
 func (s *Session) questListPackets() [][]byte {
@@ -552,8 +621,8 @@ func (s *Session) questListPackets() [][]byte {
 		for _, q := range s.quests[start:end] {
 			w.U16(q.ID)
 			left := uint16(0)
-			if q.def.MaxMinutes != 0 {
-				left = uint16(max(time.Until(q.endAt), 0) / time.Minute)
+			if !q.endAt.IsZero() {
+				left = uint16(min(max(time.Until(q.endAt), 0)/time.Minute, 65535))
 			}
 			w.U16(left)
 			w.Bytes(q.counters[:])
@@ -608,11 +677,11 @@ type FinishedQuest struct {
 
 **`0x0907` — QuestChoose**
 
-Declarations: [packet.QuestChoose](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L131), [proto.QuestChoose](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L116).
+Declarations: [packet.QuestChoose](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L137), [proto.QuestChoose](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L122).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L107)
 
-**S→C serializers:** [completeQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L571)
+**S→C serializers:** [completeQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L630)
 
 **Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L601), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L54)
 
@@ -622,53 +691,67 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>completeQuest — server/internal/world/quests.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L571)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L630)
 
 ```go
-func (s *Session) completeQuest(q *activeQuest, ctx uint32, success bool) {
+func (s *Session) completeQuest(q *activeQuest, ctx uint32, success, requested bool) {
 	d := q.def
 	if !success {
+		if !s.removeQuest(q, 0) {
+			return
+		}
 		w := packet.New(packet.QuestEnd)
 		w.U32(ctx)
 		w.U16(q.ID)
 		w.Bytes(make([]byte, 14))
 		s.send(w.MustFinish(), "0x0903 quest failed")
-		s.removeQuest(q, 0)
 		s.log.Printf("GX Server World quest %d failed", q.ID)
 		return
 	}
-	if d.MinMinutes != 0 && time.Now().Before(q.successAt) {
+	now := time.Now()
+	if q.expired(now) {
+		s.completeQuest(q, ctx, false, requested)
 		return
 	}
-	if d.ResultType == 1 {
-		s.awardQuest(q, 0, ctx)
+	totals, ready := s.questObjectives(q)
+	if !ready {
 		return
 	}
-	if d.UserSelect != 0 {
-		q.success = 1
-		w := packet.New(packet.QuestChoose)
-		w.U16(q.ID)
-		s.send(w.MustFinish(), "0x0907 quest reward choice")
-		return
-	}
-	for v := 2; v >= 0; v-- {
-		var sel, req uint16
-		switch d.EndType {
-		case 1:
-			sel, req = uint16(d.Results[v].NeedItemID), uint16(d.Results[v].NeedItemCount)
-			if sel > 3 {
-				sel = 0
-			}
-		case 2:
-			sel, req = d.Results[v].NeedMobID, uint16(d.Results[v].NeedMobCount)
-			if sel > 2 {
-				sel = 0
-			}
+	if now.Before(q.successAt) {
+		if requested {
+			s.questFeedback("The minimum quest time has not elapsed.")
 		}
-		if v == 0 || (sel != 0 && req != 0 && uint16(q.counters[sel-1]) >= req) {
-			s.awardQuest(q, uint8(v), ctx)
+		return
+	}
+	eligible := func(i int) bool {
+		return s.questRewardEligible(q, d.Results[i], totals, now)
+	}
+	switch {
+	case d.ResultType == 1:
+		if eligible(0) {
+			s.awardQuest(q, 0, ctx)
 			return
 		}
+	case d.UserSelect != 0:
+		for i := 0; i < min(int(d.UserSelect), len(d.Results)); i++ {
+			if eligible(i) {
+				q.success = 1
+				w := packet.New(packet.QuestChoose)
+				w.U16(q.ID)
+				s.send(w.MustFinish(), "0x0907 quest reward choice")
+				return
+			}
+		}
+	default:
+		for i := len(d.Results) - 1; i >= 0; i-- {
+			if (i == 0 || d.Results[i].hasRequirements()) && eligible(i) {
+				s.awardQuest(q, uint8(i), ctx)
+				return
+			}
+		}
+	}
+	if requested {
+		s.questFeedback("No quest reward is available yet. Check the reward requirements.")
 	}
 }
 ```
@@ -708,7 +791,7 @@ func DecodeQuestChoice(p []byte) (uint16, error) {
 
 **`0x0908` — QuestAbandon**
 
-Declarations: [packet.QuestAbandon](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L132), [proto.QuestAbandon](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L117).
+Declarations: [packet.QuestAbandon](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L138), [proto.QuestAbandon](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L123).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L109)
 

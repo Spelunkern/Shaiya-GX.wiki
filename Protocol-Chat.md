@@ -10,7 +10,7 @@ Client codecs operate on opcode + body; server packet.Writer emits length + opco
 
 **`0x1101` — ChatNormal**
 
-Declarations: [packet.ChatNormal](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L135), [proto.ChatNormal](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L120).
+Declarations: [packet.ChatNormal](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L141), [proto.ChatNormal](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L126).
 
 **C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L71), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L72)
 
@@ -66,7 +66,7 @@ type Chat struct {
 
 **`0x1102` — ChatWhisper**
 
-Declarations: [packet.ChatWhisper](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L186), [proto.ChatWhisper](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L174).
+Declarations: [packet.ChatWhisper](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L192), [proto.ChatWhisper](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L180).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L75)
 
@@ -141,7 +141,7 @@ type Chat struct {
 
 **`0x1103` — ChatWorld**
 
-Declarations: [packet.ChatWorld](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L136), [proto.ChatWorld](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L121).
+Declarations: [packet.ChatWorld](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L142), [proto.ChatWorld](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L127).
 
 **C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L74), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L72)
 
@@ -201,7 +201,7 @@ type Chat struct {
 
 **`0x1104` — ChatGuild**
 
-Declarations: [packet.ChatGuild](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L185), [proto.ChatGuild](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L173).
+Declarations: [packet.ChatGuild](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L191), [proto.ChatGuild](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L179).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L150)
 
@@ -263,7 +263,7 @@ type Chat struct {
 
 **`0x1105` — ChatParty**
 
-Declarations: [packet.ChatParty](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L70), [proto.ChatParty](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L54).
+Declarations: [packet.ChatParty](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L76), [proto.ChatParty](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L60).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L142)
 
@@ -319,7 +319,7 @@ type Chat struct {
 
 **`0x1106` — ChatError**
 
-Declarations: [packet.ChatError](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L137), [proto.ChatError](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L122).
+Declarations: [packet.ChatError](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L143), [proto.ChatError](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L128).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -377,7 +377,7 @@ type Reader struct {
 
 **`0x1107` — ChatShout**
 
-Declarations: [packet.ChatShout](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L187), [proto.ChatShout](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L175).
+Declarations: [packet.ChatShout](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L193), [proto.ChatShout](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L181).
 
 **C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L77), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L72)
 
@@ -433,7 +433,7 @@ type Chat struct {
 
 **`0x1108` — ChatWorldShout**
 
-Declarations: [packet.ChatWorldShout](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L188), [proto.ChatWorldShout](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L176).
+Declarations: [packet.ChatWorldShout](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L194), [proto.ChatWorldShout](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L182).
 
 **C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L84), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L72)
 
@@ -644,7 +644,7 @@ type MobSpeech struct {
 
 **`0x1111` — ChatMap**
 
-Declarations: [packet.ChatMap](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L138), [proto.ChatMap](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L123).
+Declarations: [packet.ChatMap](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L144), [proto.ChatMap](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L129).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L72)
 
@@ -704,7 +704,7 @@ type Chat struct {
 
 **`0xF101` — ChatNormalAdmin**
 
-Declarations: [packet.ChatNormalAdmin](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L209), [proto.ChatNormalAdmin](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L197).
+Declarations: [packet.ChatNormalAdmin](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L215), [proto.ChatNormalAdmin](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L203).
 
 **C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L71), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L72)
 
@@ -745,7 +745,7 @@ type Chat struct {
 
 **`0xF103` — ChatWorldAdmin**
 
-Declarations: [packet.ChatWorldAdmin](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L210), [proto.ChatWorldAdmin](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L198).
+Declarations: [packet.ChatWorldAdmin](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L216), [proto.ChatWorldAdmin](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L204).
 
 **C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L74), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L72)
 
@@ -786,7 +786,7 @@ type Chat struct {
 
 **`0xF501` — GmCommandError**
 
-Declarations: [packet.GmCommandError](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L211), [proto.GmCommandError](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L199).
+Declarations: [packet.GmCommandError](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L217), [proto.GmCommandError](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L205).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -800,7 +800,7 @@ The shape is decoded inline, delegated, or only declared. Use the linked adapter
 
 **`0xF702` — GmCommandGetItem**
 
-Declarations: [packet.GmCommandGetItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L212), [proto.GmCommandGetItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L200).
+Declarations: [packet.GmCommandGetItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L218), [proto.GmCommandGetItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L206).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 

@@ -10,7 +10,7 @@ Client codecs operate on opcode + body; server packet.Writer emits length + opco
 
 **`0x0A01` — ExchangeRequest**
 
-Declarations: [packet.ExchangeRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L219), [proto.ExchangeRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L207).
+Declarations: [packet.ExchangeRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L225), [proto.ExchangeRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L213).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L164)
 
@@ -87,7 +87,7 @@ func DecodeExchangeID(p []byte) (uint32, error) { r := NewReader(p); id := r.U32
 
 **`0x0A02` — ExchangeAnswer**
 
-Declarations: [packet.ExchangeAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L220), [proto.ExchangeAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L208).
+Declarations: [packet.ExchangeAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L226), [proto.ExchangeAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L214).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L169)
 
@@ -145,7 +145,7 @@ func DecodeExchangeByte(p []byte) (uint8, error) { r := NewReader(p); v := r.U8(
 
 **`0x0A03` — ExchangeStart**
 
-Declarations: [packet.ExchangeStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L221), [proto.ExchangeStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L209).
+Declarations: [packet.ExchangeStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L227), [proto.ExchangeStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L215).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -191,7 +191,7 @@ func DecodeExchangeStart(p []byte) (id uint32, result uint8, err error) {
 
 **`0x0A04` — ExchangeEnd**
 
-Declarations: [packet.ExchangeEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L222), [proto.ExchangeEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L210).
+Declarations: [packet.ExchangeEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L228), [proto.ExchangeEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L216).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -231,7 +231,7 @@ func DecodeExchangeByte(p []byte) (uint8, error) { r := NewReader(p); v := r.U8(
 
 **`0x0A05` — ExchangeReady**
 
-Declarations: [packet.ExchangeReady](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L223), [proto.ExchangeReady](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L211).
+Declarations: [packet.ExchangeReady](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L229), [proto.ExchangeReady](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L217).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L173)
 
@@ -308,7 +308,7 @@ func Op(payload []byte) Opcode {
 
 **`0x0A06` — ExchangeAdd**
 
-Declarations: [packet.ExchangeAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L224), [proto.ExchangeAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L212).
+Declarations: [packet.ExchangeAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L230), [proto.ExchangeAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L218).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177)
 
@@ -412,7 +412,7 @@ type ExchangeOwnItem struct {
 
 **`0x0A07` — ExchangeRemove**
 
-Declarations: [packet.ExchangeRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L225), [proto.ExchangeRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L213).
+Declarations: [packet.ExchangeRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L231), [proto.ExchangeRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L219).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L185)
 
@@ -442,7 +442,7 @@ func ExchangeRemovePacket(slot uint8) []byte {
 
 **`0x0A08` — ExchangeAddMoney**
 
-Declarations: [packet.ExchangeAddMoney](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L226), [proto.ExchangeAddMoney](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L214).
+Declarations: [packet.ExchangeAddMoney](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L232), [proto.ExchangeAddMoney](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L220).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L189)
 
@@ -508,7 +508,7 @@ type ExchangeMoneyUpdate struct {
 
 **`0x0A09` — ExchangeAddDest**
 
-Declarations: [packet.ExchangeAddDest](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L227), [proto.ExchangeAddDest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L215).
+Declarations: [packet.ExchangeAddDest](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L233), [proto.ExchangeAddDest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L221).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -572,7 +572,7 @@ type ExchangeItem struct {
 
 **`0x0A0A` — ExchangeConfirm**
 
-Declarations: [packet.ExchangeConfirm](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L228), [proto.ExchangeConfirm](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L216).
+Declarations: [packet.ExchangeConfirm](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L234), [proto.ExchangeConfirm](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L222).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L194)
 

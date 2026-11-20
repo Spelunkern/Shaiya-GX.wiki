@@ -27,6 +27,8 @@ preserving your personal database.
   item-family searches, escrow and claims.
 - [Teleport Runes](Teleport-Runes): faction destinations, channeling, guild
   house eligibility and SQLite configuration.
+- [Combat stats and damage](Combat-Stats) covers the live damage, critical,
+  accuracy, evasion and higher-level monster rules.
 - [Combat, world and interface changes in v0.1.13](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/releases/gx-v0.1.13.md).
 
 
