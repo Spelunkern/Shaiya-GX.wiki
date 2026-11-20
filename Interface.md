@@ -62,6 +62,8 @@ Attacking or using a targeted skill turns toward the current target immediately 
 
 Floating numbers use `count.tga` digit cells of 26×32, the Critical region at `(260,0,156,32)` and Miss at `(416,0,96,32)`. Phoenix parameters are a one-second lifetime, 0.3-unit rise per second, 0.2-unit digit width and 1.1875 height ratio. Critical digits are 1.5 times wider; healing is native RGB `00FF00` (digit renderer `004274ff`). Numbers detach from the target's displayed position, retain world scale under camera movement and expire from a queue capped at 128 entries. Attack, skill, drain and periodic result packets supply the displayed values; ordinary HP snapshots do not invent healing events.
 
+Drain results (0x0512, 0x0518, 0x060C) show the actual resources gained above the caster using the healing-number animation. HP uses native recovery green `#00FF00`, SP uses the original gauge yellow `#F9BD0F`, and MP uses the original gauge blue `#00AFE5`. The examined EP4/EP5 digit renderer draws all three recovery types green. GX uses the tones from `main_stats_bar` to distinguish SP and MP.
+
 EFT `Unknown29` is the mirrored-texture flag. Billboards with this flag use four reflected quadrants, matching Phoenix, so light and spell halos meet inward. The baked UVs use clamp addressing to avoid opposite-edge sampling; ordinary billboards and authored 3DE meshes retain their addressing. Original map-one `lamp003` is covered by an opt-in GL check.
 
 Caster-centred area skills send no selected victim and render their body from the server's area announcement, even when there are no recipients. Target-centred areas use their announced target. Secondary hits independently select their recipient effect through the native damage/debuff/heal branches; a library's `DA_area_` filename does not suppress a recipient effect. Player effect anchors use the existing foot-space transform; the native logical-origin subtraction of 0.9 must not be applied twice. Projectile launch height is consequently 1.6 above the feet, with user/mob arrival points 0.9 above their feet.
@@ -72,7 +74,9 @@ A server cast-start supersedes any predicted instant release. If local SData dec
 
 Confirmed skills also create the separate caster release sequence used by native `0x57bdc0`/`0x57e320`. `IN_*` sequence zero supplies the release body; sequence one remains the preparation on the hands. Physical skills select the activation library through `0x5768e0`, except the native ranged weapon families, which use the generic release. This fills the missing early visual phase without deleting the later offsets authored in the target library. Release effects capture their world transform, recover elapsed animation time and are not recreated by secondary area hits. Native attack-speed modulation and the remaining special effect branches still need full comparison.
 
-Login VANI assets now use the frame interval stored at header offset 48, rather than a fixed 12 fps. The original login water and rocks specify 33 ms per pose. Animated UVs use repeat addressing, including the negative and greater-than-one coordinates in the basin water. The falling water uses an unlit alpha pass following the Phoenix reference; the native flat-water geometry and UV poses remain intact. Real-asset GL checks cover the frame clock, addressing, early spell release, delayed target column and fountain emitters.
+Login VANI assets use the frame interval stored at header offset 48. The original login water and rocks specify 33 ms per pose. Animated UVs use repeat addressing, including the negative and greater-than-one coordinates in the basin water.
+
+The WLD placement group selects how VANI textures use alpha. Group A writes depth and keeps fragments with alpha at least 80/255 (`Game.exe` 0x44867a and 0x448a72). Group B blends the texture's full alpha range back to front, after opaque geometry and characters (`Game.exe` 0x44a666–0x44a769). Depth testing stays enabled and depth writes are disabled during this pass. This preserves low-alpha fabric in the Light selection scene and the intended transparency of login water. Both groups share the same texture and animation data.
 
 ## Phoenix chat and native targets
 
@@ -124,13 +128,21 @@ Mob names and target captions share `0x4cb250`'s signed monster-level minus play
 
 Selected monster names use original `name_select` dots, with the same 10px spacing from the text edge as Phoenix. The English client's grave-accent key (`0x43cd51`, DirectInput `0x29`) cycles living monsters by increasing distance and wraps. Backspace (`0x43c7a5`, `0x4cb2d0`) restores the previous selection; text editing still receives repeated Backspace events. The native locale-specific Tab variant is not substituted for the existing walk/run binding.
 
+## Local chat protection
+
+The client checks incoming player chat before it reaches the history or speech bubbles. Links stay plain text. The client hides links to local files and private network destinations, app launch links, direct downloads of executables or scripts, and some lookalikes of common service domains. It also removes characters that can invisibly reorder chat, limits extreme glyph repetition, and hides credential and download requests that come with an unverified staff claim. Staff verification uses server-provided character roles and admin channels when available. Links are checked locally without visiting them.
+
+Repeated messages from the same player are grouped for 15 seconds after the latest repeat. A `×N` counter updates the existing line without reopening hidden chat or showing another bubble. Public channels share a limit of six new messages per player every ten seconds. Incoming whispers have a separate limit of six. Party and guild each allow twelve. A local notice appears when a sender reaches a limit. Players can mute that sender via **Guild → Block**.
+
+Profanity, system notices and in-game item links are outside the content checks. Item links remain available when an external URL on the same line is hidden.
+
 ## Item details, cooldowns and cursors
 
 Item properties use original SysMsg labels, yellow titles/base bonuses, orange remake values and white prices. Recovery amounts on consumable families are no longer shown as permanent equipment bonuses. Classes, stack metadata and extra attribute requirements have been removed from the tooltip. Original inline description controls and confirmed gem sockets remain. Full modifier-key/rarity presentation still needs comparison.
 
 K has nine rows in one column: icons at `(46,78+43*i)`, names at `(88,81+43*i)`, requirements at y=97+43*i, and 32px learn buttons at `(278,84+43*i)` with 22px hit regions. Original SysMsg labels and red unmet requirements replace the compact two-column labels. Learning, scrolling, drag/drop, tooltips and skill use share those rows.
 
-GX Server already validates skill reuse by SkillID and consumables by ReqIg. The client now suppresses requests during confirmed reuse, restores skill delays from the login snapshot and shares consumable timers across inventory/shortcut instances. ReqIg groups 1/2/3/4/5/6/10/11 mean 15/20/25/30/60/120/600/2 seconds. Timers start on accepted results. Inventory, K and action bars show the native eight-triangle sweep (`0x4a27d0`). Inventory and K display remaining seconds. The action bars show item stack quantities and use the native dark cooldown sweep. Skill levels appear in tooltips. Action icons use the original white `0x50FFFFFF` press overlay (`0x4e0160`), including held number/keypad keys; completed timers flash briefly. Flash timing is a presentation setting, not a recovered native constant. Consumable reconnect persistence follows the current GX Server session behavior; the protocol supplies no consumable timer snapshot.
+GX Server already validates skill reuse by SkillID and consumables by ReqIg. The client now suppresses requests during confirmed reuse, restores skill delays from the login snapshot and shares consumable timers across inventory/shortcut instances. ReqIg groups 1/2/3/4/5/6/10/11 mean 15/20/25/30/60/120/600/2 seconds. Timers start on accepted results. Inventory, K, the action bars and Revolver show the eight-triangle sweep (`0x4a27d0`) in red with yellow remaining seconds. Potentials assigned to the action bars or Revolver display their reuse as soon as World announces the automatic trigger. They remain passive when assigned. The action bars show item stack quantities and skill levels appear in tooltips. Action icons use the original white `0x50FFFFFF` press overlay (`0x4e0160`), including held number/keypad keys. Consumable reconnect persistence follows the current GX Server session behavior; the protocol supplies no consumable timer snapshot.
 
 Accepted healing potions followed by the authoritative resource snapshot emit green SysMsg 100 for each restored pool, using the actual clamped gain. Ordinary regeneration does not create potion notices. Buff badges display their transmitted level except absent/special level 100.
 
@@ -192,6 +204,16 @@ block uses402/403 and search registration404/405. Candidate filtering and rare
 original service states still need full comparison. Presence refreshes every
 three seconds; membership changes follow ACKs.
 
+
+## Personal markets
+
+Open **Sub Skill** with **B** and choose **Setup Market**. This action can also be assigned to a shortcut. Drag items from a bag into any of the 20 listing slots and enter a gold price per unit. Select an existing listing to change its price or remove it. Enter a market message and choose **Open Market**. The seller sits and the message appears above the character. **Stop selling** returns to setup with unsold offers available for editing. Standing, moving, dying, changing maps or logging out closes the market. The last sale closes an empty market.
+
+To buy, right-click a nearby seller and choose **View markets**. Select a listing, choose **Buy**, and confirm the quantity and total. The server updates both inventories and balances in one SQLite transaction, then updates the visible stock. Available space, both gold balances, the original item's identity and the buyer's distance are checked on purchase. The closing notice also dismisses the purchase dialog if a seller stops while someone is browsing.
+
+Markets can be opened in maps 35, 36 and 42. Buyers must be within ten world units of the seller. Map 42 allows buyers from either faction. A market has up to 16 active browsers.
+
+The client can use the original `interface/p_market.png` and `interface/p_market_button.png`. They can be converted from their `.tga` entries in an owned client archive with the [asset tool](Data-Formats). The panel supports older loose data sets through a built-in layout for missing textures.
 
 ## Resource checks, self-targeting and loot
 

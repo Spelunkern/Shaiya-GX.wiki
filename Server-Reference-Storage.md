@@ -847,7 +847,7 @@ Direct GX dependencies: `internal/blessingrules`, `internal/enchantrules`, `inte
 | [`auctionMigration`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/migrations.go#L34)<br>`var auctionMigration string` | See the source definition and the subsystem ownership contract. |
 | [`pruneLegacyMigration`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/migrations.go#L37)<br>`var pruneLegacyMigration string` | See the source definition and the subsystem ownership contract. |
 | [`migrations`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/migrations.go#L39)<br>`var migrations` | See the source definition and the subsystem ownership contract. |
-| [`migrate`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/migrations.go#L149)<br>`func migrate(ctx context.Context, pool *sql.DB, steps []migration) error` | Base user_version=1 remains compatible with the distributed development seed. GX migrations have their own transactional, checksummed ledger. |
+| [`migrate`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/migrations.go#L185)<br>`func migrate(ctx context.Context, pool *sql.DB, steps []migration) error` | Base user_version=1 remains compatible with the distributed development seed. GX migrations have their own transactional, checksummed ledger. |
 
 <details><summary>Type definitions and owned fields</summary>
 

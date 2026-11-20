@@ -77,7 +77,7 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x050F` | [SkillKeep](Protocol-Combat#opcode-050f) | — | yes | yes |
 | `0x0510` | [SkillCastStarted](Protocol-Combat#opcode-0510) | — | yes | yes |
 | `0x0511` | [SkillUseNoTarget](Protocol-Combat#opcode-0511) | yes | yes | yes |
-| `0x0512` | [SkillUserDrain](Protocol-Combat#opcode-0512) | — | — | yes |
+| `0x0512` | [SkillUserDrain](Protocol-Combat#opcode-0512) | — | yes | yes |
 | `0x0513` | [SkillPartyMember](Protocol-Combat#opcode-0513) | — | yes | yes |
 | `0x0514` | [SkillUserExtraDamage](Protocol-Combat#opcode-0514) | — | yes | yes |
 | `0x0515` | [SkillUserReflectedDamage](Protocol-Combat#opcode-0515) | — | yes | yes |
@@ -93,6 +93,7 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x0520` | [PartyBadge](Protocol-Combat#opcode-0520) | — | yes | yes |
 | `0x0521` | [CharacterCurrentHitpoints](Protocol-Combat#opcode-0521) | — | yes | yes |
 | `0x0522` | [CharacterPvPKills](Protocol-Combat#opcode-0522) | — | yes | yes |
+| `0x0523` | [ShopBubble](Protocol-Combat#opcode-0523) | — | yes | yes |
 | `0x0526` | [CharacterAdditionalStats](Protocol-Combat#opcode-0526) | — | yes | yes |
 | `0x0551` | [CharacterResurrect](Protocol-Combat#opcode-0551) | — | yes | yes |
 | `0x0553` | [ResurrectRequest](Protocol-Combat#opcode-0553) | yes | — | — |
@@ -166,11 +167,12 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x0C04` | [PartyEffectAdd](Protocol-Groups#opcode-0c04) | — | — | yes |
 | `0x0C05` | [PartyEffectRemove](Protocol-Groups#opcode-0c05) | — | — | yes |
 | `0x0C07` | [PartyMove](Protocol-Groups#opcode-0c07) | — | — | yes |
-| `0x0C09` | [PartyLevel](Protocol-Groups#opcode-0c09) | — | yes | yes |
+| `0x0C09` | [PartyLevel](Protocol-Groups#opcode-0c09) | — | — | yes |
 | `0x0C0C` | [RaidPools](Protocol-Groups#opcode-0c0c) | — | — | yes |
 | `0x0C0E` | [RaidEffectAdd](Protocol-Groups#opcode-0c0e) | — | — | yes |
 | `0x0C10` | [RaidEffectRemove](Protocol-Groups#opcode-0c10) | — | — | yes |
 | `0x0C12` | [RaidMove](Protocol-Groups#opcode-0c12) | — | — | yes |
+| `0x0C13` | [RaidLevel](Protocol-Groups#opcode-0c13) | — | — | yes |
 | `0x0D01` | [GuildCreateFailed](Protocol-Guilds#opcode-0d01) | — | yes | yes |
 | `0x0D03` | [GuildDisband](Protocol-Guilds#opcode-0d03) | yes | yes | yes |
 | `0x0D04` | [GuildDisbandAgree](Protocol-Guilds#opcode-0d04) | yes | yes | yes |
@@ -243,6 +245,20 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x220C` | [PartySearchRequest](Protocol-Social#opcode-220c) | yes | — | yes |
 | `0x220D` | [PartySearchList](Protocol-Social#opcode-220d) | — | yes | yes |
 | `0x220E` | [SocialError](Protocol-Social#opcode-220e) | — | — | yes |
+| `0x2301` | [MyShopBegin](Protocol-Trade#opcode-2301) | yes | yes | yes |
+| `0x2302` | [MyShopCancel](Protocol-Trade#opcode-2302) | yes | yes | yes |
+| `0x2303` | [MyShopOpen](Protocol-Trade#opcode-2303) | yes | yes | yes |
+| `0x2304` | [MyShopStop](Protocol-Trade#opcode-2304) | yes | yes | yes |
+| `0x2305` | [MyShopAdd](Protocol-Trade#opcode-2305) | yes | yes | yes |
+| `0x2306` | [MyShopRemove](Protocol-Trade#opcode-2306) | yes | yes | yes |
+| `0x2307` | [MyShopPrice](Protocol-Trade#opcode-2307) | yes | yes | yes |
+| `0x2308` | [MyShopSold](Protocol-Trade#opcode-2308) | — | yes | yes |
+| `0x2309` | [MyShopEnter](Protocol-Trade#opcode-2309) | yes | yes | yes |
+| `0x230A` | [MyShopLeave](Protocol-Trade#opcode-230a) | yes | yes | yes |
+| `0x230B` | [MyShopList](Protocol-Trade#opcode-230b) | — | yes | yes |
+| `0x230C` | [MyShopClosed](Protocol-Trade#opcode-230c) | — | yes | yes |
+| `0x230D` | [MyShopBuy](Protocol-Trade#opcode-230d) | yes | yes | yes |
+| `0x230E` | [MyShopStock](Protocol-Trade#opcode-230e) | — | yes | yes |
 | `0x2401` | [DuelRequest](Protocol-Social#opcode-2401) | yes | yes | yes |
 | `0x2402` | [DuelAnswer](Protocol-Social#opcode-2402) | yes | — | yes |
 | `0x2403` | [DuelCountdown](Protocol-Social#opcode-2403) | — | yes | yes |
@@ -299,6 +315,10 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x7F1D` | [GXServerNotice](Protocol-Extensions#opcode-7f1d) | — | yes | yes |
 | `0x7F1E` | [GXItemCooldownReset](Protocol-Extensions#opcode-7f1e) | — | yes | yes |
 | `0x7F1F` | [GXAuction](Protocol-Extensions#opcode-7f1f) | yes | yes | — |
+| `0x7F20` | [GXLootNotice](Protocol-Extensions#opcode-7f20) | — | yes | yes |
+| `0x7F21` | [GXFormAppearance](Protocol-Extensions#opcode-7f21) | — | yes | yes |
+| `0x7F22` | [GXEvolutionBar](Protocol-Extensions#opcode-7f22) | — | yes | yes |
+| `0x7F23` | [GXEvolutionCast](Protocol-Extensions#opcode-7f23) | yes | — | — |
 | `0xA101` | [LoginHandshake](Protocol-Authentication#opcode-a101) | yes | yes | — |
 | `0xA102` | [LoginRequest](Protocol-Authentication#opcode-a102) | yes | yes | — |
 | `0xA106` | [LoginRequestEx](Protocol-Authentication#opcode-a106) | — | — | — |
@@ -312,6 +332,6 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0xF501` | [GmCommandError](Protocol-Chat#opcode-f501) | — | — | — |
 | `0xF702` | [GmCommandGetItem](Protocol-Chat#opcode-f702) | — | — | — |
 
-Inventory: **301 numeric opcodes**, **509 typed declarations**, **15 families**.
+Inventory: **321 numeric opcodes**, **530 typed declarations**, **15 families**.
 
 Regenerate with `python3 tools/generate_server_reference.py`; verify freshness with `--check`. The generator parses source for both operating systems and tests are excluded from implementation evidence. Source links track main; use Git history when comparing older binaries.

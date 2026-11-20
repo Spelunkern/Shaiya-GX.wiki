@@ -7,7 +7,7 @@ fonts and development database in one download. **No separate data download is
 needed.** Extract the package, start
 `Server/build/gx_console` (or `.exe`) in a terminal, enter `start server`, then open the executable in `Client/`.
 [Setup, requirements and updates](Client-Portable).
-Current binary release: [gx-v0.1.13](https://github.com/Spelunkern/Shaiya-GX/releases/tag/gx-v0.1.13).
+Current binary release: [gx-v0.1.14](https://github.com/Spelunkern/Shaiya-GX/releases/tag/gx-v0.1.14).
 
 The reference for current GX gameplay features, item data, administration and
 operation. GX is a Go client with an integrated authoritative world/login
@@ -17,7 +17,7 @@ server, using original EP5 interface resources and protocol foundations.
 release notes for the features and data shipped in a specific binary release.
 
 The linked Drive download includes gx-v0.1.13 and complete game data. See the
-[gx-v0.1.13 upgrade guide](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/releases/gx-v0.1.13-upgrade.md) for updates and
+[gx-v0.1.14 upgrade guide](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/releases/gx-v0.1.14-upgrade.md) for updates and
 preserving your personal database.
 
 ## Gameplay and items
@@ -27,9 +27,10 @@ preserving your personal database.
   item-family searches, escrow and claims.
 - [Teleport Runes](Teleport-Runes): faction destinations, channeling, guild
   house eligibility and SQLite configuration.
+- [Group loot](Group-Loot) explains how party and raid items are shared.
 - [Combat stats and damage](Combat-Stats) covers the live damage, critical,
   accuracy, evasion and higher-level monster rules.
-- [Combat, world and interface changes in v0.1.13](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/releases/gx-v0.1.13.md).
+- [Combat, world and interface changes in v0.1.14](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/releases/gx-v0.1.14.md).
 
 
 - [Map rules, weather and progression](Map-Rules): map access and respawn,

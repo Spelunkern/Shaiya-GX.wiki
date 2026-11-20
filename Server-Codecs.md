@@ -983,6 +983,26 @@ func ExchangeConfirmPacket(confirm bool) []byte {
 
 </details>
 
+## experience
+
+[internal/proto/experience.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/experience.go#L1)
+
+<details><summary>Types and codecs</summary>
+
+```go
+type ExperienceGain struct{ Base, Perfect uint32 }
+```
+
+```go
+func DecodeExperienceGain(p []byte) (ExperienceGain, error) {
+	r := NewReader(p)
+	gain := ExperienceGain{Base: r.U32(), Perfect: r.U32()}
+	return gain, r.Err()
+}
+```
+
+</details>
+
 ## fall damage
 
 [internal/proto/fall_damage.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/fall_damage.go#L1)
@@ -2242,6 +2262,32 @@ func DecodeWorldHandshake(p []byte) (m WorldHandshake, err error) {
 
 </details>
 
+## loot notice
+
+[internal/proto/loot_notice.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/loot_notice.go#L1)
+
+<details><summary>Types and codecs</summary>
+
+```go
+type LootNotice struct {
+	Receiver     uint32
+	Type, TypeID uint8
+}
+```
+
+```go
+func DecodeLootNotice(p []byte) (LootNotice, error) {
+	if len(p) != 8 {
+		return LootNotice{}, fmt.Errorf("invalid GX loot notice length")
+	}
+	r := NewReader(p)
+	n := LootNotice{Receiver: r.U32(), Type: r.U8(), TypeID: r.U8()}
+	return n, r.Err()
+}
+```
+
+</details>
+
 ## mall
 
 [internal/proto/mall.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/mall.go#L1)
@@ -2583,6 +2629,126 @@ func VehicleLeavePacket() []byte { return NewWriter(VehicleLeave).Bytes() }
 
 </details>
 
+## myshop
+
+[internal/proto/myshop.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/myshop.go#L1)
+
+<details><summary>Types and codecs</summary>
+
+```go
+func MyShopOpenPacket(title string) []byte {
+	w := NewWriter(MyShopOpen)
+	text := []byte(textwire.Prefix(title, MyShopTitleBytes))
+	w.U8(uint8(len(text)))
+	w.Raw(text)
+	return w.Bytes()
+}
+```
+
+```go
+func MyShopAddPacket(index, bag, slot uint8, price uint32) []byte {
+	w := NewWriter(MyShopAdd)
+	w.U8(index)
+	w.U8(bag)
+	w.U8(slot)
+	w.U32(price)
+	return w.Bytes()
+}
+```
+
+```go
+func MyShopRemovePacket(index uint8) []byte {
+	w := NewWriter(MyShopRemove)
+	w.U8(index)
+	return w.Bytes()
+}
+```
+
+```go
+func MyShopPricePacket(index uint8, price uint32) []byte {
+	w := NewWriter(MyShopPrice)
+	w.U8(index)
+	w.U32(price)
+	return w.Bytes()
+}
+```
+
+```go
+func MyShopEnterPacket(seller uint32) []byte {
+	w := NewWriter(MyShopEnter)
+	w.U32(seller)
+	return w.Bytes()
+}
+```
+
+```go
+func MyShopBuyPacket(index, count uint8) []byte {
+	w := NewWriter(MyShopBuy)
+	w.U8(index)
+	w.U8(count)
+	return w.Bytes()
+}
+```
+
+```go
+type MyShopItem struct {
+	Index byte
+	Price uint32
+	Item  InventoryItem
+}
+```
+
+```go
+func DecodeMyShopList(p []byte) ([]MyShopItem, error) {
+	r := NewReader(p)
+	n := int(r.U8())
+	if err := r.Err(); err != nil {
+		return nil, err
+	}
+	const recordSize = 37
+	if Op(p) != MyShopList || n > MyShopSlots || n*recordSize != r.Remaining() {
+		return nil, fmt.Errorf("market list: invalid count %d", n)
+	}
+	out := make([]MyShopItem, n)
+	var seen [MyShopSlots]bool
+	for i := range out {
+		e := &out[i]
+		e.Index, e.Price = r.U8(), r.U32()
+		e.Item.Type, e.Item.TypeID, e.Item.Count = r.U8(), r.U8(), uint16(r.U8())
+		e.Item.Quality = r.U16()
+		for j := range e.Item.Gems {
+			e.Item.Gems[j] = r.U8()
+		}
+		e.Item.Craft = r.Fixed(21)
+		if int(e.Index) >= MyShopSlots || seen[e.Index] || e.Price == 0 || e.Price > MyShopPriceMax || e.Item.Type == 0 || e.Item.Count == 0 {
+			return nil, fmt.Errorf("market list: invalid item at index %d", e.Index)
+		}
+		seen[e.Index] = true
+	}
+	return out, r.Err()
+}
+```
+
+```go
+func DecodeShopBubble(p []byte) (id uint32, title string, err error) {
+	r := NewReader(p)
+	id = r.U32()
+	on := r.U8()
+	if on != 0 {
+		n := int(r.U8())
+		if on != 1 || n > MyShopTitleBytes || n != r.Remaining() {
+			return id, "", fmt.Errorf("invalid market message length %d", n)
+		}
+		title = textwire.Decode(r.Bytes(n))
+	} else if r.Remaining() != 0 {
+		return id, "", fmt.Errorf("trailing bytes in closed market sign")
+	}
+	return id, title, r.Err()
+}
+```
+
+</details>
+
 ## oj limits
 
 [internal/proto/oj_limits.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/oj_limits.go#L1)
@@ -2827,6 +2993,130 @@ func DecodePeriodicEffect(p []byte) (v PeriodicEffect, err error) {
 	v.Target, v.Skill, v.Level = r.U32(), r.U16(), r.U8()
 	v.HP, v.Resource1, v.Resource2 = r.U16(), r.U16(), r.U16()
 	return v, r.Err()
+}
+```
+
+</details>
+
+## player forms
+
+[internal/proto/player_forms.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/player_forms.go#L1)
+
+<details><summary>Types and codecs</summary>
+
+```go
+type PlayerFormKind uint8
+```
+
+```go
+func SkillForm(effect uint8, detail, change uint16) PlayerFormKind {
+	if detail != 90 {
+		return FormNone
+	}
+	if effect == 3 && change == 101 {
+		return FormDegeneration
+	}
+	if effect != 4 {
+		return FormNone
+	}
+	switch change {
+	case 100:
+		return FormDisguise
+	case 102:
+		return FormMonsterCopy
+	case 10, 11, 12:
+		return FormEvolution
+	default:
+		return FormNone
+	}
+}
+```
+
+```go
+type PlayerFormAppearance struct {
+	User    uint32
+	Kind    PlayerFormKind
+	Skill   uint16
+	Rank    uint8
+	Shape   UserShape
+	Attacks [2]FormAttack
+}
+```
+
+```go
+type FormAttack struct {
+	Skill uint16
+	Slot  uint8
+}
+```
+
+```go
+func DecodePlayerForm(p []byte) (v PlayerFormAppearance, err error) {
+	r := NewReader(p)
+	v.User, v.Kind = r.U32(), PlayerFormKind(r.U8())
+	switch v.Kind {
+	case FormNone:
+		if r.Remaining() == 0 {
+			return v, r.Err()
+		}
+	case FormEvolution:
+		v.Skill, v.Rank = r.U16(), r.U8()
+		for i := range v.Attacks {
+			v.Attacks[i] = FormAttack{Skill: r.U16(), Slot: r.U8()}
+		}
+		if r.Remaining() == 0 {
+			return v, r.Err()
+		}
+	case FormDisguise:
+		if len(p) >= 9 && Op(p[7:]) == CharacterShape {
+			v.Shape, err = DecodeUserShape(p[7:])
+			if err == nil && v.Shape.ID != v.User {
+				err = fmt.Errorf("invalid disguise character")
+			}
+			return v, err
+		}
+	}
+	return v, fmt.Errorf("invalid player form")
+}
+```
+
+```go
+type EvolutionAction struct {
+	Skill              uint16
+	Range              uint8
+	CooldownMS, LeftMS uint32
+}
+```
+
+```go
+type EvolutionBar struct {
+	Generation uint32
+	Actions    [2]EvolutionAction
+}
+```
+
+```go
+func DecodeEvolutionBar(p []byte) (v EvolutionBar, err error) {
+	if len(p) != 28 {
+		return v, fmt.Errorf("invalid evolution bar length")
+	}
+	r := NewReader(p)
+	v.Generation = r.U32()
+	for i := range v.Actions {
+		a := &v.Actions[i]
+		a.Skill, a.Range, a.CooldownMS, a.LeftMS = r.U16(), r.U8(), r.U32(), r.U32()
+	}
+	return v, r.Err()
+}
+```
+
+```go
+func EvolutionCastPacket(generation uint32, cell uint8, target uint32) []byte {
+	w := NewWriter(GXEvolutionCast)
+	w.U32(generation)
+	w.U8(cell)
+	w.U32(target)
+	return w.Bytes()
 }
 ```
 
@@ -3907,6 +4197,10 @@ func DecodeSkillFailure(p []byte) (v SkillFailure, err error) {
 [internal/proto/skills.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/skills.go#L1)
 
 <details><summary>Types and codecs</summary>
+
+```go
+func SupportsRaidSkillTarget(effect uint8) bool { return effect == 2 || effect == 4 }
+```
 
 ```go
 type LearnedSkill struct {

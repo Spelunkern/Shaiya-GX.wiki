@@ -8,6 +8,7 @@
 - [Teleport Runes](Teleport-Runes)
 - [Map Rules](Map-Rules)
 - [GX Studio](GX-Studio)
+- [Group Loot](Group-Loot)
 - [Mounts](Mounts)
 - [Fall Damage](Fall-Damage)
 - [Goddess Blessing](Goddess-Blessing)

@@ -18,7 +18,7 @@ Source notes: EP5.4 SHA256 8e5ef14a...bb3263 readers 0x594d20/0x594d80/0x594dd0 
 
 **S→C serializers:** [relicListFor (server/internal/world/relics.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L534)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L354)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L367)
 
 ### Wire layouts and validation
 
@@ -120,7 +120,7 @@ Source notes: EP5.4 SHA256 8e5ef14a...bb3263 readers 0x594d20/0x594d80/0x594dd0 
 
 **S→C serializers:** [buildRelicOwner (server/internal/world/relics.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L77)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L360)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L373)
 
 ### Wire layouts and validation
 
@@ -180,7 +180,7 @@ Source notes: EP5.4 SHA256 8e5ef14a...bb3263 readers 0x594d20/0x594d80/0x594dd0 
 
 **S→C serializers:** [buildRelicNotice (server/internal/world/relics.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L83)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L384)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L397)
 
 ### Wire layouts and validation
 
@@ -241,7 +241,7 @@ Source notes: EP5.4 SHA256 8e5ef14a...bb3263 readers 0x594d20/0x594d80/0x594dd0 
 
 **S→C serializers:** [changeRelicPortal (server/internal/world/relic_portals.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relic_portals.go#L87)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L371)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L384)
 
 ### Wire layouts and validation
 
@@ -324,7 +324,7 @@ Declarations: [proto.FriendList](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L19), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L264)
+**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L19), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L277)
 
 ### Wire layouts and validation
 
@@ -397,11 +397,11 @@ func Op(payload []byte) Opcode {
 
 Declarations: [proto.FriendInvite](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L7).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L34), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L113)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L36), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L113)
 
 **S→C serializers:** [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L90)
 
-**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L39), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L264)
+**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L39), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L277)
 
 ### Wire layouts and validation
 
@@ -592,11 +592,11 @@ type Reader struct {
 
 Declarations: [proto.FriendAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L8).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L34), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L135)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L36), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L135)
 
 **S→C serializers:** [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L90)
 
-**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L47), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L264)
+**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L47), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L277)
 
 ### Wire layouts and validation
 
@@ -809,7 +809,7 @@ Declarations: [proto.FriendAdded](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L66), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L264)
+**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L66), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L277)
 
 ### Wire layouts and validation
 
@@ -864,11 +864,11 @@ func Op(payload []byte) Opcode {
 
 Declarations: [proto.FriendDelete](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L10).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L34), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L175)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L36), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L175)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L55), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L264)
+**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L55), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L277)
 
 ### Wire layouts and validation
 
@@ -923,11 +923,11 @@ func Op(payload []byte) Opcode {
 
 Declarations: [proto.FriendMemo](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L11).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L34), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L205)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L36), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L205)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L99), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L264)
+**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L99), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L277)
 
 ### Wire layouts and validation
 
@@ -986,7 +986,7 @@ Declarations: [proto.FriendPresence](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L88), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L264)
+**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L88), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L277)
 
 ### Wire layouts and validation
 
@@ -1030,7 +1030,7 @@ Declarations: [proto.BlockList](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L19), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L264)
+**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L19), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L277)
 
 ### Wire layouts and validation
 
@@ -1103,11 +1103,11 @@ func Op(payload []byte) Opcode {
 
 Declarations: [proto.BlockAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L14).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L34), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L188)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L36), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L188)
 
 **S→C serializers:** [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L90)
 
-**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L66), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L264)
+**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L66), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L277)
 
 ### Wire layouts and validation
 
@@ -1313,11 +1313,11 @@ func Op(payload []byte) Opcode {
 
 Declarations: [proto.BlockDelete](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L15).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L34), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L175)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L36), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L175)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L55), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L264)
+**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L55), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L277)
 
 ### Wire layouts and validation
 
@@ -1372,11 +1372,11 @@ func Op(payload []byte) Opcode {
 
 Declarations: [proto.BlockMemo](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L16).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L34), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L205)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L36), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L205)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L99), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L264)
+**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L99), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L277)
 
 ### Wire layouts and validation
 
@@ -1431,11 +1431,11 @@ func Op(payload []byte) Opcode {
 
 Declarations: [proto.PartySearchRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L17).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L34), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L224)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L36), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L224)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L47), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L264)
+**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L47), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L277)
 
 ### Wire layouts and validation
 
@@ -1479,7 +1479,7 @@ Declarations: [proto.PartySearchList](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** [sendPartySearch (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L232)
 
-**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L33), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L264)
+**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L33), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L277)
 
 ### Wire layouts and validation
 
@@ -1567,7 +1567,7 @@ Declarations: [proto.SocialError](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L47), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L264)
+**Client receive reducers:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L47), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L277)
 
 ### Wire layouts and validation
 
@@ -1607,11 +1607,11 @@ type Reader struct {
 
 Declarations: [proto.DuelRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L4).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L216), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L258)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L220), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L258)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L91), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
-**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L35), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L593)
+**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L35), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L610)
 
 ### Wire layouts and validation
 
@@ -1671,11 +1671,11 @@ type DuelChallenge struct{ Requester, Target uint32 }
 
 Declarations: [proto.DuelAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L5).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L216), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L263)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L220), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L263)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L49), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L593)
+**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L49), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L610)
 
 ### Wire layouts and validation
 
@@ -1745,7 +1745,7 @@ Declarations: [proto.DuelCountdown](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L91)
 
-**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L69), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L593)
+**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L69), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L610)
 
 ### Wire layouts and validation
 
@@ -1791,7 +1791,7 @@ Declarations: [proto.DuelStart](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L91)
 
-**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L75), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L593)
+**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L75), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L610)
 
 ### Wire layouts and validation
 
@@ -1833,7 +1833,7 @@ Declarations: [proto.DuelResult](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L80), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L593)
+**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L80), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L610)
 
 ### Wire layouts and validation
 
@@ -1855,11 +1855,11 @@ func DecodeExchangeByte(p []byte) (uint8, error) { r := NewReader(p); v := r.U8(
 
 Declarations: [proto.DuelEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L9).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L216), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L267)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L220), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L267)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L49), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L593)
+**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L49), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L610)
 
 ### Wire layouts and validation
 
@@ -1921,7 +1921,7 @@ Declarations: [proto.DuelWindow](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L91)
 
-**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L59), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L593)
+**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L59), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L610)
 
 ### Wire layouts and validation
 
@@ -1968,7 +1968,7 @@ Declarations: [proto.DuelWindowEnd](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L87), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L593)
+**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L87), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L610)
 
 ### Wire layouts and validation
 
@@ -1990,11 +1990,11 @@ func DecodeExchangeByte(p []byte) (uint8, error) { r := NewReader(p); v := r.U8(
 
 Declarations: [proto.DuelReady](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L12).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L216), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L269)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L220), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L269)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L91)
 
-**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L96), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L593)
+**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L96), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L610)
 
 ### Wire layouts and validation
 
@@ -2050,11 +2050,11 @@ type ExchangeUpdate struct{ Kind, Value uint8 }
 
 Declarations: [proto.DuelAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L13).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L216), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L273)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L220), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L273)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L91)
 
-**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L123), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L593)
+**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L123), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L610)
 
 ### Wire layouts and validation
 
@@ -2122,11 +2122,11 @@ type ExchangeOwnItem struct {
 
 Declarations: [proto.DuelRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L14).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L216), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L281)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L220), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L281)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L91)
 
-**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L139), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L593)
+**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L139), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L610)
 
 ### Wire layouts and validation
 
@@ -2182,11 +2182,11 @@ type ExchangeUpdate struct{ Kind, Value uint8 }
 
 Declarations: [proto.DuelMoney](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L15).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L216), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L285)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L220), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L285)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L91)
 
-**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L110), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L593)
+**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L110), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L610)
 
 ### Wire layouts and validation
 
@@ -2249,7 +2249,7 @@ Declarations: [proto.DuelAddOther](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L91)
 
-**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L133), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L593)
+**Client receive reducers:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L133), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L610)
 
 ### Wire layouts and validation
 
@@ -2310,11 +2310,11 @@ type ExchangeItem struct {
 
 Declarations: [proto.GuildDuelRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/guild_duel.go#L4).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L218), [handleGuildDuel (server/internal/world/guildduel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildduel.go#L125)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L222), [handleGuildDuel (server/internal/world/guildduel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildduel.go#L125)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L91), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
-**Client receive reducers:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L25), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L585)
+**Client receive reducers:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L25), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L598)
 
 ### Wire layouts and validation
 
@@ -2374,11 +2374,11 @@ type DuelChallenge struct{ Requester, Target uint32 }
 
 Declarations: [proto.GuildDuelAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/guild_duel.go#L5).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L218), [handleGuildDuel (server/internal/world/guildduel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildduel.go#L130)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L222), [handleGuildDuel (server/internal/world/guildduel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildduel.go#L130)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L41), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L585)
+**Client receive reducers:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L41), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L598)
 
 ### Wire layouts and validation
 
@@ -2433,7 +2433,7 @@ Declarations: [proto.GuildDuelCountdown](https://github.com/Spelunkern/Shaiya-GX
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L91)
 
-**Client receive reducers:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L52), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L585)
+**Client receive reducers:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L52), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L598)
 
 ### Wire layouts and validation
 
@@ -2486,7 +2486,7 @@ Declarations: [proto.GuildDuelStart](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L91)
 
-**Client receive reducers:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L59), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L585)
+**Client receive reducers:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L59), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L598)
 
 ### Wire layouts and validation
 
@@ -2528,7 +2528,7 @@ Declarations: [proto.GuildDuelResult](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L64), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L585)
+**Client receive reducers:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L64), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L598)
 
 ### Wire layouts and validation
 
@@ -2554,7 +2554,7 @@ Declarations: [proto.GuildDuelLeave](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L91)
 
-**Client receive reducers:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L71), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L585)
+**Client receive reducers:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L71), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L598)
 
 ### Wire layouts and validation
 
