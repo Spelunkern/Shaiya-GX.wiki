@@ -70,7 +70,7 @@ Declarations: [packet.ChatWhisper](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L77)
 
-**S→C serializers:** [buildWhisper (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L136)
+**S→C serializers:** [buildWhisper (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L127)
 
 **Client receive reducers:** [audience (internal/game/chat_protection.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/chat_protection.go#L110), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1267), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L42)
 
@@ -80,7 +80,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildWhisper — server/internal/world/chat.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L136)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L127)
 
 ```go
 func buildWhisper(direction uint8, name, message string) []byte {
