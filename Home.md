@@ -26,6 +26,7 @@ See the [gx-v0.1.15 upgrade guide](https://github.com/Spelunkern/Shaiya-GX/blob/
 - [Teleport Runes](Teleport-Runes): faction destinations, channeling, guild
   house eligibility and SQLite configuration.
 - [Group loot](Group-Loot) explains how party and raid items are shared.
+- [Monster sizes](Monster-Sizes) covers the original scale codes, target widths and examples.
 - [Combat stats and damage](Combat-Stats) covers the live damage, critical,
   accuracy, evasion and higher-level monster rules.
 - [Combat, world and interface changes in v0.1.15](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/releases/gx-v0.1.15.md).

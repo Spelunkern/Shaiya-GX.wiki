@@ -8,6 +8,7 @@
 - [Auction House](Auction-House)
 - [Teleport Runes](Teleport-Runes)
 - [Map Rules](Map-Rules)
+- [Monster Sizes](Monster-Sizes)
 - [GX Studio](GX-Studio)
 - [Group Loot](Group-Loot)
 - [Mounts](Mounts)
