@@ -16,7 +16,7 @@ Declarations: [packet.ExchangeRequest](https://github.com/Spelunkern/Shaiya-GX/b
 
 **S→C serializers:** [handleTradeRequest (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L157)
 
-**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L37), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L37), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L637)
 
 ### Wire layouts and validation
 
@@ -93,7 +93,7 @@ Declarations: [packet.ExchangeAnswer](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** [tradePacket (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L76)
 
-**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L44), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L44), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L637)
 
 ### Wire layouts and validation
 
@@ -151,7 +151,7 @@ Declarations: [packet.ExchangeStart](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** [buildTradeStart (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L136)
 
-**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L51), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L51), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L637)
 
 ### Wire layouts and validation
 
@@ -197,7 +197,7 @@ Declarations: [packet.ExchangeEnd](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [tradePacket (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L76)
 
-**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L61), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L61), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L637)
 
 ### Wire layouts and validation
 
@@ -237,7 +237,7 @@ Declarations: [packet.ExchangeReady](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** [tradePacket (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L76)
 
-**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L74), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L74), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L637)
 
 ### Wire layouts and validation
 
@@ -314,7 +314,7 @@ Declarations: [packet.ExchangeAdd](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [handleTradeAdd (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L261)
 
-**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L110), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L110), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L637)
 
 ### Wire layouts and validation
 
@@ -448,7 +448,7 @@ Declarations: [packet.ExchangeAddMoney](https://github.com/Spelunkern/Shaiya-GX/
 
 **S→C serializers:** [buildTradeMoney (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L315)
 
-**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L97), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L97), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L637)
 
 ### Wire layouts and validation
 
@@ -514,7 +514,7 @@ Declarations: [packet.ExchangeAddDest](https://github.com/Spelunkern/Shaiya-GX/b
 
 **S→C serializers:** [buildTradeAddDest (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L232)
 
-**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L120), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L120), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L637)
 
 ### Wire layouts and validation
 
@@ -578,7 +578,7 @@ Declarations: [packet.ExchangeConfirm](https://github.com/Spelunkern/Shaiya-GX/b
 
 **S→C serializers:** [tradePacket (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L76)
 
-**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L74), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive reducers:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L74), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L637)
 
 ### Wire layouts and validation
 
@@ -661,7 +661,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L39), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L627)
+**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L39), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L629)
 
 ### Wire layouts and validation
 
@@ -723,7 +723,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L49), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L627)
+**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L49), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L629)
 
 ### Wire layouts and validation
 
@@ -757,7 +757,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L51), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L627)
+**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L51), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L629)
 
 ### Wire layouts and validation
 
@@ -807,7 +807,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L55), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L627)
+**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L55), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L629)
 
 ### Wire layouts and validation
 
@@ -841,7 +841,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L59), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L627)
+**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L59), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L629)
 
 ### Wire layouts and validation
 
@@ -920,7 +920,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L68), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L627)
+**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L68), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L629)
 
 ### Wire layouts and validation
 
@@ -996,7 +996,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L77), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L627)
+**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L77), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L629)
 
 ### Wire layouts and validation
 
@@ -1073,7 +1073,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L86), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L627)
+**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L86), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L629)
 
 ### Wire layouts and validation
 
@@ -1135,7 +1135,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L97), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L627)
+**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L97), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L629)
 
 ### Wire layouts and validation
 
@@ -1211,7 +1211,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L139), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L627)
+**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L139), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L629)
 
 ### Wire layouts and validation
 
@@ -1245,7 +1245,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [myShopList (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L420)
 
-**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L107), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L627)
+**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L107), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L629)
 
 ### Wire layouts and validation
 
@@ -1342,7 +1342,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L139), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L627)
+**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L139), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L629)
 
 ### Wire layouts and validation
 
@@ -1376,7 +1376,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L132), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L627)
+**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L132), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L629)
 
 ### Wire layouts and validation
 
@@ -1453,7 +1453,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L119), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L627)
+**Client receive reducers:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L119), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L629)
 
 ### Wire layouts and validation
 
