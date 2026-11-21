@@ -10,7 +10,7 @@ Client codecs operate on opcode + body; server packet.Writer emits length + opco
 
 **`0x2601` — AccountPoints**
 
-Declarations: [packet.AccountPoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L202), [proto.AccountPoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L190).
+Declarations: [packet.AccountPoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L203), [proto.AccountPoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L191).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -41,13 +41,13 @@ func buildAccountPoints(points uint32) []byte {
 
 **`0x2602` — PointBuy**
 
-Declarations: [packet.PointBuy](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L203), [proto.PointBuy](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L191).
+Declarations: [packet.PointBuy](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L204), [proto.PointBuy](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L192).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L277)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L283)
 
 **S→C serializers:** [buildPointBuyResult (server/internal/world/itemmall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemmall.go#L28)
 
-**Client receive reducers:** [applyMall (internal/game/mall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/mall.go#L31), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L655)
+**Client receive reducers:** [applyMall (internal/game/mall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/mall.go#L31), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L657)
 
 ### Wire layouts and validation
 
@@ -145,13 +145,13 @@ type MallPurchase struct {
 
 **`0x2603` — PointGiftSend**
 
-Declarations: [packet.PointGiftSend](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L204), [proto.PointGiftSend](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L192).
+Declarations: [packet.PointGiftSend](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L205), [proto.PointGiftSend](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L193).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L279)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L285)
 
 **S→C serializers:** [buildGiftSendResult (server/internal/world/itemmall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemmall.go#L43)
 
-**Client receive reducers:** [applyMall (internal/game/mall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/mall.go#L41), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L655)
+**Client receive reducers:** [applyMall (internal/game/mall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/mall.go#L41), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L657)
 
 ### Wire layouts and validation
 
@@ -231,13 +231,13 @@ type MallGiftResult struct {
 
 **`0x2605` — CashPoint**
 
-Declarations: [packet.CashPoint](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L207), [proto.CashPoint](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L195).
+Declarations: [packet.CashPoint](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L208), [proto.CashPoint](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L196).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L287)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L293)
 
 **S→C serializers:** [buildCashPoints (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L95)
 
-**Client receive reducers:** [applyMall (internal/game/mall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/mall.go#L25), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L655)
+**Client receive reducers:** [applyMall (internal/game/mall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/mall.go#L25), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L657)
 
 ### Wire layouts and validation
 
@@ -269,7 +269,7 @@ func MallPointsPacket() []byte { return NewWriter(CashPoint).Bytes() }
 
 <details><summary>DecodeU32 — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L192)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L197)
 
 ```go
 func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); return v, r.Err() }
@@ -281,13 +281,13 @@ func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); retu
 
 **`0x2606` — PointStoredItemList**
 
-Declarations: [packet.PointStoredItemList](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L205), [proto.PointStoredItemList](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L193).
+Declarations: [packet.PointStoredItemList](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L206), [proto.PointStoredItemList](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L194).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
 **S→C serializers:** [buildGiftBoxList (server/internal/world/itemmall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemmall.go#L55)
 
-**Client receive reducers:** [applyMall (internal/game/mall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/mall.go#L51), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L655)
+**Client receive reducers:** [applyMall (internal/game/mall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/mall.go#L51), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L657)
 
 ### Wire layouts and validation
 
@@ -356,13 +356,13 @@ type MallStoredItem struct {
 
 **`0x2607` — PointStoredItemGet**
 
-Declarations: [packet.PointStoredItemGet](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L206), [proto.PointStoredItemGet](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L194).
+Declarations: [packet.PointStoredItemGet](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L207), [proto.PointStoredItemGet](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L195).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L281)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L287)
 
 **S→C serializers:** [tradePacket (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L76)
 
-**Client receive reducers:** [applyMall (internal/game/mall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/mall.go#L61), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L655)
+**Client receive reducers:** [applyMall (internal/game/mall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/mall.go#L61), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L657)
 
 ### Wire layouts and validation
 
