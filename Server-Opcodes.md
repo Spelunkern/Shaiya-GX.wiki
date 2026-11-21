@@ -208,7 +208,7 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x0D30` | [GuildNew](Protocol-Guilds#opcode-0d30) | — | yes | yes |
 | `0x0D31` | [GuildBankPlaced](Protocol-Guilds#opcode-0d31) | — | yes | yes |
 | `0x0D32` | [GuildBankTaken](Protocol-Guilds#opcode-0d32) | — | yes | yes |
-| `0x0D33` | [GuildHouseKeepEtin](Protocol-Guilds#opcode-0d33) | — | — | — |
+| `0x0D33` | [GuildHouseKeepEtin](Protocol-Guilds#opcode-0d33) | — | yes | yes |
 | `0x0D34` | [GuildHouseBuy](Protocol-Guilds#opcode-0d34) | yes | yes | yes |
 | `0x0D35` | [GuildDonate](Protocol-Guilds#opcode-0d35) | yes | yes | yes |
 | `0x0D37` | [GuildRankingList](Protocol-Guilds#opcode-0d37) | — | yes | yes |
@@ -323,6 +323,7 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x7F22` | [GXEvolutionBar](Protocol-Extensions#opcode-7f22) | — | yes | yes |
 | `0x7F23` | [GXEvolutionCast](Protocol-Extensions#opcode-7f23) | yes | — | — |
 | `0x7F24` | [GXFirecracker](Protocol-Extensions#opcode-7f24) | — | yes | — |
+| `0x7F25` | [GXPlayerFeedback](Protocol-Extensions#opcode-7f25) | — | yes | — |
 | `0xA101` | [LoginHandshake](Protocol-Authentication#opcode-a101) | yes | yes | — |
 | `0xA102` | [LoginRequest](Protocol-Authentication#opcode-a102) | yes | yes | — |
 | `0xA106` | [LoginRequestEx](Protocol-Authentication#opcode-a106) | — | — | — |
@@ -336,6 +337,6 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0xF501` | [GmCommandError](Protocol-Chat#opcode-f501) | — | — | — |
 | `0xF702` | [GmCommandGetItem](Protocol-Chat#opcode-f702) | — | — | — |
 
-Inventory: **325 numeric opcodes**, **537 typed declarations**, **15 families**.
+Inventory: **326 numeric opcodes**, **538 typed declarations**, **15 families**.
 
 Regenerate with `python3 tools/generate_server_reference.py`; verify freshness with `--check`. The generator parses source for both operating systems and tests are excluded from implementation evidence. Source links track main; use Git history when comparing older binaries.

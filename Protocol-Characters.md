@@ -535,7 +535,7 @@ type InventoryItem struct {
 
 Declarations: [packet.Logout](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L33), [proto.Logout](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L17).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L297)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L298)
 
 **S→C serializers:** [buildLeaveWorldAck (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L543)
 
@@ -577,7 +577,7 @@ Declarations: [packet.CharacterSkills](https://github.com/Spelunkern/Shaiya-GX/b
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildCharacterSkills (server/internal/world/skills.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L23)
+**S→C serializers:** [buildCharacterSkills (server/internal/world/skills.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L25)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L768)
 
@@ -587,7 +587,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterSkills — server/internal/world/skills.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L23)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L25)
 
 ```go
 func buildCharacterSkills(skills []db.CharacterSkill) []byte {
@@ -777,9 +777,9 @@ type ActiveBuff struct {
 
 Declarations: [packet.CharacterSkillBar](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L37), [proto.CharacterSkillBar](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L21).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L226)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L227)
 
-**S→C serializers:** [buildCharacterSkillBar (server/internal/world/skills.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L41)
+**S→C serializers:** [buildCharacterSkillBar (server/internal/world/skills.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L43)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L777)
 
@@ -789,7 +789,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterSkillBar — server/internal/world/skills.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L41)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L43)
 
 ```go
 func buildCharacterSkillBar(slots []db.QuickSlot) []byte {

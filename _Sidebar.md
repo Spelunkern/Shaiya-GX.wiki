@@ -3,6 +3,7 @@
 [Home](Home)
 
 - [Chat Controls](Chat-Controls)
+- [User Options](User-Options)
 - [Revolver](Revolver)
 - [Auction House](Auction-House)
 - [Teleport Runes](Teleport-Runes)

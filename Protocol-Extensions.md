@@ -89,7 +89,7 @@ Source notes: GXVisibility: character ID:u32, concealed:u8. Sent only to authori
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [visibilityPacket (server/internal/world/visibility.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/visibility.go#L25)
+**S→C serializers:** [visibilityPacket (server/internal/world/visibility.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/visibility.go#L27)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1248)
 
@@ -99,7 +99,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>visibilityPacket — server/internal/world/visibility.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/visibility.go#L25)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/visibility.go#L27)
 
 ```go
 func (p *ConnectedPlayer) visibilityPacket() []byte {
@@ -124,7 +124,7 @@ Declarations: [packet.GXForgeQuote](https://github.com/Spelunkern/Shaiya-GX/blob
 
 Source notes: GXForgeQuote is a read-only preview; execution still validates live inventory.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L291)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L292)
 
 **S→C serializers:** [handleForgeQuote (server/internal/world/forge_quote.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/forge_quote.go#L105)
 
@@ -359,7 +359,7 @@ Declarations: [proto.GXPhysicsClock](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [sendPhysicsClock (server/internal/world/player_movement.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L383)
+**S→C serializers:** [sendPhysicsClock (server/internal/world/player_movement.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L405)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1238)
 
@@ -369,7 +369,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>sendPhysicsClock — server/internal/world/player_movement.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L383)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L405)
 
 ```go
 func (s *Session) sendPhysicsClock() {
@@ -477,7 +477,7 @@ Declarations: [proto.GXGMMapTeleport](https://github.com/Spelunkern/Shaiya-GX/bl
 
 Source notes: GXGMMapTeleport requests an exact map-image coordinate. The server owns Y.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L289)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L290)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -2036,7 +2036,7 @@ Source notes: GXItemCooldownReset clears the recipient’s item and mount cooldo
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [gmCure (server/internal/world/gm.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L537)
+**S→C serializers:** [gmCure (server/internal/world/gm.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L540)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L246)
 
@@ -2046,7 +2046,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>gmCure — server/internal/world/gm.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L537)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L540)
 
 ```go
 func (s *Session) gmCure() error {
@@ -2489,6 +2489,58 @@ type Firecracker struct {
 	Variant uint8
 	X, Y, Z float32
 	Name    string
+}
+```
+
+</details>
+
+## Opcode 7f25
+
+**`0x7F25` — GXPlayerFeedback**
+
+Declarations: [proto.GXPlayerFeedback](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/player_feedback.go#L6).
+
+Source notes: GXPlayerFeedback carries a presentation event for an already visible player.
+
+**C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
+
+**S→C serializers:** [sendPlayerFeedback (server/internal/world/player_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_feedback.go#L8)
+
+**Client receive reducers:** no direct mapping found; inspect source before assuming support or direction.
+
+### Wire layouts and validation
+
+These are the exact source serializers/decoders. Parameter names and assignments identify fields; conditions identify optional variants. Referenced helpers and domain validation remain authoritative at the linked source.
+
+<details><summary>sendPlayerFeedback — server/internal/world/player_feedback.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_feedback.go#L8)
+
+```go
+func (s *Session) sendPlayerFeedback(kind uint8) {
+	p := proto.PlayerFeedbackPacket(s.char.ID, kind)
+	w := packet.New(packet.Opcode(proto.GXPlayerFeedback))
+	w.Bytes(p[2:])
+	frame := w.MustFinish()
+	if kind == proto.PlayerLevelFeedback {
+		s.send(frame, "GX level feedback")
+	}
+	s.sendToViewers(frame, "GX player feedback")
+}
+```
+
+</details>
+
+<details><summary>PlayerFeedbackPacket — internal/proto/player_feedback.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/player_feedback.go#L14)
+
+```go
+func PlayerFeedbackPacket(id uint32, kind uint8) []byte {
+	w := NewWriter(GXPlayerFeedback)
+	w.U32(id)
+	w.U8(kind)
+	return w.Bytes()
 }
 ```
 

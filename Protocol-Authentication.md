@@ -216,7 +216,7 @@ func SelectServerPacket(serverID uint8, version uint32) []byte {
 
 Declarations: [packet.GameHandshake](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L214), [proto.GameHandshake](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L202).
 
-**C→S receive adapters:** [frame (server/internal/world/session.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L589)
+**C→S receive adapters:** [frame (server/internal/world/session.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L594)
 
 **S→C serializers:** [buildWorldHandshake (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L16)
 
@@ -263,7 +263,7 @@ func WorldHelloPacket(userUID uint32, token [16]byte) []byte {
 
 Declarations: [packet.Ping](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L215), [proto.Ping](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L203).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L295)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L296)
 
 **S→C serializers:** [buildPing (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L101)
 

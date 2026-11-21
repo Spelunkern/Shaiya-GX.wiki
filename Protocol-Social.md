@@ -1607,7 +1607,7 @@ type Reader struct {
 
 Declarations: [proto.DuelRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L4).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L230), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L256)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L231), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L256)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
@@ -1671,7 +1671,7 @@ type DuelChallenge struct{ Requester, Target uint32 }
 
 Declarations: [proto.DuelAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L5).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L230), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L261)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L231), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L261)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -1855,7 +1855,7 @@ func DecodeExchangeByte(p []byte) (uint8, error) { r := NewReader(p); v := r.U8(
 
 Declarations: [proto.DuelEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L9).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L230), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L265)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L231), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L265)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -1990,7 +1990,7 @@ func DecodeExchangeByte(p []byte) (uint8, error) { r := NewReader(p); v := r.U8(
 
 Declarations: [proto.DuelReady](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L12).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L230), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L267)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L231), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L267)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
@@ -2050,7 +2050,7 @@ type ExchangeUpdate struct{ Kind, Value uint8 }
 
 Declarations: [proto.DuelAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L13).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L230), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L271)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L231), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L271)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
@@ -2122,7 +2122,7 @@ type ExchangeOwnItem struct {
 
 Declarations: [proto.DuelRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L14).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L230), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L279)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L231), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L279)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
@@ -2182,7 +2182,7 @@ type ExchangeUpdate struct{ Kind, Value uint8 }
 
 Declarations: [proto.DuelMoney](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L15).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L230), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L283)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L231), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L283)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
@@ -2310,7 +2310,7 @@ type ExchangeItem struct {
 
 Declarations: [proto.GuildDuelRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/guild_duel.go#L4).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L232), [handleGuildDuel (server/internal/world/guildduel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildduel.go#L125)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233), [handleGuildDuel (server/internal/world/guildduel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildduel.go#L125)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
@@ -2374,7 +2374,7 @@ type DuelChallenge struct{ Requester, Target uint32 }
 
 Declarations: [proto.GuildDuelAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/guild_duel.go#L5).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L232), [handleGuildDuel (server/internal/world/guildduel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildduel.go#L130)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233), [handleGuildDuel (server/internal/world/guildduel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildduel.go#L130)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
