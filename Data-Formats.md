@@ -35,15 +35,11 @@ GX indexes loose file paths once at startup and preserves the old case-insensiti
 | Text and map configuration | `sysmsg-uni.txt`, existing map metadata | Read by their dedicated loaders; not a general document/config importer |
 | Server maps | SVMAP | GX Server data, separate from client WLD/Field assets |
 
-### Character armor materials
+### Helmet surfaces
 
-The third field of each MLT part record selects the material. Mode 0 uses
-the cutout path. A nonzero value enables the original sphere-map pass
-(`Game.exe` 0x41554b and 0x41585b). The shader adds the reflected RGB from
-`spheremap.bmp` weighted by the base DDS alpha. Actor opacity is applied
-separately. The original `spheremap.bmp` belongs at the asset root beside
-the Character directory. This material is shared by individual characters
-and both crowd rendering paths.
+The original character pass sets D3DCULL_NONE (`Game.exe` 0x41520c).
+GX draws helmet shells from both sides, including their textured interior.
+The part retains its MLT alpha-test mode and the original DDS.
 
 Format support means the layouts implemented by the corresponding [image](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/data/image), [model](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/data/model), [world](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/data/world), [effect](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/data/effect) and [SData](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/data/sdata) parsers. It does not imply every episode/version or every effect branch is implemented.
 
