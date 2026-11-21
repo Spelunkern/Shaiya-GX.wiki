@@ -20,6 +20,7 @@ See the [gx-v0.1.15 upgrade guide](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 ## Gameplay and items
 
+- [Original client typography](Native-Typography) covers the native fonts, rendering paths and GX metrics.
 - [Chat controls and item links](Chat-Controls), [User Options](User-Options) and [Revolver](Revolver).
 - [Auction House](Auction-House): listings, bids, buyout, favorites,
   item-family searches, escrow and claims.

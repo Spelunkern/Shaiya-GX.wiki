@@ -3,6 +3,7 @@
 [Home](Home)
 
 - [Chat Controls](Chat-Controls)
+- [Native Typography](Native-Typography)
 - [User Options](User-Options)
 - [Revolver](Revolver)
 - [Auction House](Auction-House)
