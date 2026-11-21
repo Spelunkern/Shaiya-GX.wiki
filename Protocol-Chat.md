@@ -205,7 +205,7 @@ Declarations: [packet.ChatGuild](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L156)
 
-**S→C serializers:** [guildChat (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L283)
+**S→C serializers:** [guildChat (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L273)
 
 **Client receive reducers:** [audience (internal/game/chat_protection.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/chat_protection.go#L108), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1268), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L32)
 
@@ -215,7 +215,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>guildChat — server/internal/world/guild.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L283)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L273)
 
 ```go
 func (s *Session) guildChat(message string, items proto.ChatItems) {
