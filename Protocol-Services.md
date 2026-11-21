@@ -16,7 +16,7 @@ Declarations: [packet.ShopBuy](https://github.com/Spelunkern/Shaiya-GX/blob/main
 
 **S→C serializers:** [buildShopBuyResult (server/internal/world/npcquest.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npcquest.go#L130)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L746)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L747)
 
 ### Wire layouts and validation
 
@@ -87,7 +87,7 @@ Declarations: [packet.ShopSell](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **S→C serializers:** [buildShopSellResult (server/internal/world/warehouse.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/warehouse.go#L246)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L746)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L747)
 
 ### Wire layouts and validation
 
@@ -157,7 +157,7 @@ Declarations: [packet.WarehouseItemList](https://github.com/Spelunkern/Shaiya-GX
 
 **S→C serializers:** [buildWarehouseItemList (server/internal/world/warehouse.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/warehouse.go#L27)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L989), [applyInventoryPacket (internal/game/state_inventory_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_inventory_packets.go#L42)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L990), [applyInventoryPacket (internal/game/state_inventory_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_inventory_packets.go#L42)
 
 ### Wire layouts and validation
 
@@ -242,7 +242,7 @@ Declarations: [packet.GemAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/
 
 **S→C serializers:** [buildGemAddResult (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L188)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L601)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L602)
 
 ### Wire layouts and validation
 
@@ -335,7 +335,7 @@ Declarations: [packet.GemRemove](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [planGemRemove (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L366)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L552)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L553)
 
 ### Wire layouts and validation
 
@@ -540,7 +540,7 @@ Declarations: [packet.CloakAdd](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **S→C serializers:** [buildEmblemAddResult (server/internal/world/emblem.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/emblem.go#L15)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L573)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L574)
 
 ### Wire layouts and validation
 
@@ -619,7 +619,7 @@ Declarations: [packet.CloakRemove](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [planCloakRemove (server/internal/world/emblem.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/emblem.go#L64)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L590)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L591)
 
 ### Wire layouts and validation
 
@@ -700,7 +700,7 @@ Declarations: [packet.EnchantAdd](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** [buildEnchantResult (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L37)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L525)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L526)
 
 ### Wire layouts and validation
 
@@ -789,7 +789,7 @@ Declarations: [packet.ItemCompose](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [buildComposeResult (server/internal/world/crafting.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/crafting.go#L501)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L509)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L510)
 
 ### Wire layouts and validation
 
