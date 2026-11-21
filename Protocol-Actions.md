@@ -14,9 +14,9 @@ Declarations: [packet.CharacterEnteredMap](https://github.com/Spelunkern/Shaiya-
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L214)
 
-**S→C serializers:** [buildCharacterEnteredMapGuild (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L490)
+**S→C serializers:** [buildCharacterEnteredMapGuild (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L489)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1266), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L10)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1265), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L10)
 
 ### Wire layouts and validation
 
@@ -24,7 +24,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterEnteredMapGuild — server/internal/world/character.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L490)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L489)
 
 ```go
 func buildCharacterEnteredMapGuild(ch *db.Character, isAdmin, firstLoad bool, guildID uint32) []byte {
@@ -62,7 +62,7 @@ func MapLoadedPacket() []byte { return NewWriter(CharacterEnteredMap).Bytes() }
 
 <details><summary>DecodeUserEnter — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L226)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L227)
 
 ```go
 func DecodeUserEnter(p []byte) (m UserEnter, err error) {
@@ -99,7 +99,7 @@ Source notes: Opcodes not named in Rapture's catalog. client handler 0x0059cf70 
 
 **S→C serializers:** [buildUserLeave (server/internal/world/view.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L229)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1266), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L38)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1265), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L38)
 
 ### Wire layouts and validation
 
@@ -121,7 +121,7 @@ func buildUserLeave(id uint32) []byte {
 
 <details><summary>DecodeU32 — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L191)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L192)
 
 ```go
 func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); return v, r.Err() }
@@ -139,7 +139,7 @@ Declarations: [packet.ItemBagToBag](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** [buildBagToBag (server/internal/world/inventory.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L78)
 
-**Client receive reducers:** [questMapInventoryChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L48), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L987), [applyInventoryPacket (internal/game/state_inventory_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_inventory_packets.go#L31)
+**Client receive reducers:** [questMapInventoryChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L48), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L986), [applyInventoryPacket (internal/game/state_inventory_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_inventory_packets.go#L31)
 
 ### Wire layouts and validation
 
@@ -209,7 +209,7 @@ Declarations: [packet.AddItem](https://github.com/Spelunkern/Shaiya-GX/blob/main
 
 **S→C serializers:** [buildAddItem (server/internal/world/inventory.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L85), [buildAddItemError (server/internal/world/inventory.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L97), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
-**Client receive reducers:** [questMapInventoryChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L48), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L987), [applyInventoryPacket (internal/game/state_inventory_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_inventory_packets.go#L52)
+**Client receive reducers:** [questMapInventoryChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L48), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L986), [applyInventoryPacket (internal/game/state_inventory_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_inventory_packets.go#L52)
 
 ### Wire layouts and validation
 
@@ -292,7 +292,7 @@ Declarations: [packet.RemoveItem](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** [buildRemoveItem (server/internal/world/inventory.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L117)
 
-**Client receive reducers:** [questMapInventoryChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L48), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L987), [applyInventoryPacket (internal/game/state_inventory_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_inventory_packets.go#L66)
+**Client receive reducers:** [questMapInventoryChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L48), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L986), [applyInventoryPacket (internal/game/state_inventory_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_inventory_packets.go#L66)
 
 ### Wire layouts and validation
 
@@ -373,7 +373,7 @@ Declarations: [packet.ExpGain](https://github.com/Spelunkern/Shaiya-GX/blob/main
 
 **S→C serializers:** [buildExpGain (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L630)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L947)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L946)
 
 ### Wire layouts and validation
 
@@ -420,7 +420,7 @@ Declarations: [packet.SetStatPoint](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L218)
 
-**S→C serializers:** [handleSetStatPoint (server/internal/world/skills.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L246)
+**S→C serializers:** [handleSetStatPoint (server/internal/world/skills.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L232)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L686)
 
@@ -430,7 +430,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>handleSetStatPoint — server/internal/world/skills.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L246)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L232)
 
 ```go
 func (s *Session) handleSetStatPoint(p []byte) {
@@ -530,9 +530,9 @@ Declarations: [packet.LearnNewSkill](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L216)
 
-**S→C serializers:** [buildLearnSkillError (server/internal/world/skills.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L100), [buildLearnSkillResult (server/internal/world/skills.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L143)
+**S→C serializers:** [buildLearnSkillError (server/internal/world/skills.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L100), [buildLearnSkillResult (server/internal/world/skills.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L129)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L784)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L783)
 
 ### Wire layouts and validation
 
@@ -557,7 +557,7 @@ func buildLearnSkillError(reason uint8, skillID uint16, level uint8) []byte {
 
 <details><summary>buildLearnSkillResult — server/internal/world/skills.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L143)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L129)
 
 ```go
 func buildLearnSkillResult(ok bool, number uint8, skillID uint16, level uint8) []byte {
@@ -648,9 +648,9 @@ Declarations: [packet.CharacterMapTeleport](https://github.com/Spelunkern/Shaiya
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildCharacterMapPosition (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L510)
+**S→C serializers:** [buildCharacterMapPosition (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L509)
 
-**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1187)
+**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1186)
 
 ### Wire layouts and validation
 
@@ -658,7 +658,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterMapPosition — server/internal/world/character.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L510)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L509)
 
 ```go
 func buildCharacterMapPosition(ch *db.Character) []byte {
@@ -681,7 +681,7 @@ func buildCharacterMapPosition(ch *db.Character) []byte {
 
 <details><summary>DecodeMapPosition — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L395)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L396)
 
 ```go
 func DecodeMapPosition(p []byte) (m MapPosition, err error) {
@@ -1221,7 +1221,7 @@ Declarations: [packet.SetMoney](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **S→C serializers:** [buildSetMoney (server/internal/world/inventory.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L91)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L987), [applyInventoryPacket (internal/game/state_inventory_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_inventory_packets.go#L76)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L986), [applyInventoryPacket (internal/game/state_inventory_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_inventory_packets.go#L76)
 
 ### Wire layouts and validation
 
@@ -1243,7 +1243,7 @@ func buildSetMoney(money uint32) []byte {
 
 <details><summary>DecodeU32 — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L191)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L192)
 
 ```go
 func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); return v, r.Err() }
@@ -1259,7 +1259,7 @@ Declarations: [packet.StatsReset](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildStatsReset (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L450)
+**S→C serializers:** [buildStatsReset (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L449)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L692)
 
@@ -1269,7 +1269,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildStatsReset — server/internal/world/character.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L450)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L449)
 
 ```go
 func buildStatsReset(statPoint, str, rec, intel, wis, dex, luc uint16) []byte {
@@ -1846,9 +1846,9 @@ Source notes: Request bag,slot,hair,face,height,sex:u8; reply charId:u32,hair,fa
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L85)
 
-**S→C serializers:** [buildChangeAppearance (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L588)
+**S→C serializers:** [buildChangeAppearance (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L587)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1266), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L52)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1265), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L52)
 
 ### Wire layouts and validation
 
@@ -1856,7 +1856,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildChangeAppearance — server/internal/world/character.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L588)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L587)
 
 ```go
 func buildChangeAppearance(characterID uint32, hair, face, height, sex uint8) []byte {

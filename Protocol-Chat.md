@@ -16,7 +16,7 @@ Declarations: [packet.ChatNormal](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** [buildChatByID (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L144)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1268), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L23)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1267), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L23)
 
 ### Wire layouts and validation
 
@@ -39,7 +39,7 @@ func buildChatByID(op packet.Opcode, senderID uint32, message string) []byte {
 
 <details><summary>DecodeChatByID — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L367)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L368)
 
 ```go
 func DecodeChatByID(p []byte) (m Chat, err error) {
@@ -72,7 +72,7 @@ Declarations: [packet.ChatWhisper](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [buildWhisper (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L136)
 
-**Client receive reducers:** [audience (internal/game/chat_protection.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/chat_protection.go#L110), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1268), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L42)
+**Client receive reducers:** [audience (internal/game/chat_protection.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/chat_protection.go#L110), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1267), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L42)
 
 ### Wire layouts and validation
 
@@ -114,7 +114,7 @@ func WhisperPacket(target, text string) []byte {
 
 <details><summary>DecodeWhisper — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L381)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L382)
 
 ```go
 func DecodeWhisper(p []byte) (m Chat, err error) {
@@ -147,7 +147,7 @@ Declarations: [packet.ChatWorld](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [buildChatByName (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L155)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1268), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L32)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1267), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L32)
 
 ### Wire layouts and validation
 
@@ -174,7 +174,7 @@ func buildChatByName(op packet.Opcode, sender, message string) []byte {
 
 <details><summary>DecodeChatByName — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L374)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L375)
 
 ```go
 func DecodeChatByName(p []byte) (m Chat, err error) {
@@ -207,7 +207,7 @@ Declarations: [packet.ChatGuild](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [guildChat (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L273)
 
-**Client receive reducers:** [audience (internal/game/chat_protection.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/chat_protection.go#L108), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1268), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L32)
+**Client receive reducers:** [audience (internal/game/chat_protection.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/chat_protection.go#L108), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1267), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L32)
 
 ### Wire layouts and validation
 
@@ -236,7 +236,7 @@ func (s *Session) guildChat(message string, items proto.ChatItems) {
 
 <details><summary>DecodeChatByName — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L374)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L375)
 
 ```go
 func DecodeChatByName(p []byte) (m Chat, err error) {
@@ -269,7 +269,7 @@ Declarations: [packet.ChatParty](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [buildChatByID (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L144)
 
-**Client receive reducers:** [audience (internal/game/chat_protection.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/chat_protection.go#L106), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1268), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L23)
+**Client receive reducers:** [audience (internal/game/chat_protection.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/chat_protection.go#L106), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1267), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L23)
 
 ### Wire layouts and validation
 
@@ -292,7 +292,7 @@ func buildChatByID(op packet.Opcode, senderID uint32, message string) []byte {
 
 <details><summary>DecodeChatByID — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L367)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L368)
 
 ```go
 func DecodeChatByID(p []byte) (m Chat, err error) {
@@ -325,7 +325,7 @@ Declarations: [packet.ChatError](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [buildChatError (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L166)
 
-**Client receive reducers:** [SystemPane (internal/game/chat_style.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/chat_style.go#L7), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1268), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L48)
+**Client receive reducers:** [SystemPane (internal/game/chat_style.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/chat_style.go#L7), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1267), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L48)
 
 ### Wire layouts and validation
 
@@ -383,7 +383,7 @@ Declarations: [packet.ChatShout](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [buildChatByID (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L144)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1268), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L23)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1267), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L23)
 
 ### Wire layouts and validation
 
@@ -406,7 +406,7 @@ func buildChatByID(op packet.Opcode, senderID uint32, message string) []byte {
 
 <details><summary>DecodeChatByID — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L367)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L368)
 
 ```go
 func DecodeChatByID(p []byte) (m Chat, err error) {
@@ -439,7 +439,7 @@ Declarations: [packet.ChatWorldShout](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1268), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L32)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1267), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L32)
 
 ### Wire layouts and validation
 
@@ -447,7 +447,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>DecodeChatByName — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L374)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L375)
 
 ```go
 func DecodeChatByName(p []byte) (m Chat, err error) {
@@ -480,7 +480,7 @@ Declarations: [proto.MobSpeechText](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** [buildMobAIMessage (server/internal/world/mob_ai_speech.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_ai_speech.go#L26)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1268), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L13)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1267), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L13)
 
 ### Wire layouts and validation
 
@@ -565,7 +565,7 @@ Declarations: [proto.MobSpeechIndex](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** [buildMobAIMessage (server/internal/world/mob_ai_speech.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mob_ai_speech.go#L26)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1268), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L13)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1267), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L13)
 
 ### Wire layouts and validation
 
@@ -650,7 +650,7 @@ Declarations: [packet.ChatMap](https://github.com/Spelunkern/Shaiya-GX/blob/main
 
 **S→C serializers:** [buildChatByName (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L155)
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1268), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L32)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1267), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L32)
 
 ### Wire layouts and validation
 
@@ -677,7 +677,7 @@ func buildChatByName(op packet.Opcode, sender, message string) []byte {
 
 <details><summary>DecodeChatByName — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L374)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L375)
 
 ```go
 func DecodeChatByName(p []byte) (m Chat, err error) {
@@ -710,7 +710,7 @@ Declarations: [packet.ChatNormalAdmin](https://github.com/Spelunkern/Shaiya-GX/b
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1268), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L23)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1267), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L23)
 
 ### Wire layouts and validation
 
@@ -718,7 +718,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>DecodeChatByID — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L367)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L368)
 
 ```go
 func DecodeChatByID(p []byte) (m Chat, err error) {
@@ -751,7 +751,7 @@ Declarations: [packet.ChatWorldAdmin](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1268), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L32)
+**Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1267), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L32)
 
 ### Wire layouts and validation
 
@@ -759,7 +759,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>DecodeChatByName — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L374)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L375)
 
 ```go
 func DecodeChatByName(p []byte) (m Chat, err error) {
