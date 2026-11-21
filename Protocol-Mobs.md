@@ -1030,7 +1030,7 @@ type NpcMotion struct {
 
 Declarations: [packet.NpcTalk](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L139), [proto.NpcTalk](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L124).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L117)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L119)
 
 **S→C serializers:** [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 

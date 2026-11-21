@@ -43,7 +43,7 @@ func buildAccountPoints(points uint32) []byte {
 
 Declarations: [packet.PointBuy](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L204), [proto.PointBuy](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L192).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L284)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L286)
 
 **S→C serializers:** [buildPointBuyResult (server/internal/world/itemmall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemmall.go#L28)
 
@@ -147,7 +147,7 @@ type MallPurchase struct {
 
 Declarations: [packet.PointGiftSend](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L205), [proto.PointGiftSend](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L193).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L286)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L288)
 
 **S→C serializers:** [buildGiftSendResult (server/internal/world/itemmall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemmall.go#L43)
 
@@ -233,7 +233,7 @@ type MallGiftResult struct {
 
 Declarations: [packet.CashPoint](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L208), [proto.CashPoint](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L196).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L294)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L296)
 
 **S→C serializers:** [buildCashPoints (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L95)
 
@@ -358,7 +358,7 @@ type MallStoredItem struct {
 
 Declarations: [packet.PointStoredItemGet](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L207), [proto.PointStoredItemGet](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L195).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L288)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L290)
 
 **S→C serializers:** [tradePacket (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L76)
 

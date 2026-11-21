@@ -109,7 +109,7 @@ type PartyList struct {
 
 Declarations: [packet.PartyInvite](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L43), [proto.PartyInvite](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L27).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L124)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L126)
 
 **S→C serializers:** [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
@@ -149,7 +149,7 @@ func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); retu
 
 Declarations: [packet.PartyAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L44), [proto.PartyAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L28).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L128)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L130)
 
 **S→C serializers:** [partyError (server/internal/world/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L207)
 
@@ -298,7 +298,7 @@ type PartyMember struct {
 
 Declarations: [packet.PartyLeft](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L46), [proto.PartyLeft](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L30).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L130)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L132)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -334,7 +334,7 @@ func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); retu
 
 Declarations: [packet.PartyExpelled](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L47), [proto.PartyExpelled](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L31).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L132)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L134)
 
 **S→C serializers:** [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
@@ -374,7 +374,7 @@ func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); retu
 
 Declarations: [packet.PartyLeader](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L48), [proto.PartyLeader](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L32).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L134)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L136)
 
 **S→C serializers:** [partyIDPacket (server/internal/world/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L201), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
@@ -428,7 +428,7 @@ func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); retu
 
 Declarations: [packet.PartyInviteName](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L49), [proto.PartyInviteName](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L33).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L124)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L126)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -636,7 +636,7 @@ type RaidMember struct {
 
 Declarations: [packet.PartyLeaveAlt](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L50), [proto.PartyLeaveAlt](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L34).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L130)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L132)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -662,7 +662,7 @@ func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); retu
 
 Declarations: [packet.RaidConvert](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L54), [proto.RaidConvert](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L38).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L136), [handleRaidSettings (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L184)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L138), [handleRaidSettings (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L184)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -726,7 +726,7 @@ type Reader struct {
 
 Declarations: [packet.RaidDivision](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L55), [proto.RaidDivision](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L39).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L136), [handleRaidSettings (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L216)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L138), [handleRaidSettings (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L216)
 
 **S→C serializers:** [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
@@ -784,7 +784,7 @@ type Reader struct {
 
 Declarations: [packet.RaidAutoJoin](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L56), [proto.RaidAutoJoin](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L40).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L136), [handleRaidSettings (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L224)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L138), [handleRaidSettings (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L224)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -846,7 +846,7 @@ type Reader struct {
 
 Declarations: [packet.RaidAutoJoinName](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L57), [proto.RaidAutoJoinName](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L41).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L142)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L144)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -860,7 +860,7 @@ The shape is decoded inline, delegated, or only declared. Use the linked adapter
 
 Declarations: [packet.RaidSwap](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L58), [proto.RaidSwap](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L42).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L144), [handleRaidRoles (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L414)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L146), [handleRaidRoles (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L414)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -919,7 +919,7 @@ type Reader struct {
 
 Declarations: [packet.RaidSubLeader](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L59), [proto.RaidSubLeader](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L43).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L144), [handleRaidRoles (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L386)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L146), [handleRaidRoles (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L386)
 
 **S→C serializers:** [partyIDPacket (server/internal/world/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L201), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
@@ -973,7 +973,7 @@ func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); retu
 
 Declarations: [packet.RaidInvite](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L60), [proto.RaidInvite](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L44).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L138)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L140)
 
 **S→C serializers:** [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
@@ -1027,7 +1027,7 @@ func DecodePartyInviteName(p []byte) (string, error) {
 
 Declarations: [packet.RaidAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L61), [proto.RaidAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L45).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L140)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L142)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -1083,7 +1083,7 @@ type PartyReply struct {
 
 Declarations: [packet.RaidDisband](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L62), [proto.RaidDisband](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L46).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L136), [handleRaidSettings (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L231)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L138), [handleRaidSettings (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L231)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -1109,7 +1109,7 @@ func RaidDisbandPacket() []byte            { return NewWriter(RaidDisband).Bytes
 
 Declarations: [packet.RaidLeader](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L63), [proto.RaidLeader](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L47).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L144), [handleRaidRoles (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L393)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L146), [handleRaidRoles (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L393)
 
 **S→C serializers:** [partyIDPacket (server/internal/world/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L201), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
@@ -1163,7 +1163,7 @@ func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); retu
 
 Declarations: [packet.RaidInviteName](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L64), [proto.RaidInviteName](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L48).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L138)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L140)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -1262,7 +1262,7 @@ type Reader struct {
 
 Declarations: [packet.RaidExpel](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L66), [proto.RaidExpel](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L50).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L146)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L148)
 
 **S→C serializers:** [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
