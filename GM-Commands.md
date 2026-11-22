@@ -20,18 +20,10 @@ Map bounds, collision, gravity, immobilization and death still apply.
 chat handler `0x471c20`; World `CUser::PacketAdminCmdE` packets `0xFA01/0xFA02`
 for `bVisible` and `0xFA05/0xFA06` for `bAttackable`). `/char on` makes your
 character transparent to every non-GM player; `/attack on` makes you
-unattackable: players and monsters cannot target or hit you and active debuffs
+unattackable: players cannot target or hit you, monsters no longer detect you or keep you as a target, and active debuffs
 are cleared. Replies use the original system messages: "Character's transparent
 setting is on/off", "Won't be attacked anymore" and "Will be attacked". Both
 are on at every GM login; turbo is off.
-
-### GM modes bar
-
-GMs get a small movable bar of three 32px icons, like a buff strip: **Char**
-(Stealth icon), **Attack** (Untouchable icon) and **Turbo** (Sprinter icon). They
-have no duration. Hovering one shows its effect; clicking it sends the matching
-command (`/char on|off`, `/attack on|off`, `/turbo`). Modes that are off are
-drawn grey. The bar remembers its position with the other movable windows.
 
 | Command | Result |
 |---|---|
@@ -68,8 +60,8 @@ response cannot grant server privileges. This extension requires the updated GX
 client and world server; the original client does not implement turbo state.
 
 `GXGMModes` (`0x7F29`) is sent to the GM on entry and after every change: self
-character ID `u32`, concealed `u8`, immune `u8`, turbo `u8` (each 0 or 1). It
-drives the modes bar.
+character ID `u32`, concealed `u8`, immune `u8`, turbo `u8` (each 0 or 1). A
+change of `/char` or `/attack` within 750 ms of the previous one is refused.
 
 All command responses, usage hints and validation messages are in English and
 use green system-chat style 4 (`#33FF33`), including refusals.

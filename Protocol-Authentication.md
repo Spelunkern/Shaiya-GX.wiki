@@ -216,7 +216,7 @@ func SelectServerPacket(serverID uint8, version uint32) []byte {
 
 Declarations: [packet.GameHandshake](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L214), [proto.GameHandshake](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L202).
 
-**C→S receive adapters:** [frame (server/internal/world/session.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L603)
+**C→S receive adapters:** [frame (server/internal/world/session.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L604)
 
 **S→C serializers:** [buildWorldHandshake (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L16)
 
