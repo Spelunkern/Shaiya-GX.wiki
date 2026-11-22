@@ -50,6 +50,7 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x021E` | [VehicleAnswer](Protocol-Actions#opcode-021e) | yes | yes | yes |
 | `0x0225` | [TeleportSavePositionList](Protocol-Actions#opcode-0225) | — | yes | — |
 | `0x0226` | [ChangeAppearance](Protocol-Actions#opcode-0226) | yes | yes | yes |
+| `0x0228` | [ChangeSexDenied](Protocol-Actions#opcode-0228) | — | yes | — |
 | `0x0303` | [CharacterShape](Protocol-Targets#opcode-0303) | — | yes | yes |
 | `0x0304` | [TargetMobGetState](Protocol-Targets#opcode-0304) | yes | yes | yes |
 | `0x0305` | [TargetMobHpUpdate](Protocol-Targets#opcode-0305) | yes | yes | yes |
@@ -341,6 +342,6 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0xF501` | [GmCommandError](Protocol-Chat#opcode-f501) | — | — | — |
 | `0xF702` | [GmCommandGetItem](Protocol-Chat#opcode-f702) | — | — | — |
 
-Inventory: **330 numeric opcodes**, **542 typed declarations**, **15 families**.
+Inventory: **331 numeric opcodes**, **544 typed declarations**, **15 families**.
 
 Regenerate with `python3 tools/generate_server_reference.py`; verify freshness with `--check`. The generator parses source for both operating systems and tests are excluded from implementation evidence. Source links track main; use Git history when comparing older binaries.

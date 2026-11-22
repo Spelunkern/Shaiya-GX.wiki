@@ -1762,7 +1762,7 @@ type Reader struct {
 
 **`0x0C13` — RaidLevel**
 
-Declarations: [packet.RaidLevel](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L347), [proto.RaidLevel](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/raid.go#L105).
+Declarations: [packet.RaidLevel](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L348), [proto.RaidLevel](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/raid.go#L105).
 
 Source notes: RaidLevel is the original member level notice, parallel to PartyLevel. RaidLevel updates a raid member's level (0x592b80).
 

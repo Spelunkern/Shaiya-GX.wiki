@@ -10,7 +10,7 @@ Client codecs operate on opcode + body; server packet.Writer emits length + opco
 
 **`0x0601` — MobEnter**
 
-Declarations: [packet.MobEnter](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L108), [proto.MobEnter](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L92).
+Declarations: [packet.MobEnter](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L109), [proto.MobEnter](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L93).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -69,7 +69,7 @@ type MobSpawn struct {
 
 **`0x0602` — MobLeave**
 
-Declarations: [packet.MobLeave](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L109), [proto.MobLeave](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L93).
+Declarations: [packet.MobLeave](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L110), [proto.MobLeave](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L94).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -109,7 +109,7 @@ func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); retu
 
 **`0x0603` — MobMove**
 
-Declarations: [packet.MobMove](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L110), [proto.MobMove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L94).
+Declarations: [packet.MobMove](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L111), [proto.MobMove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L95).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -157,7 +157,7 @@ type MobMotion struct {
 
 **`0x0605` — MobAttackCharacter**
 
-Declarations: [packet.MobAttackCharacter](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L111), [proto.MobAttackCharacter](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L95).
+Declarations: [packet.MobAttackCharacter](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L112), [proto.MobAttackCharacter](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L96).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -216,7 +216,7 @@ type AttackResult struct {
 
 **`0x0606` — MobDeath**
 
-Declarations: [packet.MobDeath](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L112), [proto.MobDeath](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L96).
+Declarations: [packet.MobDeath](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L113), [proto.MobDeath](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L97).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -276,7 +276,7 @@ type Reader struct {
 
 **`0x0607` — MobPeriodicDamage**
 
-Declarations: [packet.MobPeriodicDamage](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L113), [proto.MobPeriodicDamage](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L97).
+Declarations: [packet.MobPeriodicDamage](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L114), [proto.MobPeriodicDamage](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L98).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -335,7 +335,7 @@ type PeriodicEffect struct {
 
 **`0x0609` — MobSpeed**
 
-Declarations: [proto.MobSpeed](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L241).
+Declarations: [proto.MobSpeed](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L242).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -396,7 +396,7 @@ type Reader struct {
 
 **`0x060B` — MobSkillUse**
 
-Declarations: [proto.MobSkillUse](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L236).
+Declarations: [proto.MobSkillUse](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L237).
 
 Source notes: Monster skill results: native handlers 0x57add0/0x579b80/0x57a2c0.
 
@@ -488,7 +488,7 @@ type SkillResult struct {
 
 **`0x060C` — MobSkillDrain**
 
-Declarations: [proto.MobSkillDrain](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L237).
+Declarations: [proto.MobSkillDrain](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L238).
 
 Source notes: Monster skill results: native handlers 0x57add0/0x579b80/0x57a2c0.
 
@@ -580,7 +580,7 @@ type SkillResult struct {
 
 **`0x060D` — MobSkillOther**
 
-Declarations: [proto.MobSkillOther](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L238).
+Declarations: [proto.MobSkillOther](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L239).
 
 Source notes: Monster skill results: native handlers 0x57add0/0x579b80/0x57a2c0.
 
@@ -812,7 +812,7 @@ func (s *Session) applyMobSkill(d pendingDamage, md *db.MobDef, mc *mobCombat, s
 
 **`0x0610` — MobCurrentHitpoints**
 
-Declarations: [packet.MobCurrentHitpoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L114), [proto.MobCurrentHitpoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L98).
+Declarations: [packet.MobCurrentHitpoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L115), [proto.MobCurrentHitpoints](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L99).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -864,7 +864,7 @@ type MobHealth struct {
 
 **`0x0E01` — MapNpcEnter**
 
-Declarations: [packet.MapNpcEnter](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L115), [proto.MapNpcEnter](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L99).
+Declarations: [packet.MapNpcEnter](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L116), [proto.MapNpcEnter](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L100).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -932,7 +932,7 @@ type NpcSpawn struct {
 
 **`0x0E02` — MapNpcLeave**
 
-Declarations: [packet.MapNpcLeave](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L116), [proto.MapNpcLeave](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L100).
+Declarations: [packet.MapNpcLeave](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L117), [proto.MapNpcLeave](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L101).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -972,7 +972,7 @@ func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); retu
 
 **`0x0E03` — MapNpcMove**
 
-Declarations: [packet.MapNpcMove](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L117), [proto.MapNpcMove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L101).
+Declarations: [packet.MapNpcMove](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L118), [proto.MapNpcMove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L102).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -1028,7 +1028,7 @@ type NpcMotion struct {
 
 **`0x0E04` — NpcTalk**
 
-Declarations: [packet.NpcTalk](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L139), [proto.NpcTalk](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L124).
+Declarations: [packet.NpcTalk](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L140), [proto.NpcTalk](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L125).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L119)
 
@@ -1058,7 +1058,7 @@ func idPacket(op Opcode, id uint32) []byte {
 
 **`0x0E05` — MapNpcAttackPlayer**
 
-Declarations: [packet.MapNpcAttackPlayer](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L118), [proto.MapNpcAttackPlayer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L102).
+Declarations: [packet.MapNpcAttackPlayer](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L119), [proto.MapNpcAttackPlayer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L103).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -1096,7 +1096,7 @@ type NpcAttack struct {
 
 **`0x0E06` — MapNpcAttackMob**
 
-Declarations: [packet.MapNpcAttackMob](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L119), [proto.MapNpcAttackMob](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L103).
+Declarations: [packet.MapNpcAttackMob](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L120), [proto.MapNpcAttackMob](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L104).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
