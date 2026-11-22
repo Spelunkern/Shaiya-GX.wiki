@@ -359,7 +359,7 @@ Declarations: [proto.GXPhysicsClock](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [sendPhysicsClock (server/internal/world/player_movement.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L467)
+**S→C serializers:** [sendPhysicsClock (server/internal/world/player_movement.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L471)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1243)
 
@@ -369,7 +369,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>sendPhysicsClock — server/internal/world/player_movement.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L467)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L471)
 
 ```go
 func (s *Session) sendPhysicsClock() {
@@ -393,7 +393,7 @@ Declarations: [proto.GXPlayerCorrection](https://github.com/Spelunkern/Shaiya-GX
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [correctMovement (server/internal/world/player_movement.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L247)
+**S→C serializers:** [correctMovement (server/internal/world/player_movement.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L251)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1233)
 
@@ -403,7 +403,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>correctMovement — server/internal/world/player_movement.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L247)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L251)
 
 ```go
 func (s *Session) correctMovement(reason string) {
