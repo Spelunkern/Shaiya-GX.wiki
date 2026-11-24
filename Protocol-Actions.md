@@ -97,7 +97,7 @@ Source notes: Opcodes not named in Rapture's catalog. client handler 0x0059cf70 
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildUserLeave (server/internal/world/view.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L230)
+**S→C serializers:** [buildUserLeave (server/internal/world/view.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L234)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1293), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L38)
 
@@ -107,7 +107,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildUserLeave — server/internal/world/view.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L230)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/view.go#L234)
 
 ```go
 func buildUserLeave(id uint32) []byte {
@@ -371,7 +371,7 @@ Declarations: [packet.ExpGain](https://github.com/Spelunkern/Shaiya-GX/blob/main
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildExpGain (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L635)
+**S→C serializers:** [buildExpGain (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L648)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L958)
 
@@ -381,7 +381,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildExpGain — server/internal/world/combat.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L635)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L648)
 
 ```go
 func buildExpGain(credited experienceCredit) []byte {
@@ -636,6 +636,20 @@ func buildPortalResult(index, result uint8) []byte {
 	w.U8(index)
 	w.U8(result)
 	return w.MustFinish()
+}
+```
+
+</details>
+
+<details><summary>PortalRequestPacket — internal/proto/portal.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/portal.go#L12)
+
+```go
+func PortalRequestPacket(index uint8) []byte {
+	w := NewWriter(CharacterEnteredPortal)
+	w.U8(index)
+	return w.Bytes()
 }
 ```
 
@@ -1397,7 +1411,7 @@ Source notes: Native requests and invitation messages. 0x021C is also the server
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [handleUseVehicle (server/internal/world/vehicle.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L114)
+**S→C serializers:** [handleUseVehicle (server/internal/world/vehicle.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L134)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L463)
 
@@ -1407,7 +1421,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>handleUseVehicle — server/internal/world/vehicle.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L114)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L134)
 
 ```go
 func (s *Session) handleUseVehicle() {
@@ -1424,7 +1438,7 @@ func (s *Session) handleUseVehicle() {
 	vehicleMu.Lock()
 	cooldown := vehicleCooldowns[s.char.ID]
 	vehicleMu.Unlock()
-	if !validMount(d) || s.dead || s.cast != nil || s.player.IsSitting() || s.movement.ladder.Active || s.vehicleBlocked() || time.Now().Before(cooldown) || !canEquip(s.char, d, mountSlot, s.items) {
+	if !validMount(d) || mountForbiddenMap(s.char.MapID) || s.dead || s.cast != nil || s.player.IsSitting() || s.movement.ladder.Active || s.vehicleBlocked() || time.Now().Before(cooldown) || !canEquip(s.char, d, mountSlot, s.items) {
 		s.vehicleResult(false, false)
 		return
 	}
@@ -1641,7 +1655,7 @@ Source notes: Native requests and invitation messages. 0x021C is also the server
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L245)
 
-**S→C serializers:** [handleVehicleInvite (server/internal/world/vehicle.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L259)
+**S→C serializers:** [handleVehicleInvite (server/internal/world/vehicle.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L279)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L449)
 
@@ -1651,7 +1665,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>handleVehicleInvite — server/internal/world/vehicle.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L259)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L279)
 
 ```go
 func (s *Session) handleVehicleInvite(packetData []byte) {
@@ -1748,7 +1762,7 @@ Source notes: Native requests and invitation messages. 0x021C is also the server
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L247)
 
-**S→C serializers:** [vehicleReply (server/internal/world/vehicle.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L252)
+**S→C serializers:** [vehicleReply (server/internal/world/vehicle.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L272)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L456)
 
@@ -1758,7 +1772,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>vehicleReply — server/internal/world/vehicle.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L252)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L272)
 
 ```go
 func vehicleReply(p *ConnectedPlayer, code uint8) {

@@ -38,7 +38,9 @@ type AuctionRequest struct {
 	View, Page                   int
 	Query                        string
 	Category, MinLevel, MaxLevel int
-	Subcategory                  int `json:",omitempty"`
+	Subcategory                  int    `json:",omitempty"`
+	Faction                      uint8  `json:",omitempty"`
+	NameGrade                    *uint8 `json:",omitempty"`
 	ItemType, ItemID             uint8
 	Duration                     uint8
 	Count                        uint16
@@ -110,9 +112,10 @@ func AuctionCategory(realType, itemType uint8) int {
 ```
 
 ```go
-func (r AuctionRequest) ValidCategory() bool {
+func (r AuctionRequest) ValidSearchFilters() bool {
 	return r.Category >= 0 && r.Category < len(AuctionSubcategories) &&
-		r.Subcategory >= 0 && r.Subcategory <= len(AuctionSubcategories[r.Category])
+		r.Subcategory >= 0 && r.Subcategory <= len(AuctionSubcategories[r.Category]) &&
+		r.Faction <= AuctionFury && (r.NameGrade == nil || *r.NameGrade <= 5 || *r.NameGrade == 7)
 }
 ```
 
@@ -3430,6 +3433,50 @@ func DecodePlayerCorrection(p []byte) (c PlayerCorrection, err error) {
 		}
 	}
 	return c, r.Err()
+}
+```
+
+</details>
+
+## portal
+
+[internal/proto/portal.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/portal.go#L1)
+
+<details><summary>Types and codecs</summary>
+
+```go
+type PortalResult struct{ Index, Code uint8 }
+```
+
+```go
+func PortalRequestPacket(index uint8) []byte {
+	w := NewWriter(CharacterEnteredPortal)
+	w.U8(index)
+	return w.Bytes()
+}
+```
+
+```go
+func DecodePortalResult(p []byte) (PortalResult, error) {
+	r := NewReader(p)
+	v := PortalResult{Index: r.U8(), Code: r.U8()}
+	if err := r.Err(); err != nil {
+		return v, err
+	}
+	if r.Remaining() != 0 {
+		return v, fmt.Errorf("invalid portal result length")
+	}
+	return v, nil
+}
+```
+
+```go
+func PortalMessageID(code uint8) int {
+	ids := [...]int{8038, 8039, 8040, 8041, 8042, 0, 8044, 8047, 8045, 6600, 6601, 6602, 6603}
+	if int(code) < len(ids) {
+		return ids[code]
+	}
+	return 0
 }
 ```
 
