@@ -43,6 +43,13 @@ NPC definitions in `PS_GameDefs_NpcSkills` are aligned with the installed
 `Monster/NpcSkill.SData`; player skills use `PS_GameDefs_Skills`. The server uses NPC rank 1 for
 monster and lapis effects and keeps the native level 100 in effect packets.
 
+Migration 38 restores 27 known consumable references that older SQLite
+runtimes could store as a single byte. It also restores skill 250/2 for the
+GM EXP Stone (44/242), granting 50% more monster EXP for 24 hours. The client
+expands the matching aliases when it loads Item.SData. Snowball (44/147)
+resolves to the targeted attack 193/1 and requires the original targeted-item
+cast route, which GX does not yet implement.
+
 ```sh
 python3 tools/sync_item_definitions.py \
   --item-sdata '/path/to/client/data/Item/Item.SData' \
@@ -113,19 +120,7 @@ go test -tags integration ./server/... -count=1
 The forge regressions cover exact costs, level/Vg independence, additive hammers,
 INI cap/rates, safe enchant failures, selective extraction, repeated
 consumption, original SysMsg refusals and valid drop rolls surviving pickup and
-redrop. `tools/forge_smoke.py` additionally runs the continuous client workflow
-against isolated processes and a disposable DB. It creates temporary fixture
-accounts; it does not log into a personal character.
-
-For the isolated client workflow, first build native login/world binaries, then
-provide the external client data explicitly:
-
-```sh
-python3 tools/forge_smoke.py --data "/path/to/client/data" --item-data "/path/to/client/data/Item/Item.SData"
-```
-
-It uses ports 41800/41810 and refuses to start if either is occupied. Fixture
-accounts and all test mutations belong only to a temporary copy of the seed.
+redrop. An internal probe also exercised the client workflow against isolated processes with a disposable copy of the seed.
 
 
 Targeted recreation properties are implemented in
