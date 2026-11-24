@@ -85,7 +85,7 @@ migrated content. Do not substitute a personal runtime database for the public
 seed. The distributed seed definitions are updated independently.
 
 Validation: `tools/check.sh`; `python3 -m unittest discover -s tools -p
- 'test_update_mount_content.py'`; `python3 tools/n2_mounts.py` with local original
+ 'test_update_mount_content.py'`; the internal mount integration probe with local original
 assets and a working Linux graphics session. The latter creates disposable
 accounts and a database copy, checks two-client invitation/secondary-seat/jump
 behavior, and loads all 32 race/model combinations with real OpenGL.
@@ -100,7 +100,8 @@ Mounted lateral movement uses the same speed as forward movement. Ground
 support, vertical motion and repeated-jump rejection remain server-authoritative.
 
 Native client 0x417cc0 plays `ef_dmg_transf01` and transformation EFT catalog
-124, sequence 0, on mount completion. It selects the appearance roar by race:
+124, sequence 0, on mount completion. GX reuses the transformation effect,
+sound and race-specific roar on confirmed dismount. The roar is selected by race:
 Human `run_horse-roar01`, Elf/Vail `run_pumav-roar01`, DeathEater
 `run_baslk-roar01`. Standing boards omit the animal roar. These cues are
 hardcoded in the original, rather than defined in the MON sound slots.
