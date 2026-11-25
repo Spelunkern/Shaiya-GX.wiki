@@ -365,6 +365,8 @@ Allocated points return to the unspent pool.
 The kill progress strip shows kills divided by the next claim threshold;
 the death-benefit strip shows the next claim level divided by 31. Their
 native widths are 153px and 200px, using the red and violet atlas strips.
+The death count shows deaths divided by the next claim threshold. Each track
+shows **All rewards claimed** once its last reward has been collected.
 
 Diving below the swimming surface starts a 30-second oxygen bar. It uses the
 cast bar's shape and drains from full to empty. At the surface or on dry land
@@ -643,7 +645,11 @@ Quest giver and ready turn-in markers cover the complete map independently of
 NPC visibility range. Their eligibility is cached and refreshed on quest,
 character, relevant inventory, catalog or minimum-time changes; moving the
 camera or player does not rescan every quest. Distant NPCs remain metadata, not
-3D entities. Party and nearby creature-objective positions stay live overlays.
+3D entities. Unfinished monster objectives mark spawn sites across the current
+map, including event spawns while enabled. The compact minimap clips markers to
+its visible area. Objective markers use `radar_part.png` when present, with
+`radar_party.png` for older packs. Changing maps resets the spawn catalog, and
+finishing or abandoning the quest clears its markers.
 
 Cooldowns use a red sweep and centered yellow seconds across item/skill icons,
 without flashing when ready. Reuse timing remains server-confirmed.
