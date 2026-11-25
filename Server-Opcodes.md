@@ -180,8 +180,6 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x0D01` | [GuildCreateFailed](Protocol-Guilds#opcode-0d01) | — | yes | yes |
 | `0x0D03` | [GuildDisband](Protocol-Guilds#opcode-0d03) | yes | yes | yes |
 | `0x0D04` | [GuildDisbandAgree](Protocol-Guilds#opcode-0d04) | yes | yes | yes |
-| `0x0D05` | [GuildInvite](Protocol-Guilds#opcode-0d05) | yes | yes | yes |
-| `0x0D06` | [GuildInviteAnswer](Protocol-Guilds#opcode-0d06) | yes | yes | yes |
 | `0x0D07` | [GuildApply](Protocol-Guilds#opcode-0d07) | yes | yes | yes |
 | `0x0D08` | [GuildJoinResult](Protocol-Guilds#opcode-0d08) | yes | yes | yes |
 | `0x0D09` | [GuildLeave](Protocol-Guilds#opcode-0d09) | yes | yes | yes |
@@ -346,6 +344,6 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0xF501` | [GmCommandError](Protocol-Chat#opcode-f501) | — | — | — |
 | `0xF702` | [GmCommandGetItem](Protocol-Chat#opcode-f702) | — | — | — |
 
-Inventory: **335 numeric opcodes**, **549 typed declarations**, **15 families**.
+Inventory: **333 numeric opcodes**, **545 typed declarations**, **15 families**.
 
 Regenerate with `python3 tools/generate_server_reference.py`; verify freshness with `--check`. The generator parses source for both operating systems and tests are excluded from implementation evidence. Source links track main; use Git history when comparing older binaries.
