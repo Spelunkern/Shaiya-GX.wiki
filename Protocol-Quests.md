@@ -10,7 +10,7 @@ Client codecs operate on opcode + body; server packet.Writer emits length + opco
 
 **`0x0901` — QuestList**
 
-Declarations: [packet.QuestList](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L133), [proto.QuestList](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L118).
+Declarations: [packet.QuestList](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L134), [proto.QuestList](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L118).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -97,7 +97,7 @@ type ActiveQuest struct {
 
 **`0x0902` — QuestStart**
 
-Declarations: [packet.QuestStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L134), [proto.QuestStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L119).
+Declarations: [packet.QuestStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L135), [proto.QuestStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L119).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L111)
 
@@ -234,7 +234,7 @@ func DecodeQuestStart(p []byte) (npc uint32, id uint16, err error) {
 
 **`0x0903` — QuestEnd**
 
-Declarations: [packet.QuestEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L135), [proto.QuestEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L120).
+Declarations: [packet.QuestEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L136), [proto.QuestEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L120).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L113)
 
@@ -456,7 +456,7 @@ type QuestEndResult struct {
 
 **`0x0904` — QuestStartAlt**
 
-Declarations: [packet.QuestStartAlt](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L136), [proto.QuestStartAlt](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L121).
+Declarations: [packet.QuestStartAlt](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L137), [proto.QuestStartAlt](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L121).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L111)
 
@@ -470,7 +470,7 @@ The shape is decoded inline, delegated, or only declared. Use the linked adapter
 
 **`0x0905` — QuestCounter**
 
-Declarations: [packet.QuestCounter](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L137), [proto.QuestCounter](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L122).
+Declarations: [packet.QuestCounter](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L138), [proto.QuestCounter](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L122).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -594,7 +594,7 @@ func DecodeQuestCounter(p []byte) (id uint16, slot, value uint8, err error) {
 
 **`0x0906` — QuestFinishedList**
 
-Declarations: [packet.QuestFinishedList](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L141), [proto.QuestFinishedList](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L126).
+Declarations: [packet.QuestFinishedList](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L142), [proto.QuestFinishedList](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L126).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -676,7 +676,7 @@ type FinishedQuest struct {
 
 **`0x0907` — QuestChoose**
 
-Declarations: [packet.QuestChoose](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L138), [proto.QuestChoose](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L123).
+Declarations: [packet.QuestChoose](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L139), [proto.QuestChoose](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L123).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L115)
 
@@ -790,7 +790,7 @@ func DecodeQuestChoice(p []byte) (uint16, error) {
 
 **`0x0908` — QuestAbandon**
 
-Declarations: [packet.QuestAbandon](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L139), [proto.QuestAbandon](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L124).
+Declarations: [packet.QuestAbandon](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L140), [proto.QuestAbandon](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L124).
 
 **C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L117)
 

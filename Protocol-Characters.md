@@ -535,7 +535,7 @@ type InventoryItem struct {
 
 Declarations: [packet.Logout](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L33), [proto.Logout](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L17).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L300)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L302)
 
 **S→C serializers:** [buildLeaveWorldAck (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L543)
 
