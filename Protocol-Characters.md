@@ -433,7 +433,7 @@ Declarations: [packet.CharacterItems](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildInventoryPackets (server/internal/world/inventory.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L15), [buildZeroCount (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L74)
+**S→C serializers:** [buildInventoryPackets (server/internal/world/inventory.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L17), [buildZeroCount (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L74)
 
 **Client receive reducers:** [questMapInventoryChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L48), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L997), [applyInventoryPacket (internal/game/state_inventory_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_inventory_packets.go#L22)
 
@@ -443,7 +443,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildInventoryPackets — server/internal/world/inventory.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L15)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L17)
 
 ```go
 func buildInventoryPackets(items []db.Item) [][]byte {

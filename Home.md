@@ -6,7 +6,7 @@
 game data, fonts and the development database.** Extract the package, start
 `Server/build/gx_console` (or `.exe`) in a terminal, enter `start server`, then open the executable in `Client/`.
 [Setup, requirements and updates](Client-Portable).
-Current binary release: [gx-v0.1.19](https://github.com/Spelunkern/Shaiya-GX/releases/tag/gx-v0.1.19).
+Current binary release: [GitHub Releases](https://github.com/Spelunkern/Shaiya-GX/releases/latest).
 
 The reference for current GX gameplay features, item data, administration and
 operation. GX is a Go client with an integrated authoritative world/login

@@ -107,7 +107,7 @@ enchantment as they were when sent. Stackable items show the sent quantity in pa
 
 The login logo stays visible during server selection and disappears with the login scenery.
 
-Chat uses runtime `sysmsg-uni.txt` entries, including channel templates 353/354/355/370 and channel names 5086–5089/5377/5388. The formatter replaces native placeholders once; message bodies cannot introduce more placeholders. Normal messages use the native `name : message` format. Combat, experience, acquired gold/items, item use, learned skills, level changes, party invitations/membership, quest outcomes, trade and supported guild lifecycle notices use their original message IDs. Diagnostic commands retain explanatory fallback text where no native equivalent has been connected. Special service and third-party combat notices remain incomplete; ordinary speech bubbles follow confirmed chat echoes.
+Chat uses runtime `sysmsg-uni.txt` entries, including channel templates 353/354/355/370 and channel names 5086–5089/5377/5388. The formatter replaces native placeholders once; message bodies cannot introduce more placeholders. Normal messages use the native `name : message` format. Combat, experience, acquired gold/items, item use, learned skills, level changes, party invitations/membership, quest outcomes, trade and supported guild lifecycle notices use their original message IDs. Diagnostic commands retain explanatory fallback text where no native equivalent has been connected. Special service and third-party combat notices remain incomplete; ordinary speech bubbles follow confirmed chat echoes. Equipment refusals show SysMsg 229 with the item name in the upper system chat.
 
 The chat retains the chosen flat Phoenix-style plates while using recovered native geometry. Histories are 350px wide with an eight-pixel gap and default heights of 112/144px. They now fit seven/nine 16px rows; the newest text uses the bottom complete font cell instead of leaving an empty row. A full cell, descenders and one-pixel shadow are clipped inside each flat frame. The background is native ARGB `9A1D1F24`; text uses the external primary font at the native English 15px cell height with Unicode/emoji fallbacks.
 
@@ -174,7 +174,7 @@ Profanity, system notices and in-game item links are outside the content checks.
 
 ## Item details, cooldowns and cursors
 
-Equipment for a different class displays the red SysMsg 456 warning in its tooltip. Item properties use original SysMsg labels, yellow titles/base bonuses, orange remake values and white prices. Recovery amounts on consumable families are no longer shown as permanent equipment bonuses. Classes, stack metadata and extra attribute requirements have been removed from the tooltip. Original inline description controls and confirmed gem sockets remain. Full modifier-key/rarity presentation still needs comparison.
+Equipment for a different class displays the red SysMsg 456 warning in its tooltip. Item properties use original SysMsg labels, yellow titles/base bonuses, orange remake values and white prices. Recovery amounts on consumable families are no longer shown as permanent equipment bonuses. Classes, stack metadata and extra attribute requirements have been removed from the tooltip. Original inline description controls and confirmed gem sockets remain. Full modifier-key/rarity presentation still needs comparison. Hovering gear in a bag also shows the equipped piece from the corresponding slot beside it, with the same tooltip layout and its own bonuses and sockets. Mounts display a single tooltip.
 
 K has nine rows in one column: icons at `(46,78+43*i)`, names at `(88,81+43*i)`, requirements at y=97+43*i, and 32px learn buttons at `(278,84+43*i)` with 22px hit regions. Original SysMsg labels and red unmet requirements replace the compact two-column labels. Learning, scrolling, drag/drop, tooltips and skill use share those rows.
 
@@ -702,6 +702,8 @@ Its supplied width/height are interior dimensions, not the complete outer size.
 Full-map character coordinates sit four pixels higher above the map surface.
 
 ## Status fields and potion quantities
+
+The main attribute grid shows confirmed server totals, including equipped gear and active lapis. The allocation sheet uses base attributes and shows draft points until they are confirmed.
 
 Stat in the Status (T) window shows the equipped upper armor's effective intrinsic/active-lapis
 element, using the original SysMsg names and tier, or SysMsg 5270 for neutral.

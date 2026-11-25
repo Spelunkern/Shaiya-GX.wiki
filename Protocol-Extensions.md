@@ -359,7 +359,7 @@ Declarations: [proto.GXPhysicsClock](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [sendPhysicsClock (server/internal/world/player_movement.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L534)
+**S→C serializers:** [sendPhysicsClock (server/internal/world/player_movement.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L516)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1251)
 
@@ -369,7 +369,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>sendPhysicsClock — server/internal/world/player_movement.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L534)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L516)
 
 ```go
 func (s *Session) sendPhysicsClock() {
@@ -393,7 +393,7 @@ Declarations: [proto.GXPlayerCorrection](https://github.com/Spelunkern/Shaiya-GX
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [correctMovement (server/internal/world/player_movement.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L302)
+**S→C serializers:** [correctMovement (server/internal/world/player_movement.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L287)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1241)
 
@@ -403,7 +403,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>correctMovement — server/internal/world/player_movement.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L302)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/player_movement.go#L287)
 
 ```go
 func (s *Session) correctMovement(reason string) {
@@ -967,7 +967,7 @@ Source notes: GXSkillDash is a server-authored Stinger trajectory. Native skill 
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildSkillDash (server/internal/world/skill_dash.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skill_dash.go#L83)
+**S→C serializers:** [buildSkillDash (server/internal/world/skill_dash.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skill_dash.go#L86)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1235)
 
@@ -977,7 +977,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildSkillDash — server/internal/world/skill_dash.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skill_dash.go#L83)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skill_dash.go#L86)
 
 ```go
 func buildSkillDash(d proto.SkillDash) []byte {
@@ -1979,7 +1979,7 @@ Source notes: GXItemCooldownReset clears the recipient’s item and mount cooldo
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [gmCure (server/internal/world/gm.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L621)
+**S→C serializers:** [gmCure (server/internal/world/gm.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L634)
 
 **Client receive reducers:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L250)
 
@@ -1989,7 +1989,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>gmCure — server/internal/world/gm.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L621)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/gm.go#L634)
 
 ```go
 func (s *Session) gmCure() error {
@@ -2824,6 +2824,39 @@ func DecodeDrowningDeath(p []byte) (uint32, error) {
 		return 0, fmt.Errorf("invalid drowning death")
 	}
 	return id, nil
+}
+```
+
+</details>
+
+## Opcode 7f2b
+
+**`0x7F2B` — GXEquipRefusal**
+
+Declarations: [proto.GXEquipRefusal](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/inventory.go#L59).
+
+Source notes: GXEquipRefusal identifies the item for native SysMsg 229.
+
+**C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
+
+**S→C serializers:** [buildEquipRefusal (server/internal/world/inventory.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L81)
+
+**Client receive reducers:** no direct mapping found; inspect source before assuming support or direction.
+
+### Wire layouts and validation
+
+These are the exact source serializers/decoders. Parameter names and assignments identify fields; conditions identify optional variants. Referenced helpers and domain validation remain authoritative at the linked source.
+
+<details><summary>buildEquipRefusal — server/internal/world/inventory.go</summary>
+
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L81)
+
+```go
+func buildEquipRefusal(item db.Item) []byte {
+	w := packet.New(packet.Opcode(proto.GXEquipRefusal))
+	w.U8(item.Type)
+	w.U8(item.TypeID)
+	return w.MustFinish()
 }
 ```
 
