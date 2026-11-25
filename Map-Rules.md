@@ -1,6 +1,6 @@
 # Map rules, weather and progression
 
-GX World loads map rules from `Map.ini` and experience thresholds from SQLite at startup. [GX Studio](GX-Studio) edits map rules and birth positions. See [server operations](Server-Operations) for backups and restarts.
+GX World loads map rules from `Map.ini` and experience thresholds from SQLite at startup. Edit map rules and birth positions in `data/game/Map.ini`. See [server operations](Server-Operations) for backups and restarts.
 
 ## Map access and respawn
 
