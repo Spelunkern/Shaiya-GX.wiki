@@ -27,7 +27,7 @@ These pages follow the current development branch. See the [binary update instru
 - [Combat stats and damage](Combat-Stats) covers the live damage, critical,
   accuracy, evasion and higher-level monster rules.
 - [Combat, world and interface changes in v0.1.17](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/releases/gx-v0.1.17.md).
-- [gx-v0.1.21 patch notes](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/releases/gx-v0.1.21.md) and [upgrade guide](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/releases/gx-v0.1.21-upgrade.md).
+- [gx-v0.1.22 patch notes](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/releases/gx-v0.1.22.md) and [upgrade guide](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/releases/gx-v0.1.22-upgrade.md).
 
 
 - [Map rules, weather and progression](Map-Rules): map access and respawn,

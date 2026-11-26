@@ -16,7 +16,7 @@ Declarations: [packet.PartyRoster](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [enterParty (server/internal/world/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L234)
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L62), [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L62), [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -113,7 +113,7 @@ Declarations: [packet.PartyInvite](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L101), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L101), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -153,7 +153,7 @@ Declarations: [packet.PartyAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [partyError (server/internal/world/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L207)
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L126), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L126), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -224,7 +224,7 @@ Declarations: [packet.PartyJoined](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [enterParty (server/internal/world/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L234)
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L88), [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L88), [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -302,7 +302,7 @@ Declarations: [packet.PartyLeft](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L133), [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L133), [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -338,7 +338,7 @@ Declarations: [packet.PartyExpelled](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L133), [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L133), [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -378,7 +378,7 @@ Declarations: [packet.PartyLeader](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [partyIDPacket (server/internal/world/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L201), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L148), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L148), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -432,7 +432,7 @@ Declarations: [packet.PartyInviteName](https://github.com/Spelunkern/Shaiya-GX/b
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L112), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L112), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -476,7 +476,7 @@ Declarations: [packet.RaidRoster](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** [sendRaidRoster (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L94)
 
-**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L21), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L21), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -568,7 +568,7 @@ Declarations: [packet.RaidJoined](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** [enterRaid (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L65)
 
-**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L66), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L66), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -640,7 +640,7 @@ Declarations: [packet.PartyLeaveAlt](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L241), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L241), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -666,7 +666,7 @@ Declarations: [packet.RaidConvert](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L92), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L92), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -730,7 +730,7 @@ Declarations: [packet.RaidDivision](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
-**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L109), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L109), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -788,7 +788,7 @@ Declarations: [packet.RaidAutoJoin](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L109), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L109), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -864,7 +864,7 @@ Declarations: [packet.RaidSwap](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L138), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L138), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -923,7 +923,7 @@ Declarations: [packet.RaidSubLeader](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** [partyIDPacket (server/internal/world/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L201), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
-**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L170), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L170), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -977,7 +977,7 @@ Declarations: [packet.RaidInvite](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
-**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L194), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L194), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1031,7 +1031,7 @@ Declarations: [packet.RaidAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L220), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L220), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1087,7 +1087,7 @@ Declarations: [packet.RaidDisband](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L237), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L237), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1113,7 +1113,7 @@ Declarations: [packet.RaidLeader](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** [partyIDPacket (server/internal/world/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/party.go#L201), [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
-**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L170), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L170), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1167,7 +1167,7 @@ Declarations: [packet.RaidInviteName](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L194), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L194), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1207,7 +1207,7 @@ Declarations: [packet.RaidError](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [raidError (server/internal/world/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/raid.go#L57)
 
-**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L228), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L228), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1266,7 +1266,7 @@ Declarations: [packet.RaidExpel](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [idPacket (internal/proto/world.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
 
-**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L241), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L241), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1306,7 +1306,7 @@ Declarations: [packet.PartyPools](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L173), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L173), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1352,7 +1352,7 @@ Source notes: handlers 0x5929a0 / 0x5747b0
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L182), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L182), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1413,7 +1413,7 @@ Source notes: handlers 0x592a00 / 0x573b50
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L182), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L182), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1474,7 +1474,7 @@ Source notes: 0x592a90 -> 0x573670: id, map, x, y, z
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L195), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L195), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1518,7 +1518,7 @@ Declarations: [packet.PartyLevel](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L204), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L204), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1562,7 +1562,7 @@ Declarations: [packet.RaidPools](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L268), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyRaid (internal/game/raid.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/raid.go#L268), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1606,7 +1606,7 @@ Declarations: [packet.RaidEffectAdd](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L182), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L182), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1665,7 +1665,7 @@ Declarations: [packet.RaidEffectRemove](https://github.com/Spelunkern/Shaiya-GX/
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L182), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L182), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1724,7 +1724,7 @@ Declarations: [packet.RaidMove](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L195), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L195), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
@@ -1770,7 +1770,7 @@ Source notes: RaidLevel is the original member level notice, parallel to PartyLe
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L204), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L653)
+**Client receive reducers:** [applyParty (internal/game/party.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/party.go#L204), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L654)
 
 ### Wire layouts and validation
 
