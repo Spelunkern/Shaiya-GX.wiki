@@ -1,4 +1,17 @@
-# GX data layout and media formats
+# GX data formats
+
+Use this catalog to find the file layout, supported variants and where each
+format is consumed by the client, server or import tools.
+
+| Reference | Formats and examples |
+|---|---|
+| [World and map art](Format-World) | WLD fields and dungeons, DG, SMOD, 3DO, VANI, MANI, WTR and lightmaps |
+| [Models, animation and effects](Format-Models-and-Effects) | 3DC, ANI, MLT, ALT, MON, ITM, PC, CTL, cloak DAT, EFT, 3DE and SEFF |
+| [Images, audio, fonts and archives](Format-Media) | PNG, DDS, TGA, BMP, JPEG, CUR, Ogg Vorbis, WAV, font files, SAH and SAF |
+| [Client tables and configuration](Format-Client-Tables) | SData schemas, INI, legacy CFG, localized text and JSON |
+| [Server data and maps](Format-Server) | SVMAP with real map visualization, derived GX geometry, gameplay catalogs, Lua and SQLite |
+
+## Playable data layout
 
 The playable package is:
 
@@ -28,12 +41,12 @@ GX indexes loose file paths once at startup and preserves the old case-insensiti
 | Runtime audio | Ogg Vorbis (`.ogg`) | Mono/stereo decoded to 44100 Hz stereo PCM for mixing; WAV decoder is an import/verification utility |
 | World/model/effect textures | DDS, TGA, BMP, JPEG and PNG | Existing content decoder; DDS supports DXT1/DXT3/DXT5 and supported uncompressed layouts; not arbitrary texture encodings |
 | Character/creature resources | 3DC, ANI, MLT, ALT, MON, ITM | Skeletal meshes, animation clips and model/action tables in the supported original layouts |
-| Cloaks | PC, CTL, 3DC | Original cloth resources; complete physics parity remains in progress |
+| Cloaks | PC, CTL, 3DC | Cloak fit, cloth geometry, pinned vertices and texture selection |
 | World resources | WLD, DG, SMOD, 3DO, MANI, VANI, WTR | Field/dungeon layouts, geometry, placed/animated objects and water definitions |
 | Effect resources | EFT, 3DE, SEFF | Supported effect libraries, animated meshes and weapon-enchantment recipes |
 | Gameplay tables | SData | Supported table-specific schemas; active `Character/Skill.SData` must be EP5 |
 | Text and map configuration | `sysmsg-uni.txt`, existing map metadata | Read by their dedicated loaders; not a general document/config importer |
-| Server maps | SVMAP | GX Server data, separate from client WLD/Field assets |
+| Server maps | SVMAP | GX Server data, paired by map ID with client WLD/Field assets |
 
 ### Helmet surfaces
 
@@ -166,16 +179,26 @@ heights. Mesh, height queries and shadow receivers share this surface. See
 [terrain reverse engineering](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/terrain.md) for original addresses and validation.
 
 
+### Map effect libraries
+
+In the consolidated data pack, every WLD that declares an effect library names
+`world.eft`, which the client loads from `Effect/`. Placement IDs are zero-based
+sequence indices in that library. Sequences reference its emitters, which reference its mesh and
+texture tables. The WLD stores the original position and orientation for each
+placement. Append sequences to preserve existing IDs when extending the pack.
+
+The client follows the library named in each WLD. Maps sharing a library reuse
+the latest parsed library and compute culling bounds only for sequences placed
+on that map. Combat, creature and item effect libraries keep their own files.
+
 ### Standalone dungeon environments
 
-Map 67 uses an original EFT portal sequence whose emitters include stale
-texture indices alongside valid frames. The client skips indices outside the
-library's texture table and plays the remaining frames in their authored order.
-The WLD portal contact volumes and traversal rules are independent of the EFT.
-
-Map 33's EFT contains `Gwall00.3DE` in slot 0. GX repairs two stale mesh
-references to slot 1 when it loads that library. Matching emitters in other
-original libraries identify the mesh through their names and textures.
+Map effect libraries use library-local indices for their meshes and textures.
+In corrected data packs, map 33's wall emitters point to the authored
+`Gwall00.3DE` mesh. The portal library shared by maps 65–67 stores its valid
+texture frames in authored order. These corrections belong to the resource
+files. The WLD portal contact volumes and traversal rules are independent of
+the EFT.
 
 
 DUN keeps the black background when no valid sky layers are defined. Its native

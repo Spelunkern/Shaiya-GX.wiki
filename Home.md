@@ -110,6 +110,13 @@ The server reference is generated from the current Go source.
   table ownership, atomic operation matrix, WAL, backups and failure injection.
 - [Security, TLS, limits and observability](Server-Security): credentials,
   certificate/trust setup, configuration, queue bounds, diagnostics and metrics.
+## Client and server file formats
+
+- [Data formats](Data-Formats) covers the supported client assets, media,
+  tables and import formats, with examples rendered in GX and GX Studio.
+- [Server data formats](Format-Server) documents SVMAP placement, navigation
+  and gameplay data, including a diagram generated from a real SVMAP.
+
 ## Game packets
 
 - [Game packets](Game-Packets) organizes all GX opcodes by feature, with a

@@ -2,6 +2,15 @@
 
 [Home](Home)
 
+### File formats
+
+- [All data formats](Data-Formats)
+- [World and map art](Format-World)
+- [Models, animation and effects](Format-Models-and-Effects)
+- [Images, audio, fonts and archives](Format-Media)
+- [Client tables and configuration](Format-Client-Tables)
+- [Server data and maps](Format-Server)
+
 ### Game packets
 
 - [Game packets](Game-Packets)
@@ -42,7 +51,6 @@
 - [Server Operations](Server-Operations)
 - [Architecture](Architecture)
 - [Building and Testing](Building-and-Testing)
-- [Data Formats](Data-Formats)
 - [Interface](Interface)
 - [Weapon Effects](Weapon-Effects)
 - [Client Portable](Client-Portable)
