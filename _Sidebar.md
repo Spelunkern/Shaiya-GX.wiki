@@ -2,6 +2,16 @@
 
 [Home](Home)
 
+### Game packets
+
+- [Game packets](Game-Packets)
+- [Complete opcode index](Server-Opcodes)
+- [Wire conventions and session phases](Server-Protocol)
+- [Protocol notes](Protocol)
+- [Shared codec appendix](Server-Codecs)
+
+### Guides
+
 - [Chat Controls](Chat-Controls)
 - [Native Typography](Native-Typography)
 - [User Options](User-Options)
@@ -18,6 +28,7 @@
 - [Obelisks](Obelisks)
 - [Movement Speed](Movement-Speed)
 - [Attack Speed](Attack-Speed)
+- [Cape Physics](Cape-Physics)
 - [Combat Stats](Combat-Stats)
 - [Quests and Map](Quests-and-Map)
 - [Stealth and GM Protection](Stealth-and-GM-Protection)
@@ -32,7 +43,6 @@
 - [Architecture](Architecture)
 - [Building and Testing](Building-and-Testing)
 - [Data Formats](Data-Formats)
-- [Protocol](Protocol)
 - [Interface](Interface)
 - [Weapon Effects](Weapon-Effects)
 - [Client Portable](Client-Portable)
@@ -44,24 +54,6 @@
 - [Server Packages](Server-Packages)
 - [Server Storage](Server-Storage)
 - [Server Security](Server-Security)
-- [Server Protocol](Server-Protocol)
-- [Server Opcodes](Server-Opcodes)
-- [Server Codecs](Server-Codecs)
 - [Server Reference Infrastructure](Server-Reference-Infrastructure)
 - [Server Reference Storage](Server-Reference-Storage)
 - [Server Reference World](Server-Reference-World)
-- [Protocol Characters](Protocol-Characters)
-- [Protocol Actions](Protocol-Actions)
-- [Protocol Targets](Protocol-Targets)
-- [Protocol Combat](Protocol-Combat)
-- [Protocol Mobs](Protocol-Mobs)
-- [Protocol Services](Protocol-Services)
-- [Protocol Quests](Protocol-Quests)
-- [Protocol Trade](Protocol-Trade)
-- [Protocol Groups](Protocol-Groups)
-- [Protocol Guilds](Protocol-Guilds)
-- [Protocol Chat](Protocol-Chat)
-- [Protocol Social](Protocol-Social)
-- [Protocol Mall](Protocol-Mall)
-- [Protocol Extensions](Protocol-Extensions)
-- [Protocol Authentication](Protocol-Authentication)

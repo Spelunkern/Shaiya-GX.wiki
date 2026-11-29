@@ -15,7 +15,7 @@ from matching builds; there is no supported mixed-version rolling upgrade.
 - [Every server package and its contract](Server-Packages).
 - [Infrastructure and command APIs](Server-Reference-Infrastructure),
   [SQLite APIs](Server-Reference-Storage), [world APIs](Server-Reference-World).
-- [Wire framing and phases](Server-Protocol), [all 275 opcodes](Server-Opcodes)
+- [Wire framing and phases](Server-Protocol), [all GX opcodes](Server-Opcodes)
   and [complete shared codec appendix](Server-Codecs).
 - [SQLite transactions and recovery](Server-Storage),
   [security and observability](Server-Security), [operator guide](Server-Operations).
