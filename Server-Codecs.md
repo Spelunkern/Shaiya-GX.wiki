@@ -181,6 +181,18 @@ func DecodeBlessingSnapshot(p []byte) (BlessingSnapshot, error) {
 
 </details>
 
+## bots
+
+[internal/proto/bots.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/bots.go#L1)
+
+<details><summary>Types and codecs</summary>
+
+```go
+func IsBotID(id uint32) bool { return id > BotIDBase && id < BotIDBase+0x10000000 }
+```
+
+</details>
+
 ## buffs
 
 [internal/proto/buffs.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/buffs.go#L1)
@@ -2668,6 +2680,20 @@ func DecodeMallClaim(p []byte) (MallClaim, error) {
 		return m, fmt.Errorf("mall: invalid claim location")
 	}
 	return m, nil
+}
+```
+
+```go
+func DecodeGiftClaimRefusal(p []byte) (slot, reason uint8, err error) {
+	if len(p) != 4 || Op(p) != GXGiftClaimRefusal || p[2] >= 240 {
+		return 0, 0, fmt.Errorf("mall: invalid gift claim refusal")
+	}
+	switch p[3] {
+	case GiftClaimInventoryFull, GiftClaimUnavailable:
+		return p[2], p[3], nil
+	default:
+		return 0, 0, fmt.Errorf("mall: unknown gift claim refusal reason %d", p[3])
+	}
 }
 ```
 

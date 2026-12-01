@@ -1632,7 +1632,7 @@ Declarations: [packet.UseItem](https://github.com/Spelunkern/Shaiya-GX/blob/main
 
 **S→C serializers:** [buildUseItemResult (server/internal/world/inventory.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L114)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L744), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L102), [confirmedItems (internal/app/item_cooldowns.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/item_cooldowns.go#L65), [dispatchShortcut (internal/app/revolver.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L479), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L193), [applyInventoryFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L299)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L744), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L102), [confirmedItems (internal/app/item_cooldowns.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/item_cooldowns.go#L65), [dispatchShortcut (internal/app/revolver.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L482), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L193), [applyInventoryFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L299)
 
 ### Wire layouts and validation
 
@@ -2030,9 +2030,9 @@ if op == proto.UseItem {
 
 </details>
 
-<details><summary>dispatchShortcut — internal/app/revolver.go:479</summary>
+<details><summary>dispatchShortcut — internal/app/revolver.go:482</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L479)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L482)
 
 ```go
 if proto.Op(p) == proto.UseItem || proto.Op(p) == proto.ItemBagToBag {
@@ -2772,7 +2772,7 @@ case proto.MobPeriodicDamage, proto.SkillKeep:
 		// selected or not.
 		if effect.PeriodicHit(r.Skill) && a.wv != nil {
 			if d, ok := a.skillDefinition(r.Skill, r.Level); ok {
-				a.startSkillImpact(r.Target, effect.AttributeDamageLibrary, effect.AttributeDamageSequence(d.Attribute))
+				a.startSkillImpact(0, r.Target, effect.AttributeDamageLibrary, effect.AttributeDamageSequence(d.Attribute))
 			}
 		}
 		if target != a.state.SelfID && target != a.state.Target {

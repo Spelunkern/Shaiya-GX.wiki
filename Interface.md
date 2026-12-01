@@ -249,21 +249,22 @@ ranges glow0–2, brightness0–4, details0–2 and distance0–2. Glow uses nat
 neighbor/center weights (0/0,22/17,44/35). Brightness applies the windowed power
 curve and +10 black offset to the completed game frame, including UI, without
 changing desktop gamma. The original byte input divisor is256 (`0x541540`).
-Details uses the original slider and defaults to the rightmost position.
-The middle position allows up to 4 pixels of static-mesh error, thins grass
-beyond 12 units and limits ordinary trees to 135 units. The leftmost position
-allows up to 12 pixels of static-mesh error, hides decorative grass, and
-limits ordinary trees to 55 units. Large landmark trees remain eligible
-within the view range. The middle and leftmost positions cap the view range
-at 260 and 120 units respectively and shorten fog to match. The leftmost
-position also skips water reflections and the local character's dynamic
-shadow. Texture filtering and collision are independent of Details. Moving
+Details uses the original slider and sets the resolution of the 3D scene:
+the rightmost position (default) draws it at the window resolution, the
+middle at 75% and the leftmost at 50%, stretched to the window. Glow runs at
+the reduced size; the interface, text and name plates stay at full
+resolution. View range, vegetation, water and shadows keep their own options.
+Moving
 the slider applies the changes immediately. Cancel restores the saved setting.
 Distance uses
 half/three-quarter/full view and fog ranges; this scaling is an implementation
 adaptation, not a claim that the entire native distance pipeline is recovered.
-Checked Cape/Helmet boxes mean visible; the stored hide flags remain compatible
-with existing settings. Changes preview live, Cancel restores them, Reset restores defaults, and OK
+The Etc. Option area lists two options per row: Own/Other Shadows, Own Cape
+and Other Capes, Own/Other Helmets, Own/Other Skill FX and Own/Other Enchant,
+then Map Effects, Water Surface, Mob Effects, Anti Aliasing and VSync. Own
+covers your character; Other covers other players, and effects without an
+owner such as fireworks or NPC quest markers. Checked Cape/Helmet boxes mean visible; the
+stored hide flags remain compatible with existing settings. Changes preview live, Cancel restores them, Reset restores defaults, and OK
 persists them. Opening Options remains nonmodal.
 
 Guild's side navigation now reaches the original Buddy, Block and Search Party

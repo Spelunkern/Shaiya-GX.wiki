@@ -419,7 +419,7 @@ Declarations: [packet.ItemBagToBag](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** [buildBagToBag (server/internal/world/inventory.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L88)
 
-**Client receive paths:** [questMapInventoryChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L48), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1013), [applyInventoryPacket (internal/game/state_inventory_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_inventory_packets.go#L31), [confirmedCompose (internal/app/compose.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/compose.go#L51), [confirmedEnchant (internal/app/enchant.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/enchant.go#L61), [confirmedGemLink (internal/app/gem_link.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/gem_link.go#L99), [confirmedGemRemove (internal/app/gem_remove.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/gem_remove.go#L81), [dispatchShortcut (internal/app/revolver.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L479), [applyWorldPacket (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L89), [applyWorldPacket (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L93), [applyInventoryFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L321)
+**Client receive paths:** [questMapInventoryChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L48), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1013), [applyInventoryPacket (internal/game/state_inventory_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_inventory_packets.go#L31), [confirmedCompose (internal/app/compose.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/compose.go#L51), [confirmedEnchant (internal/app/enchant.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/enchant.go#L61), [confirmedGemLink (internal/app/gem_link.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/gem_link.go#L99), [confirmedGemRemove (internal/app/gem_remove.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/gem_remove.go#L81), [dispatchShortcut (internal/app/revolver.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L482), [applyWorldPacket (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L89), [applyWorldPacket (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L93), [applyInventoryFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L321)
 
 ### Wire layouts and validation
 
@@ -689,9 +689,9 @@ case proto.ItemBagToBag:
 
 </details>
 
-<details><summary>dispatchShortcut — internal/app/revolver.go:479</summary>
+<details><summary>dispatchShortcut — internal/app/revolver.go:482</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L479)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L482)
 
 ```go
 if proto.Op(p) == proto.UseItem || proto.Op(p) == proto.ItemBagToBag {
@@ -3051,7 +3051,7 @@ Declarations: [packet.UseVehicle](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** [vehicleResult (server/internal/world/vehicle.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/vehicle.go#L108)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L476), [dispatchShortcut (internal/app/revolver.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L464)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L476), [dispatchShortcut (internal/app/revolver.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L467)
 
 ### Wire layouts and validation
 
@@ -3200,9 +3200,9 @@ case proto.UseVehicle:
 
 </details>
 
-<details><summary>dispatchShortcut — internal/app/revolver.go:464</summary>
+<details><summary>dispatchShortcut — internal/app/revolver.go:467</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L464)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L467)
 
 ```go
 if proto.Op(p) == proto.UseVehicle {
