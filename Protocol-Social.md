@@ -6270,7 +6270,7 @@ func duelByte(op packet.Opcode, v uint8) []byte {
 
 <details><summary>DecodeU8 — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L204)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L203)
 
 **Field operations in source order** — `r.U8()`.
 
