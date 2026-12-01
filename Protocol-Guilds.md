@@ -60,7 +60,7 @@ Source notes: Guilds (CUser::PacketGuild and the CGuild senders).
 
 **S→C serializers:** [buildGuildCreateFailed (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L109)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L409), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L409), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ### Wire layouts and validation
 
@@ -121,9 +121,9 @@ case proto.GuildCreateFailed:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -142,11 +142,11 @@ Requests guild disband and starts the disband flow.
 
 Declarations: [packet.GuildDisband](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L158), [proto.GuildDisband](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L145).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L304)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L304)
 
 **S→C serializers:** [guildResult (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L138)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L431), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L431), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ### Wire layouts and validation
 
@@ -180,7 +180,7 @@ func GuildDisbandPacket() []byte { return NewWriter(GuildDisband).Bytes() }
 
 <details><summary>DecodeU8 — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L194)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L204)
 
 **Field operations in source order** — `r.U8()`.
 
@@ -280,9 +280,9 @@ func (s *Session) handleGuild(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:172</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:175</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175)
 
 ```go
 case packet.GuildCreate, packet.GuildCreateAgree, packet.GuildDisband, packet.GuildDisbandAgree,
@@ -321,9 +321,9 @@ case proto.GuildDisband:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -342,11 +342,11 @@ Answers a guild disband prompt and reports its state.
 
 Declarations: [packet.GuildDisbandAgree](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L159), [proto.GuildDisbandAgree](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L146).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L306)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L306)
 
 **S→C serializers:** [guildID32 (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L151)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L438), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L438), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ### Wire layouts and validation
 
@@ -390,7 +390,7 @@ func GuildDisbandAnswerPacket(accept bool) []byte {
 
 <details><summary>DecodeU32 — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L197)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L207)
 
 **Field operations in source order** — `r.U32()`.
 
@@ -490,9 +490,9 @@ func (s *Session) handleGuild(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:172</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:175</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175)
 
 ```go
 case packet.GuildCreate, packet.GuildCreateAgree, packet.GuildDisband, packet.GuildDisbandAgree,
@@ -533,9 +533,9 @@ case proto.GuildDisbandAgree:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -554,11 +554,11 @@ Submits a guild application and reports its outcome.
 
 Declarations: [packet.GuildApply](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L160), [proto.GuildApply](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L147).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L310)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L310)
 
 **S→C serializers:** [guildResult (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L138)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L319), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L242)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L319), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L247)
 
 ### Wire layouts and validation
 
@@ -582,7 +582,7 @@ func guildResult(op packet.Opcode, result uint8) []byte {
 
 <details><summary>idPacket — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L48)
 
 **Field operations in source order** — `w.U32(id)`.
 
@@ -598,7 +598,7 @@ func idPacket(op Opcode, id uint32) []byte {
 
 <details><summary>DecodeU8 — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L194)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L204)
 
 **Field operations in source order** — `r.U8()`.
 
@@ -698,9 +698,9 @@ func (s *Session) handleGuild(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:172</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:175</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175)
 
 ```go
 case packet.GuildCreate, packet.GuildCreateAgree, packet.GuildDisband, packet.GuildDisbandAgree,
@@ -742,9 +742,9 @@ case proto.GuildApply:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -755,9 +755,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:242</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:247</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L242)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L247)
 
 ```go
 case proto.GuildApply:
@@ -780,11 +780,11 @@ Accepts or denies a guild application and delivers the join result.
 
 Declarations: [packet.GuildJoinResult](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L161), [proto.GuildJoinResult](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L148).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L315)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L315)
 
 **S→C serializers:** [buildGuildJoined (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L129)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L369), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L250)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L369), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L255)
 
 ### Wire layouts and validation
 
@@ -945,9 +945,9 @@ func (s *Session) handleGuild(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:172</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:175</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175)
 
 ```go
 case packet.GuildCreate, packet.GuildCreateAgree, packet.GuildDisband, packet.GuildDisbandAgree,
@@ -1000,9 +1000,9 @@ case proto.GuildJoinResult:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -1013,9 +1013,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:238</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:243</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ```go
 case proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildLeave, proto.GuildExpel:
@@ -1024,9 +1024,9 @@ case proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, prot
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:250</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:255</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L250)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L255)
 
 ```go
 case proto.GuildJoinResult:
@@ -1048,11 +1048,11 @@ Processes leaving a guild and updates membership.
 
 Declarations: [packet.GuildLeave](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L162), [proto.GuildLeave](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L149).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L320)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L320)
 
 **S→C serializers:** [guildResult (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L138)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L416), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L416), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ### Wire layouts and validation
 
@@ -1086,7 +1086,7 @@ func GuildLeavePacket() []byte   { return NewWriter(GuildLeave).Bytes() }
 
 <details><summary>DecodeU8 — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L194)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L204)
 
 **Field operations in source order** — `r.U8()`.
 
@@ -1186,9 +1186,9 @@ func (s *Session) handleGuild(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:172</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:175</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175)
 
 ```go
 case packet.GuildCreate, packet.GuildCreateAgree, packet.GuildDisband, packet.GuildDisbandAgree,
@@ -1235,9 +1235,9 @@ case proto.GuildLeave:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -1248,9 +1248,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:238</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:243</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ```go
 case proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildLeave, proto.GuildExpel:
@@ -1267,11 +1267,11 @@ Processes a guild member expulsion and updates membership.
 
 Declarations: [packet.GuildExpel](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L163), [proto.GuildExpel](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L150).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L322)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L322)
 
 **S→C serializers:** [guildResultID (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L144)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L445), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L445), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ### Wire layouts and validation
 
@@ -1296,7 +1296,7 @@ func guildResultID(op packet.Opcode, result uint8, id uint32) []byte {
 
 <details><summary>idPacket — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L48)
 
 **Field operations in source order** — `w.U32(id)`.
 
@@ -1423,9 +1423,9 @@ func (s *Session) handleGuild(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:172</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:175</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175)
 
 ```go
 case packet.GuildCreate, packet.GuildCreateAgree, packet.GuildDisband, packet.GuildDisbandAgree,
@@ -1473,9 +1473,9 @@ case proto.GuildExpel:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -1486,9 +1486,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:238</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:243</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ```go
 case proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildLeave, proto.GuildExpel:
@@ -1505,11 +1505,11 @@ Requests or reports a guild member's rank or status change.
 
 Declarations: [packet.GuildStatus](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L164), [proto.GuildStatus](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L151).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L327)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L327)
 
 **S→C serializers:** [guildStatus (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L7)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L326), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L326), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ### Wire layouts and validation
 
@@ -1673,9 +1673,9 @@ func (s *Session) handleGuild(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:172</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:175</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175)
 
 ```go
 case packet.GuildCreate, packet.GuildCreateAgree, packet.GuildDisband, packet.GuildDisbandAgree,
@@ -1753,9 +1753,9 @@ case proto.GuildStatus:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -1766,9 +1766,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:238</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:243</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ```go
 case proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildLeave, proto.GuildExpel:
@@ -1789,7 +1789,7 @@ Declarations: [packet.GuildListBegin](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** [guildListPackets (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L171)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L227), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L236)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L227), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L241)
 
 ### Wire layouts and validation
 
@@ -1846,9 +1846,9 @@ case proto.GuildListBegin:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -1859,9 +1859,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:236</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:241</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L236)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L241)
 
 ```go
 case proto.GuildListBegin, proto.GuildList, proto.GuildListEnd, proto.GuildNew, proto.GuildDisbanded:
@@ -1882,7 +1882,7 @@ Declarations: [packet.GuildListEnd](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** [guildListPackets (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L171)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L230), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L236)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L230), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L241)
 
 ### Wire layouts and validation
 
@@ -1938,9 +1938,9 @@ case proto.GuildListEnd:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -1951,9 +1951,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:236</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:241</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L236)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L241)
 
 ```go
 case proto.GuildListBegin, proto.GuildList, proto.GuildListEnd, proto.GuildNew, proto.GuildDisbanded:
@@ -1974,7 +1974,7 @@ Declarations: [packet.GuildDisbanded](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** [guildID32 (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L151)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L258), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L236)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L258), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L241)
 
 ### Wire layouts and validation
 
@@ -1998,7 +1998,7 @@ func guildID32(op packet.Opcode, id uint32) []byte {
 
 <details><summary>DecodeU32 — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L197)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L207)
 
 **Field operations in source order** — `r.U32()`.
 
@@ -2026,9 +2026,9 @@ case proto.GuildDisbanded:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -2039,9 +2039,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:236</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:241</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L236)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L241)
 
 ```go
 case proto.GuildListBegin, proto.GuildList, proto.GuildListEnd, proto.GuildNew, proto.GuildDisbanded:
@@ -2062,7 +2062,7 @@ Declarations: [packet.GuildOnlineList](https://github.com/Spelunkern/Shaiya-GX/b
 
 **S→C serializers:** [memberListPackets (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L24)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L265), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L265), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ### Wire layouts and validation
 
@@ -2188,9 +2188,9 @@ case proto.GuildOnlineList, proto.GuildOfflineList:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -2201,9 +2201,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:238</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:243</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ```go
 case proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildLeave, proto.GuildExpel:
@@ -2224,7 +2224,7 @@ Declarations: [packet.GuildOfflineList](https://github.com/Spelunkern/Shaiya-GX/
 
 **S→C serializers:** [memberListPackets (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L24)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L265), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L265), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ### Wire layouts and validation
 
@@ -2350,9 +2350,9 @@ case proto.GuildOnlineList, proto.GuildOfflineList:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -2363,9 +2363,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:238</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:243</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ```go
 case proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildLeave, proto.GuildExpel:
@@ -2386,7 +2386,7 @@ Declarations: [packet.GuildMemberAdded](https://github.com/Spelunkern/Shaiya-GX/
 
 **S→C serializers:** [buildGuildMemberAdded (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L159)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L280), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L280), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ### Wire layouts and validation
 
@@ -2465,9 +2465,9 @@ case proto.GuildMemberAdded:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -2478,9 +2478,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:238</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:243</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ```go
 case proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildLeave, proto.GuildExpel:
@@ -2501,7 +2501,7 @@ Declarations: [packet.GuildApplicantList](https://github.com/Spelunkern/Shaiya-G
 
 **S→C serializers:** [applicantListPackets (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L65)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L293), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L293), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ### Wire layouts and validation
 
@@ -2596,9 +2596,9 @@ case proto.GuildApplicantList:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -2609,9 +2609,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:238</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:243</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ```go
 case proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildLeave, proto.GuildExpel:
@@ -2632,7 +2632,7 @@ Declarations: [packet.GuildApplicant](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** [guildApply (server/internal/world/guild_membership.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_membership.go#L8)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L304), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L304), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ### Wire layouts and validation
 
@@ -2716,9 +2716,9 @@ case proto.GuildApplicant:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -2729,9 +2729,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:238</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:243</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ```go
 case proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildLeave, proto.GuildExpel:
@@ -2752,7 +2752,7 @@ Declarations: [packet.GuildApplicantRemoved](https://github.com/Spelunkern/Shaiy
 
 **S→C serializers:** [guildID32 (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L151)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L313), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L313), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ### Wire layouts and validation
 
@@ -2776,7 +2776,7 @@ func guildID32(op packet.Opcode, id uint32) []byte {
 
 <details><summary>DecodeU32 — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L197)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L207)
 
 **Field operations in source order** — `r.U32()`.
 
@@ -2803,9 +2803,9 @@ case proto.GuildApplicantRemoved:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -2816,9 +2816,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:238</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:243</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ```go
 case proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildLeave, proto.GuildExpel:
@@ -2835,11 +2835,11 @@ Requests or broadcasts a guild remark change.
 
 Declarations: [packet.GuildRemark](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L174), [proto.GuildRemark](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L161).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L332)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L332)
 
 **S→C serializers:** [guildRemark (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L482)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L156), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L261)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L156), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L266)
 
 ### Wire layouts and validation
 
@@ -3021,9 +3021,9 @@ func (s *Session) handleGuild(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:172</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:175</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175)
 
 ```go
 case packet.GuildCreate, packet.GuildCreateAgree, packet.GuildDisband, packet.GuildDisbandAgree,
@@ -3069,9 +3069,9 @@ case proto.GuildRemark:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -3082,9 +3082,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:261</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:266</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L261)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L266)
 
 ```go
 if op == proto.GuildRemark {
@@ -3108,11 +3108,11 @@ Requests creation of a guild and opens its agreement flow.
 
 Declarations: [packet.GuildCreate](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L182), [proto.GuildCreate](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L169).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L298)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L298)
 
 **S→C serializers:** [buildGuildCreateResult (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L119)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L387), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L387), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ### Wire layouts and validation
 
@@ -3271,9 +3271,9 @@ func (s *Session) handleGuild(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:172</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:175</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175)
 
 ```go
 case packet.GuildCreate, packet.GuildCreateAgree, packet.GuildDisband, packet.GuildDisbandAgree,
@@ -3320,9 +3320,9 @@ case proto.GuildCreate:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -3333,9 +3333,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:238</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:243</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L238)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L243)
 
 ```go
 case proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildLeave, proto.GuildExpel:
@@ -3352,11 +3352,11 @@ Answers the guild creation agreement and reports the outcome.
 
 Declarations: [packet.GuildCreateAgree](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L183), [proto.GuildCreateAgree](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L170).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L300)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L300)
 
 **S→C serializers:** [guildCreateRequest (server/internal/world/guild_creation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_creation.go#L11)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L402), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L402), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ### Wire layouts and validation
 
@@ -3575,9 +3575,9 @@ func (s *Session) handleGuild(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:172</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:175</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175)
 
 ```go
 case packet.GuildCreate, packet.GuildCreateAgree, packet.GuildDisband, packet.GuildDisbandAgree,
@@ -3618,9 +3618,9 @@ case proto.GuildCreateAgree:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -3639,11 +3639,11 @@ Requests or reports the guild's Etin balance or donation state.
 
 Declarations: [packet.GuildEtin](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L184), [proto.GuildEtin](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L171).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L334)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L334)
 
 **S→C serializers:** [guildID32 (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L151)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L86), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L86), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ### Wire layouts and validation
 
@@ -3677,7 +3677,7 @@ func GuildEtinPacket() []byte { return NewWriter(GuildEtin).Bytes() }
 
 <details><summary>DecodeU32 — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L197)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L207)
 
 **Field operations in source order** — `r.U32()`.
 
@@ -3777,9 +3777,9 @@ func (s *Session) handleGuild(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:172</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:175</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175)
 
 ```go
 case packet.GuildCreate, packet.GuildCreateAgree, packet.GuildDisband, packet.GuildDisbandAgree,
@@ -3823,9 +3823,9 @@ case proto.GuildEtin:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -3848,7 +3848,7 @@ Declarations: [packet.GuildNpcList](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** [npcListPacket (server/internal/world/guildhouse.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildhouse.go#L287)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L100), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L100), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ### Wire layouts and validation
 
@@ -3940,9 +3940,9 @@ case proto.GuildNpcList:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -3961,11 +3961,11 @@ Requests a guild NPC upgrade and reports the result.
 
 Declarations: [packet.GuildNpcUpgrade](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L186), [proto.GuildNpcUpgrade](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L173).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L342)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L342)
 
 **S→C serializers:** [buildGuildNpcResult (server/internal/world/guildhouse.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildhouse.go#L308)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L113), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L113), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ### Wire layouts and validation
 
@@ -4129,9 +4129,9 @@ func (s *Session) handleGuild(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:172</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:175</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175)
 
 ```go
 case packet.GuildCreate, packet.GuildCreateAgree, packet.GuildDisband, packet.GuildDisbandAgree,
@@ -4183,9 +4183,9 @@ case proto.GuildNpcUpgrade:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -4208,7 +4208,7 @@ Declarations: [packet.GuildRankingNotice](https://github.com/Spelunkern/Shaiya-G
 
 **S→C serializers:** [TickGuildRanking (server/internal/world/grb.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/grb.go#L270)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L170), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [confirmedGuildRanking (internal/app/guild_ranking.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_ranking.go#L16)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L170), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [confirmedGuildRanking (internal/app/guild_ranking.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_ranking.go#L16)
 
 ### Wire layouts and validation
 
@@ -4309,9 +4309,9 @@ case proto.GuildRankingNotice:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -4361,7 +4361,7 @@ Declarations: [packet.GuildRankingPoints](https://github.com/Spelunkern/Shaiya-G
 
 **S→C serializers:** [grbKill (server/internal/world/grb.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/grb.go#L228)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L176), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L176), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ### Wire layouts and validation
 
@@ -4460,9 +4460,9 @@ case proto.GuildRankingPoints:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -4485,7 +4485,7 @@ Declarations: [packet.GuildBankResult](https://github.com/Spelunkern/Shaiya-GX/b
 
 **S→C serializers:** [buildGuildBankResult (server/internal/world/guildbank.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildbank.go#L94)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L220), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyWorldPacket (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L221)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L220), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyWorldPacket (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L226)
 
 ### Wire layouts and validation
 
@@ -4546,9 +4546,9 @@ case proto.GuildBankResult:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -4559,9 +4559,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyWorldPacket — internal/app/world_packets.go:221</summary>
+<details><summary>applyWorldPacket — internal/app/world_packets.go:226</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L221)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L226)
 
 ```go
 if ev.Op == proto.GuildBankResult && a.bank.guildPending {
@@ -4584,7 +4584,7 @@ Declarations: [packet.GuildBankList](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** [bankListPackets (server/internal/world/guildbank.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildbank.go#L41)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L196), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L196), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ### Wire layouts and validation
 
@@ -4683,9 +4683,9 @@ case proto.GuildBankList:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -4708,7 +4708,7 @@ Declarations: [packet.GuildList](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [guildListPackets (server/internal/world/guild_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_packets.go#L171)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L232), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L236)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L232), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L241)
 
 ### Wire layouts and validation
 
@@ -4808,9 +4808,9 @@ case proto.GuildList:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -4821,9 +4821,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:236</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:241</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L236)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L241)
 
 ```go
 case proto.GuildListBegin, proto.GuildList, proto.GuildListEnd, proto.GuildNew, proto.GuildDisbanded:
@@ -4844,7 +4844,7 @@ Declarations: [packet.GuildNew](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **S→C serializers:** [complete (server/internal/world/guild_creation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild_creation.go#L130)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L246), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L236)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L246), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [applyGuildFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L241)
 
 ### Wire layouts and validation
 
@@ -4976,9 +4976,9 @@ case proto.GuildNew:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -4989,9 +4989,9 @@ case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, 
 
 </details>
 
-<details><summary>applyGuildFeedback — internal/app/world_packets.go:236</summary>
+<details><summary>applyGuildFeedback — internal/app/world_packets.go:241</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L236)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L241)
 
 ```go
 case proto.GuildListBegin, proto.GuildList, proto.GuildListEnd, proto.GuildNew, proto.GuildDisbanded:
@@ -5012,7 +5012,7 @@ Declarations: [packet.GuildBankPlaced](https://github.com/Spelunkern/Shaiya-GX/b
 
 **S→C serializers:** [buildGuildBankSlot (server/internal/world/guildbank.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildbank.go#L75)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L207), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L207), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ### Wire layouts and validation
 
@@ -5117,9 +5117,9 @@ case proto.GuildBankPlaced, proto.GuildBankTaken:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -5142,7 +5142,7 @@ Declarations: [packet.GuildBankTaken](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** [buildGuildBankSlot (server/internal/world/guildbank.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildbank.go#L75)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L207), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L207), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ### Wire layouts and validation
 
@@ -5247,9 +5247,9 @@ case proto.GuildBankPlaced, proto.GuildBankTaken:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -5272,7 +5272,7 @@ Declarations: [packet.GuildHouseKeepEtin](https://github.com/Spelunkern/Shaiya-G
 
 **S→C serializers:** [houseStatusPacket (server/internal/world/guildhouse.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildhouse.go#L634)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L126), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L126), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ### Wire layouts and validation
 
@@ -5312,7 +5312,7 @@ func (g *guild) houseStatusPacket() []byte {
 
 <details><summary>DecodeU32 — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L197)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L207)
 
 **Field operations in source order** — `r.U32()`.
 
@@ -5344,9 +5344,9 @@ case proto.GuildHouseKeepEtin:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -5365,11 +5365,11 @@ Requests purchase of a guild house and reports the result.
 
 Declarations: [packet.GuildHouseBuy](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L188), [proto.GuildHouseBuy](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L175).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L351)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L351)
 
 **S→C serializers:** [buildGuildHouseBuy (server/internal/world/guildhouse.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildhouse.go#L423)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L137), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L137), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ### Wire layouts and validation
 
@@ -5517,9 +5517,9 @@ func (s *Session) handleGuild(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:172</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:175</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175)
 
 ```go
 case packet.GuildCreate, packet.GuildCreateAgree, packet.GuildDisband, packet.GuildDisbandAgree,
@@ -5569,9 +5569,9 @@ case proto.GuildHouseBuy:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -5590,11 +5590,11 @@ Requests a guild donation and reports the donation result.
 
 Declarations: [packet.GuildDonate](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L189), [proto.GuildDonate](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L176).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L362)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175), [handleGuild (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L362)
 
 **S→C serializers:** [guildDonate (server/internal/world/guildhouse.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildhouse.go#L488)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L146), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L146), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ### Wire layouts and validation
 
@@ -5775,9 +5775,9 @@ func (s *Session) handleGuild(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:172</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:175</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L172)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L175)
 
 ```go
 case packet.GuildCreate, packet.GuildCreateAgree, packet.GuildDisband, packet.GuildDisbandAgree,
@@ -5823,9 +5823,9 @@ case proto.GuildDonate:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:
@@ -5848,7 +5848,7 @@ Declarations: [packet.GuildRankingList](https://github.com/Spelunkern/Shaiya-GX/
 
 **S→C serializers:** [updateGuildRanking (server/internal/world/grb.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/grb.go#L348)
 
-**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L182), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635), [confirmedGuildRanking (internal/app/guild_ranking.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_ranking.go#L34)
+**Client receive paths:** [applyGuild (internal/game/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild.go#L182), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636), [confirmedGuildRanking (internal/app/guild_ranking.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_ranking.go#L34)
 
 ### Wire layouts and validation
 
@@ -6005,9 +6005,9 @@ case proto.GuildRankingList:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:635</summary>
+<details><summary>Apply — internal/game/state.go:636</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L635)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L636)
 
 ```go
 case proto.GuildListBegin, proto.GuildListEnd, proto.GuildList, proto.GuildNew, proto.GuildDisbanded, proto.GuildOnlineList, proto.GuildOfflineList, proto.GuildMemberAdded, proto.GuildApplicantList, proto.GuildApplicant, proto.GuildApplicantRemoved, proto.GuildApply, proto.GuildStatus, proto.GuildJoinResult, proto.GuildCreate, proto.GuildCreateAgree, proto.GuildCreateFailed, proto.GuildLeave, proto.GuildDisband, proto.GuildDisbandAgree, proto.GuildExpel, proto.GuildBankList, proto.GuildBankPlaced, proto.GuildBankTaken, proto.GuildBankResult, proto.GuildRankingNotice, proto.GuildRankingPoints, proto.GuildRankingList, proto.GuildEtin, proto.GuildRemark, proto.GuildNpcList, proto.GuildNpcUpgrade, proto.GuildHouseBuy, proto.GuildHouseKeepEtin, proto.GuildDonate, proto.GXGuildHouseServices:

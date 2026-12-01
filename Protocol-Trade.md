@@ -43,11 +43,11 @@ Requests player trade and forwards the invitation to the recipient.
 
 Declarations: [packet.ExchangeRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L228), [proto.ExchangeRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L215).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L181)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L184)
 
 **S→C serializers:** [handleTradeRequest (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L157)
 
-**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L37), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647)
+**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L37), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648)
 
 ### Wire layouts and validation
 
@@ -122,9 +122,9 @@ func DecodeExchangeID(p []byte) (uint32, error) { r := NewReader(p); id := r.U32
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:181</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:184</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L181)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L184)
 
 ```go
 case packet.ExchangeRequest:
@@ -152,9 +152,9 @@ case proto.ExchangeRequest:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:647</summary>
+<details><summary>Apply — internal/game/state.go:648</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648)
 
 ```go
 case proto.ExchangeRequest, proto.ExchangeAnswer, proto.ExchangeStart, proto.ExchangeEnd, proto.ExchangeReady, proto.ExchangeAdd, proto.ExchangeAddDest, proto.ExchangeAddMoney, proto.ExchangeConfirm:
@@ -173,11 +173,11 @@ Answers the trade invitation and reports the decision.
 
 Declarations: [packet.ExchangeAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L229), [proto.ExchangeAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L216).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L186)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L189)
 
 **S→C serializers:** [tradePacket (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L76)
 
-**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L44), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647)
+**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L44), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648)
 
 ### Wire layouts and validation
 
@@ -233,9 +233,9 @@ func DecodeExchangeByte(p []byte) (uint8, error) { r := NewReader(p); v := r.U8(
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:186</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:189</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L186)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L189)
 
 ```go
 case packet.ExchangeAnswer:
@@ -262,9 +262,9 @@ case proto.ExchangeAnswer:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:647</summary>
+<details><summary>Apply — internal/game/state.go:648</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648)
 
 ```go
 case proto.ExchangeRequest, proto.ExchangeAnswer, proto.ExchangeStart, proto.ExchangeEnd, proto.ExchangeReady, proto.ExchangeAdd, proto.ExchangeAddDest, proto.ExchangeAddMoney, proto.ExchangeConfirm:
@@ -287,7 +287,7 @@ Declarations: [packet.ExchangeStart](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** [buildTradeStart (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L136)
 
-**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L51), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647), [confirmedExchange (internal/app/exchange_edit.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/exchange_edit.go#L27)
+**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L51), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648), [confirmedExchange (internal/app/exchange_edit.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/exchange_edit.go#L27)
 
 ### Wire layouts and validation
 
@@ -348,9 +348,9 @@ case proto.ExchangeStart:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:647</summary>
+<details><summary>Apply — internal/game/state.go:648</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648)
 
 ```go
 case proto.ExchangeRequest, proto.ExchangeAnswer, proto.ExchangeStart, proto.ExchangeEnd, proto.ExchangeReady, proto.ExchangeAdd, proto.ExchangeAddDest, proto.ExchangeAddMoney, proto.ExchangeConfirm:
@@ -389,7 +389,7 @@ Declarations: [packet.ExchangeEnd](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [tradePacket (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L76)
 
-**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L61), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647), [confirmedExchange (internal/app/exchange_edit.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/exchange_edit.go#L34)
+**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L61), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648), [confirmedExchange (internal/app/exchange_edit.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/exchange_edit.go#L34)
 
 ### Wire layouts and validation
 
@@ -447,9 +447,9 @@ case proto.ExchangeEnd:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:647</summary>
+<details><summary>Apply — internal/game/state.go:648</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648)
 
 ```go
 case proto.ExchangeRequest, proto.ExchangeAnswer, proto.ExchangeStart, proto.ExchangeEnd, proto.ExchangeReady, proto.ExchangeAdd, proto.ExchangeAddDest, proto.ExchangeAddMoney, proto.ExchangeConfirm:
@@ -482,11 +482,11 @@ Updates readiness in the exchange window.
 
 Declarations: [packet.ExchangeReady](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L232), [proto.ExchangeReady](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L219).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L190)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L193)
 
 **S→C serializers:** [tradePacket (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L76)
 
-**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L74), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647), [confirmedExchange (internal/app/exchange_edit.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/exchange_edit.go#L23)
+**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L74), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648), [confirmedExchange (internal/app/exchange_edit.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/exchange_edit.go#L23)
 
 ### Wire layouts and validation
 
@@ -563,9 +563,9 @@ func Op(payload []byte) Opcode {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:190</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:193</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L190)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L193)
 
 ```go
 case packet.ExchangeReady:
@@ -608,9 +608,9 @@ case proto.ExchangeReady, proto.ExchangeConfirm:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:647</summary>
+<details><summary>Apply — internal/game/state.go:648</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648)
 
 ```go
 case proto.ExchangeRequest, proto.ExchangeAnswer, proto.ExchangeStart, proto.ExchangeEnd, proto.ExchangeReady, proto.ExchangeAdd, proto.ExchangeAddDest, proto.ExchangeAddMoney, proto.ExchangeConfirm:
@@ -642,11 +642,11 @@ Offers an inventory item for exchange and acknowledges the local offer.
 
 Declarations: [packet.ExchangeAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L233), [proto.ExchangeAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L220).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L194)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L197)
 
 **S→C serializers:** [handleTradeAdd (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L261)
 
-**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L110), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647), [confirmedExchange (internal/app/exchange_edit.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/exchange_edit.go#L39)
+**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L110), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648), [confirmedExchange (internal/app/exchange_edit.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/exchange_edit.go#L39)
 
 ### Wire layouts and validation
 
@@ -748,9 +748,9 @@ type ExchangeOwnItem struct {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:194</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:197</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L194)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L197)
 
 ```go
 case packet.ExchangeAdd:
@@ -784,9 +784,9 @@ case proto.ExchangeAdd:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:647</summary>
+<details><summary>Apply — internal/game/state.go:648</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648)
 
 ```go
 case proto.ExchangeRequest, proto.ExchangeAnswer, proto.ExchangeStart, proto.ExchangeEnd, proto.ExchangeReady, proto.ExchangeAdd, proto.ExchangeAddDest, proto.ExchangeAddMoney, proto.ExchangeConfirm:
@@ -818,7 +818,7 @@ Requests removal of an item from the exchange offer.
 
 Declarations: [packet.ExchangeRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L234), [proto.ExchangeRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L221).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L202)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L205)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -846,9 +846,9 @@ func ExchangeRemovePacket(slot uint8) []byte {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:202</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:205</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L202)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L205)
 
 ```go
 case packet.ExchangeRemove:
@@ -867,11 +867,11 @@ Changes the amount of money offered in an exchange and reports the change.
 
 Declarations: [packet.ExchangeAddMoney](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L235), [proto.ExchangeAddMoney](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L222).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L206)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L209)
 
 **S→C serializers:** [buildTradeMoney (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L315)
 
-**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L97), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647), [confirmedExchange (internal/app/exchange_edit.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/exchange_edit.go#L47)
+**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L97), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648), [confirmedExchange (internal/app/exchange_edit.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/exchange_edit.go#L47)
 
 ### Wire layouts and validation
 
@@ -935,9 +935,9 @@ type ExchangeMoneyUpdate struct {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:206</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:209</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L206)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L209)
 
 ```go
 case packet.ExchangeAddMoney:
@@ -971,9 +971,9 @@ case proto.ExchangeAddMoney:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:647</summary>
+<details><summary>Apply — internal/game/state.go:648</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648)
 
 ```go
 case proto.ExchangeRequest, proto.ExchangeAnswer, proto.ExchangeStart, proto.ExchangeEnd, proto.ExchangeReady, proto.ExchangeAdd, proto.ExchangeAddDest, proto.ExchangeAddMoney, proto.ExchangeConfirm:
@@ -1009,7 +1009,7 @@ Declarations: [packet.ExchangeAddDest](https://github.com/Spelunkern/Shaiya-GX/b
 
 **S→C serializers:** [buildTradeAddDest (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L232)
 
-**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L120), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647), [confirmedExchange (internal/app/exchange_edit.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/exchange_edit.go#L43)
+**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L120), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648), [confirmedExchange (internal/app/exchange_edit.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/exchange_edit.go#L43)
 
 ### Wire layouts and validation
 
@@ -1093,9 +1093,9 @@ case proto.ExchangeAddDest:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:647</summary>
+<details><summary>Apply — internal/game/state.go:648</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648)
 
 ```go
 case proto.ExchangeRequest, proto.ExchangeAnswer, proto.ExchangeStart, proto.ExchangeEnd, proto.ExchangeReady, proto.ExchangeAdd, proto.ExchangeAddDest, proto.ExchangeAddMoney, proto.ExchangeConfirm:
@@ -1127,11 +1127,11 @@ Confirms the current exchange terms. The server finalizes the exchange when the 
 
 Declarations: [packet.ExchangeConfirm](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L237), [proto.ExchangeConfirm](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L224).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L211)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L214)
 
 **S→C serializers:** [tradePacket (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L76)
 
-**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L74), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647)
+**Client receive paths:** [applyExchange (internal/game/exchange.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/exchange.go#L74), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648)
 
 ### Wire layouts and validation
 
@@ -1212,9 +1212,9 @@ func Op(payload []byte) Opcode {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:211</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:214</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L211)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L214)
 
 ```go
 case packet.ExchangeConfirm:
@@ -1257,9 +1257,9 @@ case proto.ExchangeReady, proto.ExchangeConfirm:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:647</summary>
+<details><summary>Apply — internal/game/state.go:648</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L647)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L648)
 
 ```go
 case proto.ExchangeRequest, proto.ExchangeAnswer, proto.ExchangeStart, proto.ExchangeEnd, proto.ExchangeReady, proto.ExchangeAdd, proto.ExchangeAddDest, proto.ExchangeAddMoney, proto.ExchangeConfirm:
@@ -1280,11 +1280,11 @@ Declarations: [proto.MyShopBegin](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 Source notes: Personal markets (setup market): the request and reply opcodes of CUser::PacketMyShop (0x2301-0x230e) and the bubble broadcast 0x0523. setup; the reply carries a result
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L203)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L203)
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L39), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L101)
+**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L39), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L101)
 
 ### Wire layouts and validation
 
@@ -1449,9 +1449,9 @@ func (s *Session) handleMyShop(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:177</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:180</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180)
 
 ```go
 case opMyShopBegin, opMyShopCancel, opMyShopOpen, opMyShopStop, opMyShopAdd, opMyShopRemove, opMyShopPrice, opMyShopEnter, opMyShopLeave, opMyShopBuy:
@@ -1504,9 +1504,9 @@ case proto.MyShopBegin:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:639</summary>
+<details><summary>Apply — internal/game/state.go:640</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640)
 
 ```go
 case proto.MyShopBegin, proto.MyShopCancel, proto.MyShopOpen, proto.MyShopStop, proto.MyShopAdd, proto.MyShopRemove, proto.MyShopPrice, proto.MyShopSold, proto.MyShopEnter, proto.MyShopList, proto.MyShopStock, proto.MyShopBuy, proto.MyShopClosed, proto.MyShopLeave, proto.ShopBubble:
@@ -1553,11 +1553,11 @@ Declarations: [proto.MyShopCancel](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 Source notes: Personal markets (setup market): the request and reply opcodes of CUser::PacketMyShop (0x2301-0x230e) and the bubble broadcast 0x0523. cancel; also the notice that the market ended
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L219)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L219)
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L49), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L123)
+**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L49), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L123)
 
 ### Wire layouts and validation
 
@@ -1717,9 +1717,9 @@ func (s *Session) handleMyShop(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:177</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:180</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180)
 
 ```go
 case opMyShopBegin, opMyShopCancel, opMyShopOpen, opMyShopStop, opMyShopAdd, opMyShopRemove, opMyShopPrice, opMyShopEnter, opMyShopLeave, opMyShopBuy:
@@ -1750,9 +1750,9 @@ case proto.MyShopCancel:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:639</summary>
+<details><summary>Apply — internal/game/state.go:640</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640)
 
 ```go
 case proto.MyShopBegin, proto.MyShopCancel, proto.MyShopOpen, proto.MyShopStop, proto.MyShopAdd, proto.MyShopRemove, proto.MyShopPrice, proto.MyShopSold, proto.MyShopEnter, proto.MyShopList, proto.MyShopStock, proto.MyShopBuy, proto.MyShopClosed, proto.MyShopLeave, proto.ShopBubble:
@@ -1785,11 +1785,11 @@ Declarations: [proto.MyShopOpen](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 Source notes: Personal markets (setup market): the request and reply opcodes of CUser::PacketMyShop (0x2301-0x230e) and the bubble broadcast 0x0523. sell, with the market message
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L221)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L221)
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L51), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L118)
+**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L51), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L118)
 
 ### Wire layouts and validation
 
@@ -1923,9 +1923,9 @@ func (s *Session) handleMyShop(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:177</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:180</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180)
 
 ```go
 case opMyShopBegin, opMyShopCancel, opMyShopOpen, opMyShopStop, opMyShopAdd, opMyShopRemove, opMyShopPrice, opMyShopEnter, opMyShopLeave, opMyShopBuy:
@@ -1958,9 +1958,9 @@ case proto.MyShopOpen:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:639</summary>
+<details><summary>Apply — internal/game/state.go:640</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640)
 
 ```go
 case proto.MyShopBegin, proto.MyShopCancel, proto.MyShopOpen, proto.MyShopStop, proto.MyShopAdd, proto.MyShopRemove, proto.MyShopPrice, proto.MyShopSold, proto.MyShopEnter, proto.MyShopList, proto.MyShopStock, proto.MyShopBuy, proto.MyShopClosed, proto.MyShopLeave, proto.ShopBubble:
@@ -1993,11 +1993,11 @@ Declarations: [proto.MyShopStop](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 Source notes: Personal markets (setup market): the request and reply opcodes of CUser::PacketMyShop (0x2301-0x230e) and the bubble broadcast 0x0523.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L223)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L223)
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L55), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L121)
+**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L55), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L121)
 
 ### Wire layouts and validation
 
@@ -2157,9 +2157,9 @@ func (s *Session) handleMyShop(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:177</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:180</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180)
 
 ```go
 case opMyShopBegin, opMyShopCancel, opMyShopOpen, opMyShopStop, opMyShopAdd, opMyShopRemove, opMyShopPrice, opMyShopEnter, opMyShopLeave, opMyShopBuy:
@@ -2196,9 +2196,9 @@ case proto.MyShopStop:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:639</summary>
+<details><summary>Apply — internal/game/state.go:640</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640)
 
 ```go
 case proto.MyShopBegin, proto.MyShopCancel, proto.MyShopOpen, proto.MyShopStop, proto.MyShopAdd, proto.MyShopRemove, proto.MyShopPrice, proto.MyShopSold, proto.MyShopEnter, proto.MyShopList, proto.MyShopStock, proto.MyShopBuy, proto.MyShopClosed, proto.MyShopLeave, proto.ShopBubble:
@@ -2230,11 +2230,11 @@ Declarations: [proto.MyShopAdd](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 Source notes: Personal markets (setup market): the request and reply opcodes of CUser::PacketMyShop (0x2301-0x230e) and the bubble broadcast 0x0523.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L229)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L229)
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L59), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639), [updatePersonalMarketModal (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L352), [drawPersonalMarketModal (internal/app/personal_market_draw.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market_draw.go#L83)
+**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L59), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640), [updatePersonalMarketModal (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L352), [drawPersonalMarketModal (internal/app/personal_market_draw.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market_draw.go#L83)
 
 ### Wire layouts and validation
 
@@ -2433,9 +2433,9 @@ func (s *Session) handleMyShop(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:177</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:180</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180)
 
 ```go
 case opMyShopBegin, opMyShopCancel, opMyShopOpen, opMyShopStop, opMyShopAdd, opMyShopRemove, opMyShopPrice, opMyShopEnter, opMyShopLeave, opMyShopBuy:
@@ -2491,9 +2491,9 @@ case proto.MyShopAdd:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:639</summary>
+<details><summary>Apply — internal/game/state.go:640</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640)
 
 ```go
 case proto.MyShopBegin, proto.MyShopCancel, proto.MyShopOpen, proto.MyShopStop, proto.MyShopAdd, proto.MyShopRemove, proto.MyShopPrice, proto.MyShopSold, proto.MyShopEnter, proto.MyShopList, proto.MyShopStock, proto.MyShopBuy, proto.MyShopClosed, proto.MyShopLeave, proto.ShopBubble:
@@ -2561,11 +2561,11 @@ Declarations: [proto.MyShopRemove](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 Source notes: Personal markets (setup market): the request and reply opcodes of CUser::PacketMyShop (0x2301-0x230e) and the bubble broadcast 0x0523.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L249)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L249)
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L68), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L165)
+**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L68), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L165)
 
 ### Wire layouts and validation
 
@@ -2727,9 +2727,9 @@ func (s *Session) handleMyShop(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:177</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:180</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180)
 
 ```go
 case opMyShopBegin, opMyShopCancel, opMyShopOpen, opMyShopStop, opMyShopAdd, opMyShopRemove, opMyShopPrice, opMyShopEnter, opMyShopLeave, opMyShopBuy:
@@ -2771,9 +2771,9 @@ case proto.MyShopRemove:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:639</summary>
+<details><summary>Apply — internal/game/state.go:640</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640)
 
 ```go
 case proto.MyShopBegin, proto.MyShopCancel, proto.MyShopOpen, proto.MyShopStop, proto.MyShopAdd, proto.MyShopRemove, proto.MyShopPrice, proto.MyShopSold, proto.MyShopEnter, proto.MyShopList, proto.MyShopStock, proto.MyShopBuy, proto.MyShopClosed, proto.MyShopLeave, proto.ShopBubble:
@@ -2806,11 +2806,11 @@ Declarations: [proto.MyShopPrice](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 Source notes: Personal markets (setup market): the request and reply opcodes of CUser::PacketMyShop (0x2301-0x230e) and the bubble broadcast 0x0523.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L255)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L255)
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L77), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639), [updatePersonalMarketModal (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L352), [drawPersonalMarketModal (internal/app/personal_market_draw.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market_draw.go#L83)
+**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L77), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640), [updatePersonalMarketModal (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L352), [drawPersonalMarketModal (internal/app/personal_market_draw.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market_draw.go#L83)
 
 ### Wire layouts and validation
 
@@ -3009,9 +3009,9 @@ func (s *Session) handleMyShop(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:177</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:180</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180)
 
 ```go
 case opMyShopBegin, opMyShopCancel, opMyShopOpen, opMyShopStop, opMyShopAdd, opMyShopRemove, opMyShopPrice, opMyShopEnter, opMyShopLeave, opMyShopBuy:
@@ -3057,9 +3057,9 @@ case proto.MyShopPrice:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:639</summary>
+<details><summary>Apply — internal/game/state.go:640</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640)
 
 ```go
 case proto.MyShopBegin, proto.MyShopCancel, proto.MyShopOpen, proto.MyShopStop, proto.MyShopAdd, proto.MyShopRemove, proto.MyShopPrice, proto.MyShopSold, proto.MyShopEnter, proto.MyShopList, proto.MyShopStock, proto.MyShopBuy, proto.MyShopClosed, proto.MyShopLeave, proto.ShopBubble:
@@ -3131,7 +3131,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L86), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L138)
+**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L86), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L138)
 
 ### Wire layouts and validation
 
@@ -3205,9 +3205,9 @@ case proto.MyShopSold:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:639</summary>
+<details><summary>Apply — internal/game/state.go:640</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640)
 
 ```go
 case proto.MyShopBegin, proto.MyShopCancel, proto.MyShopOpen, proto.MyShopStop, proto.MyShopAdd, proto.MyShopRemove, proto.MyShopPrice, proto.MyShopSold, proto.MyShopEnter, proto.MyShopList, proto.MyShopStock, proto.MyShopBuy, proto.MyShopClosed, proto.MyShopLeave, proto.ShopBubble:
@@ -3241,11 +3241,11 @@ Declarations: [proto.MyShopEnter](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 Source notes: Personal markets (setup market): the request and reply opcodes of CUser::PacketMyShop (0x2301-0x230e) and the bubble broadcast 0x0523.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L265)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L265)
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L97), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L126)
+**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L97), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L126)
 
 ### Wire layouts and validation
 
@@ -3407,9 +3407,9 @@ func (s *Session) handleMyShop(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:177</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:180</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180)
 
 ```go
 case opMyShopBegin, opMyShopCancel, opMyShopOpen, opMyShopStop, opMyShopAdd, opMyShopRemove, opMyShopPrice, opMyShopEnter, opMyShopLeave, opMyShopBuy:
@@ -3451,9 +3451,9 @@ case proto.MyShopEnter:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:639</summary>
+<details><summary>Apply — internal/game/state.go:640</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640)
 
 ```go
 case proto.MyShopBegin, proto.MyShopCancel, proto.MyShopOpen, proto.MyShopStop, proto.MyShopAdd, proto.MyShopRemove, proto.MyShopPrice, proto.MyShopSold, proto.MyShopEnter, proto.MyShopList, proto.MyShopStock, proto.MyShopBuy, proto.MyShopClosed, proto.MyShopLeave, proto.ShopBubble:
@@ -3495,11 +3495,11 @@ Declarations: [proto.MyShopLeave](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 Source notes: Personal markets (setup market): the request and reply opcodes of CUser::PacketMyShop (0x2301-0x230e) and the bubble broadcast 0x0523.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L270)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L270)
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L139), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L162)
+**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L139), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L162)
 
 ### Wire layouts and validation
 
@@ -3662,9 +3662,9 @@ func (s *Session) handleMyShop(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:177</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:180</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180)
 
 ```go
 case opMyShopBegin, opMyShopCancel, opMyShopOpen, opMyShopStop, opMyShopAdd, opMyShopRemove, opMyShopPrice, opMyShopEnter, opMyShopLeave, opMyShopBuy:
@@ -3696,9 +3696,9 @@ case proto.MyShopClosed, proto.MyShopLeave:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:639</summary>
+<details><summary>Apply — internal/game/state.go:640</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640)
 
 ```go
 case proto.MyShopBegin, proto.MyShopCancel, proto.MyShopOpen, proto.MyShopStop, proto.MyShopAdd, proto.MyShopRemove, proto.MyShopPrice, proto.MyShopSold, proto.MyShopEnter, proto.MyShopList, proto.MyShopStock, proto.MyShopBuy, proto.MyShopClosed, proto.MyShopLeave, proto.ShopBubble:
@@ -3734,7 +3734,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [myShopList (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L420)
 
-**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L107), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639)
+**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L107), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640)
 
 ### Wire layouts and validation
 
@@ -3846,9 +3846,9 @@ case proto.MyShopList:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:639</summary>
+<details><summary>Apply — internal/game/state.go:640</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640)
 
 ```go
 case proto.MyShopBegin, proto.MyShopCancel, proto.MyShopOpen, proto.MyShopStop, proto.MyShopAdd, proto.MyShopRemove, proto.MyShopPrice, proto.MyShopSold, proto.MyShopEnter, proto.MyShopList, proto.MyShopStock, proto.MyShopBuy, proto.MyShopClosed, proto.MyShopLeave, proto.ShopBubble:
@@ -3873,7 +3873,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L139), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L159)
+**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L139), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L159)
 
 ### Wire layouts and validation
 
@@ -3908,9 +3908,9 @@ case proto.MyShopClosed, proto.MyShopLeave:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:639</summary>
+<details><summary>Apply — internal/game/state.go:640</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640)
 
 ```go
 case proto.MyShopBegin, proto.MyShopCancel, proto.MyShopOpen, proto.MyShopStop, proto.MyShopAdd, proto.MyShopRemove, proto.MyShopPrice, proto.MyShopSold, proto.MyShopEnter, proto.MyShopList, proto.MyShopStock, proto.MyShopBuy, proto.MyShopClosed, proto.MyShopLeave, proto.ShopBubble:
@@ -3943,11 +3943,11 @@ Declarations: [proto.MyShopBuy](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 Source notes: Personal markets (setup market): the request and reply opcodes of CUser::PacketMyShop (0x2301-0x230e) and the bubble broadcast 0x0523.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L273)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180), [handleMyShop (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L273)
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L132), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L142), [updatePersonalMarketModal (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L321), [drawPersonalMarketModal (internal/app/personal_market_draw.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market_draw.go#L75)
+**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L132), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L142), [updatePersonalMarketModal (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L321), [drawPersonalMarketModal (internal/app/personal_market_draw.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market_draw.go#L75)
 
 ### Wire layouts and validation
 
@@ -4127,9 +4127,9 @@ func (s *Session) handleMyShop(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:177</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:180</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L177)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L180)
 
 ```go
 case opMyShopBegin, opMyShopCancel, opMyShopOpen, opMyShopStop, opMyShopAdd, opMyShopRemove, opMyShopPrice, opMyShopEnter, opMyShopLeave, opMyShopBuy:
@@ -4167,9 +4167,9 @@ case proto.MyShopBuy:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:639</summary>
+<details><summary>Apply — internal/game/state.go:640</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640)
 
 ```go
 case proto.MyShopBegin, proto.MyShopCancel, proto.MyShopOpen, proto.MyShopStop, proto.MyShopAdd, proto.MyShopRemove, proto.MyShopPrice, proto.MyShopSold, proto.MyShopEnter, proto.MyShopList, proto.MyShopStock, proto.MyShopBuy, proto.MyShopClosed, proto.MyShopLeave, proto.ShopBubble:
@@ -4277,7 +4277,7 @@ Source notes: Personal markets (setup market): the request and reply opcodes of 
 
 **S→C serializers:** [shopAck (server/internal/world/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/myshop.go#L95)
 
-**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L119), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L165)
+**Client receive paths:** [applyMyShop (internal/game/myshop.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/myshop.go#L119), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640), [confirmedPersonalMarket (internal/app/personal_market.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/personal_market.go#L165)
 
 ### Wire layouts and validation
 
@@ -4353,9 +4353,9 @@ case proto.MyShopStock:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:639</summary>
+<details><summary>Apply — internal/game/state.go:640</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L639)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L640)
 
 ```go
 case proto.MyShopBegin, proto.MyShopCancel, proto.MyShopOpen, proto.MyShopStop, proto.MyShopAdd, proto.MyShopRemove, proto.MyShopPrice, proto.MyShopSold, proto.MyShopEnter, proto.MyShopList, proto.MyShopStock, proto.MyShopBuy, proto.MyShopClosed, proto.MyShopLeave, proto.ShopBubble:

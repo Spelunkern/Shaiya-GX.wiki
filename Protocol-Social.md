@@ -60,9 +60,9 @@ Source notes: EP5.4 SHA256 8e5ef14a...bb3263 readers 0x594d20/0x594d80/0x594dd0 
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [relicListFor (server/internal/world/relics.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L551)
+**S→C serializers:** [relicListFor (server/internal/world/relics.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L547)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L384)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L385)
 
 ### Wire layouts and validation
 
@@ -70,7 +70,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>relicListFor — server/internal/world/relics.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L551)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L547)
 
 **Field operations in source order** — `w.U8(uint8(n))` → `w.U32(r.id)` → `w.U8(r.owner)` → `w.F32(r.x)` → `w.F32(r.z)`.
 
@@ -158,9 +158,9 @@ type Relic struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:384</summary>
+<details><summary>Apply — internal/game/state.go:385</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L384)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L385)
 
 ```go
 case proto.RelicList:
@@ -187,7 +187,7 @@ Source notes: EP5.4 SHA256 8e5ef14a...bb3263 readers 0x594d20/0x594d80/0x594dd0 
 
 **S→C serializers:** [buildRelicOwner (server/internal/world/relics.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L77)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L390)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L391)
 
 ### Wire layouts and validation
 
@@ -241,9 +241,9 @@ type RelicOwnerChange struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:390</summary>
+<details><summary>Apply — internal/game/state.go:391</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L390)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L391)
 
 ```go
 case proto.RelicOwner:
@@ -275,7 +275,7 @@ Source notes: EP5.4 SHA256 8e5ef14a...bb3263 readers 0x594d20/0x594d80/0x594dd0 
 
 **S→C serializers:** [buildRelicNotice (server/internal/world/relics.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relics.go#L83)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L414), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L148)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L415), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L150)
 
 ### Wire layouts and validation
 
@@ -330,9 +330,9 @@ type RelicDestroyed struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:414</summary>
+<details><summary>Apply — internal/game/state.go:415</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L414)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L415)
 
 ```go
 case proto.RelicNotice:
@@ -345,9 +345,9 @@ case proto.RelicNotice:
 
 </details>
 
-<details><summary>confirmedSystemChat — internal/app/system_chat.go:148</summary>
+<details><summary>confirmedSystemChat — internal/app/system_chat.go:150</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L148)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L150)
 
 ```go
 case proto.RelicNotice:
@@ -376,7 +376,7 @@ Source notes: EP5.4 SHA256 8e5ef14a...bb3263 readers 0x594d20/0x594d80/0x594dd0 
 
 **S→C serializers:** [changeRelicPortal (server/internal/world/relic_portals.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/relic_portals.go#L87)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L401), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L129)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L402), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L131)
 
 ### Wire layouts and validation
 
@@ -455,9 +455,9 @@ type PortalOwnerNotice struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:401</summary>
+<details><summary>Apply — internal/game/state.go:402</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L401)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L402)
 
 ```go
 case proto.PortalNotice:
@@ -470,9 +470,9 @@ case proto.PortalNotice:
 
 </details>
 
-<details><summary>confirmedSystemChat — internal/app/system_chat.go:129</summary>
+<details><summary>confirmedSystemChat — internal/app/system_chat.go:131</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L129)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L131)
 
 ```go
 case proto.PortalNotice:
@@ -504,7 +504,7 @@ Declarations: [proto.FriendList](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [buildSocialList (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L24)
 
-**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L19), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L19), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ### Wire layouts and validation
 
@@ -635,9 +635,9 @@ case proto.FriendList, proto.BlockList:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:294</summary>
+<details><summary>Apply — internal/game/state.go:295</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ```go
 case proto.FriendList, proto.FriendInvite, proto.FriendAnswer, proto.FriendAdded, proto.FriendDelete, proto.FriendMemo, proto.FriendPresence, proto.BlockList, proto.BlockAdd, proto.BlockDelete, proto.BlockMemo, proto.PartySearchRequest, proto.PartySearchList, proto.SocialError:
@@ -656,11 +656,11 @@ Sends a friend invitation and presents it to the recipient.
 
 Declarations: [proto.FriendInvite](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L7).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L113)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L113)
 
 **S→C serializers:** [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L90)
 
-**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L39), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L71)
+**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L39), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L71)
 
 ### Wire layouts and validation
 
@@ -851,9 +851,9 @@ type Reader struct {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:38</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:41</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41)
 
 ```go
 case 0x2202, 0x2203, 0x2205, 0x2206, 0x2209, 0x220a, 0x220b, 0x220c:
@@ -910,9 +910,9 @@ case proto.FriendInvite:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:294</summary>
+<details><summary>Apply — internal/game/state.go:295</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ```go
 case proto.FriendList, proto.FriendInvite, proto.FriendAnswer, proto.FriendAdded, proto.FriendDelete, proto.FriendMemo, proto.FriendPresence, proto.BlockList, proto.BlockAdd, proto.BlockDelete, proto.BlockMemo, proto.PartySearchRequest, proto.PartySearchList, proto.SocialError:
@@ -944,11 +944,11 @@ Answers a friend invitation and reports the result.
 
 Declarations: [proto.FriendAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L8).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L135)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L135)
 
 **S→C serializers:** [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L90)
 
-**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L47), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L75), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
+**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L47), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L75), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
 
 ### Wire layouts and validation
 
@@ -1159,9 +1159,9 @@ type Reader struct {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:38</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:41</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41)
 
 ```go
 case 0x2202, 0x2203, 0x2205, 0x2206, 0x2209, 0x220a, 0x220b, 0x220c:
@@ -1236,9 +1236,9 @@ case proto.FriendAnswer, proto.SocialError, proto.PartySearchRequest:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:294</summary>
+<details><summary>Apply — internal/game/state.go:295</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ```go
 case proto.FriendList, proto.FriendInvite, proto.FriendAnswer, proto.FriendAdded, proto.FriendDelete, proto.FriendMemo, proto.FriendPresence, proto.BlockList, proto.BlockAdd, proto.BlockDelete, proto.BlockMemo, proto.PartySearchRequest, proto.PartySearchList, proto.SocialError:
@@ -1284,7 +1284,7 @@ Declarations: [proto.FriendAdded](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L66), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L66), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ### Wire layouts and validation
 
@@ -1370,9 +1370,9 @@ case proto.BlockAdd, proto.FriendAdded:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:294</summary>
+<details><summary>Apply — internal/game/state.go:295</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ```go
 case proto.FriendList, proto.FriendInvite, proto.FriendAnswer, proto.FriendAdded, proto.FriendDelete, proto.FriendMemo, proto.FriendPresence, proto.BlockList, proto.BlockAdd, proto.BlockDelete, proto.BlockMemo, proto.PartySearchRequest, proto.PartySearchList, proto.SocialError:
@@ -1391,11 +1391,11 @@ Requests removal of a friend and handles the resulting list update.
 
 Declarations: [proto.FriendDelete](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L10).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L175)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L175)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L55), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
+**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L55), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
 
 ### Wire layouts and validation
 
@@ -1603,9 +1603,9 @@ func (s *Session) handleSocial(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:38</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:41</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41)
 
 ```go
 case 0x2202, 0x2203, 0x2205, 0x2206, 0x2209, 0x220a, 0x220b, 0x220c:
@@ -1656,9 +1656,9 @@ case proto.FriendDelete, proto.BlockDelete:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:294</summary>
+<details><summary>Apply — internal/game/state.go:295</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ```go
 case proto.FriendList, proto.FriendInvite, proto.FriendAnswer, proto.FriendAdded, proto.FriendDelete, proto.FriendMemo, proto.FriendPresence, proto.BlockList, proto.BlockAdd, proto.BlockDelete, proto.BlockMemo, proto.PartySearchRequest, proto.PartySearchList, proto.SocialError:
@@ -1688,11 +1688,11 @@ Requests changing a friend's memo and handles the resulting list update.
 
 Declarations: [proto.FriendMemo](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L11).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L205)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L205)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L99), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
+**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L99), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
 
 ### Wire layouts and validation
 
@@ -1900,9 +1900,9 @@ func (s *Session) handleSocial(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:38</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:41</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41)
 
 ```go
 case 0x2202, 0x2203, 0x2205, 0x2206, 0x2209, 0x220a, 0x220b, 0x220c:
@@ -1962,9 +1962,9 @@ case proto.FriendMemo, proto.BlockMemo:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:294</summary>
+<details><summary>Apply — internal/game/state.go:295</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ```go
 case proto.FriendList, proto.FriendInvite, proto.FriendAnswer, proto.FriendAdded, proto.FriendDelete, proto.FriendMemo, proto.FriendPresence, proto.BlockList, proto.BlockAdd, proto.BlockDelete, proto.BlockMemo, proto.PartySearchRequest, proto.PartySearchList, proto.SocialError:
@@ -1998,7 +1998,7 @@ Declarations: [proto.FriendPresence](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L88), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L88), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ### Wire layouts and validation
 
@@ -2056,9 +2056,9 @@ case proto.FriendPresence:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:294</summary>
+<details><summary>Apply — internal/game/state.go:295</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ```go
 case proto.FriendList, proto.FriendInvite, proto.FriendAnswer, proto.FriendAdded, proto.FriendDelete, proto.FriendMemo, proto.FriendPresence, proto.BlockList, proto.BlockAdd, proto.BlockDelete, proto.BlockMemo, proto.PartySearchRequest, proto.PartySearchList, proto.SocialError:
@@ -2081,7 +2081,7 @@ Declarations: [proto.BlockList](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **S→C serializers:** [buildSocialList (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L24)
 
-**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L19), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L19), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ### Wire layouts and validation
 
@@ -2212,9 +2212,9 @@ case proto.FriendList, proto.BlockList:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:294</summary>
+<details><summary>Apply — internal/game/state.go:295</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ```go
 case proto.FriendList, proto.FriendInvite, proto.FriendAnswer, proto.FriendAdded, proto.FriendDelete, proto.FriendMemo, proto.FriendPresence, proto.BlockList, proto.BlockAdd, proto.BlockDelete, proto.BlockMemo, proto.PartySearchRequest, proto.PartySearchList, proto.SocialError:
@@ -2233,11 +2233,11 @@ Adds a player to the block list and returns the result.
 
 Declarations: [proto.BlockAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L14).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L188)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L188)
 
 **S→C serializers:** [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L90)
 
-**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L66), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
+**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L66), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
 
 ### Wire layouts and validation
 
@@ -2445,9 +2445,9 @@ func Op(payload []byte) Opcode {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:38</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:41</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41)
 
 ```go
 case 0x2202, 0x2203, 0x2205, 0x2206, 0x2209, 0x220a, 0x220b, 0x220c:
@@ -2513,9 +2513,9 @@ case proto.BlockAdd, proto.FriendAdded:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:294</summary>
+<details><summary>Apply — internal/game/state.go:295</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ```go
 case proto.FriendList, proto.FriendInvite, proto.FriendAnswer, proto.FriendAdded, proto.FriendDelete, proto.FriendMemo, proto.FriendPresence, proto.BlockList, proto.BlockAdd, proto.BlockDelete, proto.BlockMemo, proto.PartySearchRequest, proto.PartySearchList, proto.SocialError:
@@ -2545,11 +2545,11 @@ Requests removal of a block entry and handles the resulting list update.
 
 Declarations: [proto.BlockDelete](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L15).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L175)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L175)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L55), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
+**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L55), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
 
 ### Wire layouts and validation
 
@@ -2757,9 +2757,9 @@ func (s *Session) handleSocial(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:38</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:41</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41)
 
 ```go
 case 0x2202, 0x2203, 0x2205, 0x2206, 0x2209, 0x220a, 0x220b, 0x220c:
@@ -2810,9 +2810,9 @@ case proto.FriendDelete, proto.BlockDelete:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:294</summary>
+<details><summary>Apply — internal/game/state.go:295</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ```go
 case proto.FriendList, proto.FriendInvite, proto.FriendAnswer, proto.FriendAdded, proto.FriendDelete, proto.FriendMemo, proto.FriendPresence, proto.BlockList, proto.BlockAdd, proto.BlockDelete, proto.BlockMemo, proto.PartySearchRequest, proto.PartySearchList, proto.SocialError:
@@ -2842,11 +2842,11 @@ Requests editing a block entry memo and handles the resulting list update.
 
 Declarations: [proto.BlockMemo](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L16).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L205)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L205)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L99), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
+**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L99), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
 
 ### Wire layouts and validation
 
@@ -3054,9 +3054,9 @@ func (s *Session) handleSocial(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:38</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:41</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41)
 
 ```go
 case 0x2202, 0x2203, 0x2205, 0x2206, 0x2209, 0x220a, 0x220b, 0x220c:
@@ -3116,9 +3116,9 @@ case proto.FriendMemo, proto.BlockMemo:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:294</summary>
+<details><summary>Apply — internal/game/state.go:295</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ```go
 case proto.FriendList, proto.FriendInvite, proto.FriendAnswer, proto.FriendAdded, proto.FriendDelete, proto.FriendMemo, proto.FriendPresence, proto.BlockList, proto.BlockAdd, proto.BlockDelete, proto.BlockMemo, proto.PartySearchRequest, proto.PartySearchList, proto.SocialError:
@@ -3148,11 +3148,11 @@ Requests the available entries for party search.
 
 Declarations: [proto.PartySearchRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/social.go#L17).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L224)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41), [handleSocial (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L224)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L47), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L85), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
+**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L47), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L85), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
 
 ### Wire layouts and validation
 
@@ -3444,9 +3444,9 @@ func (s *Session) handleSocial(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:38</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:41</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L38)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41)
 
 ```go
 case 0x2202, 0x2203, 0x2205, 0x2206, 0x2209, 0x220a, 0x220b, 0x220c:
@@ -3487,9 +3487,9 @@ case proto.FriendAnswer, proto.SocialError, proto.PartySearchRequest:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:294</summary>
+<details><summary>Apply — internal/game/state.go:295</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ```go
 case proto.FriendList, proto.FriendInvite, proto.FriendAnswer, proto.FriendAdded, proto.FriendDelete, proto.FriendMemo, proto.FriendPresence, proto.BlockList, proto.BlockAdd, proto.BlockDelete, proto.BlockMemo, proto.PartySearchRequest, proto.PartySearchList, proto.SocialError:
@@ -3539,7 +3539,7 @@ Declarations: [proto.PartySearchList](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** [sendPartySearch (server/internal/world/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/social.go#L232)
 
-**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L33), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L33), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ### Wire layouts and validation
 
@@ -3638,9 +3638,9 @@ case proto.PartySearchList:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:294</summary>
+<details><summary>Apply — internal/game/state.go:295</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ```go
 case proto.FriendList, proto.FriendInvite, proto.FriendAnswer, proto.FriendAdded, proto.FriendDelete, proto.FriendMemo, proto.FriendPresence, proto.BlockList, proto.BlockAdd, proto.BlockDelete, proto.BlockMemo, proto.PartySearchRequest, proto.PartySearchList, proto.SocialError:
@@ -3663,7 +3663,7 @@ Declarations: [proto.SocialError](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
-**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L47), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L78), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
+**Client receive paths:** [applySocial (internal/game/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/social.go#L47), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L78), [confirmedSocial (internal/app/social.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/social.go#L93)
 
 ### Wire layouts and validation
 
@@ -3718,9 +3718,9 @@ case proto.FriendAnswer, proto.SocialError, proto.PartySearchRequest:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:294</summary>
+<details><summary>Apply — internal/game/state.go:295</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L294)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L295)
 
 ```go
 case proto.FriendList, proto.FriendInvite, proto.FriendAnswer, proto.FriendAdded, proto.FriendDelete, proto.FriendMemo, proto.FriendPresence, proto.BlockList, proto.BlockAdd, proto.BlockDelete, proto.BlockMemo, proto.PartySearchRequest, proto.PartySearchList, proto.SocialError:
@@ -3766,11 +3766,11 @@ Starts a duel invitation and delivers the offer to the opponent.
 
 Declarations: [proto.DuelRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L4).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L256)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L236), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L256)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
-**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L35), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L35), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ### Wire layouts and validation
 
@@ -3794,7 +3794,7 @@ func duelPacket(op packet.Opcode, write func(*packet.Writer)) []byte {
 
 <details><summary>idPacket — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L48)
 
 **Field operations in source order** — `w.U32(id)`.
 
@@ -3881,9 +3881,9 @@ func (s *Session) handleDuel(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:233</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:236</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L236)
 
 ```go
 case 0x2401, 0x2402, 0x2406, 0x2409, 0x240A, 0x240B, 0x240C:
@@ -3929,9 +3929,9 @@ case proto.DuelRequest:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:643</summary>
+<details><summary>Apply — internal/game/state.go:644</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ```go
 case proto.DuelRequest, proto.DuelAnswer, proto.DuelCountdown, proto.DuelStart, proto.DuelResult, proto.DuelEnd, proto.DuelWindow, proto.DuelWindowEnd, proto.DuelReady, proto.DuelAdd, proto.DuelRemove, proto.DuelMoney, proto.DuelAddOther:
@@ -3950,11 +3950,11 @@ Answers a duel invitation and handles the resulting status in the client.
 
 Declarations: [proto.DuelAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L5).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L261)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L236), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L261)
 
 **S→C serializers:** [duelResult (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L97)
 
-**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L49), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L49), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ### Wire layouts and validation
 
@@ -4087,9 +4087,9 @@ func (s *Session) handleDuel(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:233</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:236</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L236)
 
 ```go
 case 0x2401, 0x2402, 0x2406, 0x2409, 0x240A, 0x240B, 0x240C:
@@ -4130,9 +4130,9 @@ case proto.DuelAnswer, proto.DuelEnd:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:643</summary>
+<details><summary>Apply — internal/game/state.go:644</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ```go
 case proto.DuelRequest, proto.DuelAnswer, proto.DuelCountdown, proto.DuelStart, proto.DuelResult, proto.DuelEnd, proto.DuelWindow, proto.DuelWindowEnd, proto.DuelReady, proto.DuelAdd, proto.DuelRemove, proto.DuelMoney, proto.DuelAddOther:
@@ -4155,7 +4155,7 @@ Declarations: [proto.DuelCountdown](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
-**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L69), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L39)
+**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L69), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L39)
 
 ### Wire layouts and validation
 
@@ -4210,9 +4210,9 @@ case proto.DuelCountdown:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:643</summary>
+<details><summary>Apply — internal/game/state.go:644</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ```go
 case proto.DuelRequest, proto.DuelAnswer, proto.DuelCountdown, proto.DuelStart, proto.DuelResult, proto.DuelEnd, proto.DuelWindow, proto.DuelWindowEnd, proto.DuelReady, proto.DuelAdd, proto.DuelRemove, proto.DuelMoney, proto.DuelAddOther:
@@ -4249,7 +4249,7 @@ Declarations: [proto.DuelStart](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
-**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L75), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L44)
+**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L75), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L44)
 
 ### Wire layouts and validation
 
@@ -4297,9 +4297,9 @@ case proto.DuelStart:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:643</summary>
+<details><summary>Apply — internal/game/state.go:644</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ```go
 case proto.DuelRequest, proto.DuelAnswer, proto.DuelCountdown, proto.DuelStart, proto.DuelResult, proto.DuelEnd, proto.DuelWindow, proto.DuelWindowEnd, proto.DuelReady, proto.DuelAdd, proto.DuelRemove, proto.DuelMoney, proto.DuelAddOther:
@@ -4339,7 +4339,7 @@ Declarations: [proto.DuelResult](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [duelByte (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L101)
 
-**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L80), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L52)
+**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L80), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L52)
 
 ### Wire layouts and validation
 
@@ -4389,9 +4389,9 @@ case proto.DuelResult:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:643</summary>
+<details><summary>Apply — internal/game/state.go:644</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ```go
 case proto.DuelRequest, proto.DuelAnswer, proto.DuelCountdown, proto.DuelStart, proto.DuelResult, proto.DuelEnd, proto.DuelWindow, proto.DuelWindowEnd, proto.DuelReady, proto.DuelAdd, proto.DuelRemove, proto.DuelMoney, proto.DuelAddOther:
@@ -4426,11 +4426,11 @@ Requests ending or leaving a duel and handles its end in the client.
 
 Declarations: [proto.DuelEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L9).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L265)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L236), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L265)
 
 **S→C serializers:** [duelResult (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L97)
 
-**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L49), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L59)
+**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L49), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L59)
 
 ### Wire layouts and validation
 
@@ -4553,9 +4553,9 @@ func (s *Session) handleDuel(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:233</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:236</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L236)
 
 ```go
 case 0x2401, 0x2402, 0x2406, 0x2409, 0x240A, 0x240B, 0x240C:
@@ -4594,9 +4594,9 @@ case proto.DuelAnswer, proto.DuelEnd:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:643</summary>
+<details><summary>Apply — internal/game/state.go:644</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ```go
 case proto.DuelRequest, proto.DuelAnswer, proto.DuelCountdown, proto.DuelStart, proto.DuelResult, proto.DuelEnd, proto.DuelWindow, proto.DuelWindowEnd, proto.DuelReady, proto.DuelAdd, proto.DuelRemove, proto.DuelMoney, proto.DuelAddOther:
@@ -4631,7 +4631,7 @@ Declarations: [proto.DuelWindow](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
-**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L59), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L29)
+**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L59), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L29)
 
 ### Wire layouts and validation
 
@@ -4691,9 +4691,9 @@ case proto.DuelWindow:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:643</summary>
+<details><summary>Apply — internal/game/state.go:644</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ```go
 case proto.DuelRequest, proto.DuelAnswer, proto.DuelCountdown, proto.DuelStart, proto.DuelResult, proto.DuelEnd, proto.DuelWindow, proto.DuelWindowEnd, proto.DuelReady, proto.DuelAdd, proto.DuelRemove, proto.DuelMoney, proto.DuelAddOther:
@@ -4735,7 +4735,7 @@ Declarations: [proto.DuelWindowEnd](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** [duelByte (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L101)
 
-**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L87), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L62)
+**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L87), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L62)
 
 ### Wire layouts and validation
 
@@ -4787,9 +4787,9 @@ case proto.DuelWindowEnd:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:643</summary>
+<details><summary>Apply — internal/game/state.go:644</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ```go
 case proto.DuelRequest, proto.DuelAnswer, proto.DuelCountdown, proto.DuelStart, proto.DuelResult, proto.DuelEnd, proto.DuelWindow, proto.DuelWindowEnd, proto.DuelReady, proto.DuelAdd, proto.DuelRemove, proto.DuelMoney, proto.DuelAddOther:
@@ -4822,11 +4822,11 @@ Changes a participant's ready state and shares that state with the opponent.
 
 Declarations: [proto.DuelReady](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L12).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L267)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L236), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L267)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
-**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L96), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L67)
+**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L96), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L67)
 
 ### Wire layouts and validation
 
@@ -4933,9 +4933,9 @@ func (s *Session) handleDuel(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:233</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:236</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L236)
 
 ```go
 case 0x2401, 0x2402, 0x2406, 0x2409, 0x240A, 0x240B, 0x240C:
@@ -4980,9 +4980,9 @@ case proto.DuelReady:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:643</summary>
+<details><summary>Apply — internal/game/state.go:644</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ```go
 case proto.DuelRequest, proto.DuelAnswer, proto.DuelCountdown, proto.DuelStart, proto.DuelResult, proto.DuelEnd, proto.DuelWindow, proto.DuelWindowEnd, proto.DuelReady, proto.DuelAdd, proto.DuelRemove, proto.DuelMoney, proto.DuelAddOther:
@@ -5014,11 +5014,11 @@ Offers a wager item and reports the local listing.
 
 Declarations: [proto.DuelAdd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L13).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L271)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L236), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L271)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
-**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L123), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L71)
+**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L123), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L71)
 
 ### Wire layouts and validation
 
@@ -5137,9 +5137,9 @@ func (s *Session) handleDuel(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:233</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:236</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L236)
 
 ```go
 case 0x2401, 0x2402, 0x2406, 0x2409, 0x240A, 0x240B, 0x240C:
@@ -5184,9 +5184,9 @@ case proto.DuelAdd:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:643</summary>
+<details><summary>Apply — internal/game/state.go:644</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ```go
 case proto.DuelRequest, proto.DuelAnswer, proto.DuelCountdown, proto.DuelStart, proto.DuelResult, proto.DuelEnd, proto.DuelWindow, proto.DuelWindowEnd, proto.DuelReady, proto.DuelAdd, proto.DuelRemove, proto.DuelMoney, proto.DuelAddOther:
@@ -5218,11 +5218,11 @@ Removes a wager item and reports the change.
 
 Declarations: [proto.DuelRemove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L14).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L279)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L236), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L279)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
-**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L139), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L75)
+**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L139), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L75)
 
 ### Wire layouts and validation
 
@@ -5329,9 +5329,9 @@ func (s *Session) handleDuel(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:233</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:236</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L236)
 
 ```go
 case 0x2401, 0x2402, 0x2406, 0x2409, 0x240A, 0x240B, 0x240C:
@@ -5378,9 +5378,9 @@ case proto.DuelRemove:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:643</summary>
+<details><summary>Apply — internal/game/state.go:644</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ```go
 case proto.DuelRequest, proto.DuelAnswer, proto.DuelCountdown, proto.DuelStart, proto.DuelResult, proto.DuelEnd, proto.DuelWindow, proto.DuelWindowEnd, proto.DuelReady, proto.DuelAdd, proto.DuelRemove, proto.DuelMoney, proto.DuelAddOther:
@@ -5412,11 +5412,11 @@ Changes the money offered as a duel wager and shares the update.
 
 Declarations: [proto.DuelMoney](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/duel.go#L15).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L283)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L236), [handleDuel (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L283)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
-**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L110), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L79)
+**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L110), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644), [confirmedDuel (internal/app/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/duel.go#L79)
 
 ### Wire layouts and validation
 
@@ -5526,9 +5526,9 @@ func (s *Session) handleDuel(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:233</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:236</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L233)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L236)
 
 ```go
 case 0x2401, 0x2402, 0x2406, 0x2409, 0x240A, 0x240B, 0x240C:
@@ -5573,9 +5573,9 @@ case proto.DuelMoney:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:643</summary>
+<details><summary>Apply — internal/game/state.go:644</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ```go
 case proto.DuelRequest, proto.DuelAnswer, proto.DuelCountdown, proto.DuelStart, proto.DuelResult, proto.DuelEnd, proto.DuelWindow, proto.DuelWindowEnd, proto.DuelReady, proto.DuelAdd, proto.DuelRemove, proto.DuelMoney, proto.DuelAddOther:
@@ -5611,7 +5611,7 @@ Declarations: [proto.DuelAddOther](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
-**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L133), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+**Client receive paths:** [applyDuel (internal/game/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/duel.go#L133), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ### Wire layouts and validation
 
@@ -5685,9 +5685,9 @@ case proto.DuelAddOther:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:643</summary>
+<details><summary>Apply — internal/game/state.go:644</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L643)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L644)
 
 ```go
 case proto.DuelRequest, proto.DuelAnswer, proto.DuelCountdown, proto.DuelStart, proto.DuelResult, proto.DuelEnd, proto.DuelWindow, proto.DuelWindowEnd, proto.DuelReady, proto.DuelAdd, proto.DuelRemove, proto.DuelMoney, proto.DuelAddOther:
@@ -5706,11 +5706,11 @@ Sends a guild duel invitation and delivers it to its recipient.
 
 Declarations: [proto.GuildDuelRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/guild_duel.go#L4).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L235), [handleGuildDuel (server/internal/world/guildduel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildduel.go#L125)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L238), [handleGuildDuel (server/internal/world/guildduel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildduel.go#L125)
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
-**Client receive paths:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L25), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L631), [confirmedGuildDuel (internal/app/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_duel.go#L25)
+**Client receive paths:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L25), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L632), [confirmedGuildDuel (internal/app/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_duel.go#L25)
 
 ### Wire layouts and validation
 
@@ -5734,7 +5734,7 @@ func duelPacket(op packet.Opcode, write func(*packet.Writer)) []byte {
 
 <details><summary>idPacket — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L48)
 
 **Field operations in source order** — `w.U32(id)`.
 
@@ -5797,9 +5797,9 @@ func (s *Session) handleGuildDuel(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:235</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:238</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L235)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L238)
 
 ```go
 case 0x2501, 0x2502:
@@ -5847,9 +5847,9 @@ case proto.GuildDuelRequest:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:631</summary>
+<details><summary>Apply — internal/game/state.go:632</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L631)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L632)
 
 ```go
 case proto.GuildDuelRequest, proto.GuildDuelAnswer, proto.GuildDuelCountdown, proto.GuildDuelStart, proto.GuildDuelResult, proto.GuildDuelLeave:
@@ -5881,11 +5881,11 @@ Answers a guild duel invitation and handles its status in the client.
 
 Declarations: [proto.GuildDuelAnswer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/guild_duel.go#L5).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L235), [handleGuildDuel (server/internal/world/guildduel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildduel.go#L130)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L238), [handleGuildDuel (server/internal/world/guildduel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guildduel.go#L130)
 
 **S→C serializers:** [duelResult (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L97)
 
-**Client receive paths:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L41), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L631), [confirmedGuildDuel (internal/app/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_duel.go#L29)
+**Client receive paths:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L41), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L632), [confirmedGuildDuel (internal/app/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_duel.go#L29)
 
 ### Wire layouts and validation
 
@@ -5977,9 +5977,9 @@ func (s *Session) handleGuildDuel(op packet.Opcode, p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:235</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:238</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L235)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L238)
 
 ```go
 case 0x2501, 0x2502:
@@ -6021,9 +6021,9 @@ case proto.GuildDuelAnswer:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:631</summary>
+<details><summary>Apply — internal/game/state.go:632</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L631)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L632)
 
 ```go
 case proto.GuildDuelRequest, proto.GuildDuelAnswer, proto.GuildDuelCountdown, proto.GuildDuelStart, proto.GuildDuelResult, proto.GuildDuelLeave:
@@ -6062,7 +6062,7 @@ Declarations: [proto.GuildDuelCountdown](https://github.com/Spelunkern/Shaiya-GX
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
-**Client receive paths:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L52), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L631), [confirmedGuildDuel (internal/app/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_duel.go#L36)
+**Client receive paths:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L52), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L632), [confirmedGuildDuel (internal/app/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_duel.go#L36)
 
 ### Wire layouts and validation
 
@@ -6125,9 +6125,9 @@ case proto.GuildDuelCountdown:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:631</summary>
+<details><summary>Apply — internal/game/state.go:632</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L631)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L632)
 
 ```go
 case proto.GuildDuelRequest, proto.GuildDuelAnswer, proto.GuildDuelCountdown, proto.GuildDuelStart, proto.GuildDuelResult, proto.GuildDuelLeave:
@@ -6164,7 +6164,7 @@ Declarations: [proto.GuildDuelStart](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
-**Client receive paths:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L59), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L631), [confirmedGuildDuel (internal/app/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_duel.go#L41)
+**Client receive paths:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L59), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L632), [confirmedGuildDuel (internal/app/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_duel.go#L41)
 
 ### Wire layouts and validation
 
@@ -6212,9 +6212,9 @@ case proto.GuildDuelStart:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:631</summary>
+<details><summary>Apply — internal/game/state.go:632</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L631)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L632)
 
 ```go
 case proto.GuildDuelRequest, proto.GuildDuelAnswer, proto.GuildDuelCountdown, proto.GuildDuelStart, proto.GuildDuelResult, proto.GuildDuelLeave:
@@ -6248,7 +6248,7 @@ Declarations: [proto.GuildDuelResult](https://github.com/Spelunkern/Shaiya-GX/bl
 
 **S→C serializers:** [duelByte (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L101)
 
-**Client receive paths:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L64), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L631), [confirmedGuildDuel (internal/app/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_duel.go#L47)
+**Client receive paths:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L64), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L632), [confirmedGuildDuel (internal/app/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_duel.go#L47)
 
 ### Wire layouts and validation
 
@@ -6270,7 +6270,7 @@ func duelByte(op packet.Opcode, v uint8) []byte {
 
 <details><summary>DecodeU8 — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L194)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L204)
 
 **Field operations in source order** — `r.U8()`.
 
@@ -6298,9 +6298,9 @@ case proto.GuildDuelResult:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:631</summary>
+<details><summary>Apply — internal/game/state.go:632</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L631)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L632)
 
 ```go
 case proto.GuildDuelRequest, proto.GuildDuelAnswer, proto.GuildDuelCountdown, proto.GuildDuelStart, proto.GuildDuelResult, proto.GuildDuelLeave:
@@ -6338,7 +6338,7 @@ Declarations: [proto.GuildDuelLeave](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **S→C serializers:** [duelPacket (server/internal/world/duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/duel.go#L89)
 
-**Client receive paths:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L71), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L631), [confirmedGuildDuel (internal/app/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_duel.go#L43)
+**Client receive paths:** [applyGuildDuel (internal/game/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/guild_duel.go#L71), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L632), [confirmedGuildDuel (internal/app/guild_duel.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/guild_duel.go#L43)
 
 ### Wire layouts and validation
 
@@ -6409,9 +6409,9 @@ case proto.GuildDuelLeave:
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:631</summary>
+<details><summary>Apply — internal/game/state.go:632</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L631)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L632)
 
 ```go
 case proto.GuildDuelRequest, proto.GuildDuelAnswer, proto.GuildDuelCountdown, proto.GuildDuelStart, proto.GuildDuelResult, proto.GuildDuelLeave:

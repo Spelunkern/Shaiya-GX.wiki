@@ -447,7 +447,7 @@ Presents the login handoff to the world server and negotiates the world session 
 
 Declarations: [packet.GameHandshake](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L214), [proto.GameHandshake](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L201).
 
-**C→S receive adapters:** [frame (server/internal/world/session.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L611)
+**C→S receive adapters:** [frame (server/internal/world/session.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L614)
 
 **S→C serializers:** [buildWorldHandshake (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L16)
 
@@ -526,9 +526,9 @@ Requests a world keepalive. The world answers with opcode [0xA303](Protocol-Auth
 
 Declarations: [packet.Ping](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L215), [proto.Ping](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L202).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L300)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L303)
 
-**S→C serializers:** [buildPing (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L101)
+**S→C serializers:** [buildPing (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L109)
 
 **Client receive paths:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -538,7 +538,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildPing — server/internal/world/protocol.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L101)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L109)
 
 **Field operations in source order** — `w.U16(0)`.
 
@@ -554,9 +554,9 @@ func buildPing() []byte {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:300</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:303</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L300)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L303)
 
 ```go
 case packet.Ping:

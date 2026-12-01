@@ -39,9 +39,9 @@ Declarations: [packet.MobEnter](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildMobEnter (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1404)
+**S→C serializers:** [buildMobEnter (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1400)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L126), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L155), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L35)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L157), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L155), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L35)
 
 ### Wire layouts and validation
 
@@ -49,7 +49,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildMobEnter — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1404)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1400)
 
 **Field operations in source order** — `w.U32(m.ID)` → `w.Bool(isNew)` → `w.U16(m.MobID)` → `w.F32(m.PosX)` → `w.F32(m.PosY)` → `w.F32(m.PosZ)` → `w.U8(m.def.Country)` → `w.Bool(heightKnown)`.
 
@@ -81,7 +81,7 @@ func buildMobEnter(m *MapMob, isNew bool) []byte {
 
 <details><summary>DecodeMobEnter — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L272)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L282)
 
 **Field operations in source order** — `r.U32()` → `r.Bool()` → `r.U16()` → `r.F32()` → `binary.LittleEndian.Uint16(p[:2])` → `r.F32()` → `r.F32()` → `r.U8()` → `r.U8()`.
 
@@ -156,9 +156,9 @@ type Reader struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:1303</summary>
+<details><summary>Apply — internal/game/state.go:1311</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311)
 
 ```go
 case proto.CharacterEnteredMap, proto.UserLeave, proto.MobLeave, proto.MapNpcLeave, proto.ChangeAppearance, proto.CharacterEquipment, proto.CharacterShape, proto.CharacterMove, proto.MobEnter, proto.GXMobEnter, proto.MobMove, proto.GXMobMove, proto.MapNpcEnter, proto.MapNpcMove, proto.MapNpcAttackPlayer, proto.MapNpcAttackMob:
@@ -167,9 +167,9 @@ case proto.CharacterEnteredMap, proto.UserLeave, proto.MobLeave, proto.MapNpcLea
 
 </details>
 
-<details><summary>applyEntitiesPacket — internal/game/state_entities_packets.go:126</summary>
+<details><summary>applyEntitiesPacket — internal/game/state_entities_packets.go:157</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L126)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L157)
 
 ```go
 case proto.MobEnter, proto.GXMobEnter:
@@ -222,9 +222,9 @@ Declarations: [packet.MobLeave](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildMobLeave (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1446)
+**S→C serializers:** [buildMobLeave (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1442)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L40), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L161)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L40), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L161)
 
 ### Wire layouts and validation
 
@@ -232,7 +232,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildMobLeave — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1446)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1442)
 
 **Field operations in source order** — `w.U32(id)`.
 
@@ -248,7 +248,7 @@ func buildMobLeave(id uint32) []byte {
 
 <details><summary>DecodeU32 — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L197)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L207)
 
 **Field operations in source order** — `r.U32()`.
 
@@ -290,9 +290,9 @@ type Reader struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:1303</summary>
+<details><summary>Apply — internal/game/state.go:1311</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311)
 
 ```go
 case proto.CharacterEnteredMap, proto.UserLeave, proto.MobLeave, proto.MapNpcLeave, proto.ChangeAppearance, proto.CharacterEquipment, proto.CharacterShape, proto.CharacterMove, proto.MobEnter, proto.GXMobEnter, proto.MobMove, proto.GXMobMove, proto.MapNpcEnter, proto.MapNpcMove, proto.MapNpcAttackPlayer, proto.MapNpcAttackMob:
@@ -349,9 +349,9 @@ Declarations: [packet.MobMove](https://github.com/Spelunkern/Shaiya-GX/blob/main
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildMobMove (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1426)
+**S→C serializers:** [buildMobMove (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1422)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L132), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L157)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L163), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L157)
 
 ### Wire layouts and validation
 
@@ -359,7 +359,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildMobMove — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1426)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1422)
 
 **Field operations in source order** — `w.U32(m.ID)` → `w.U8(motion)` → `w.F32(m.PosX)` → `w.F32(m.PosY)` → `w.F32(m.PosZ)` → `w.U32(uint32(m.moveDuration / time.Millisecond))`.
 
@@ -389,7 +389,7 @@ func buildMobMove(m *MapMob, motion uint8) []byte {
 
 <details><summary>DecodeMobMove — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L304)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L314)
 
 **Field operations in source order** — `r.U32()` → `r.U8()` → `r.F32()` → `binary.LittleEndian.Uint16(p[:2])` → `r.F32()` → `r.F32()` → `r.U32()`.
 
@@ -453,9 +453,9 @@ type Reader struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:1303</summary>
+<details><summary>Apply — internal/game/state.go:1311</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311)
 
 ```go
 case proto.CharacterEnteredMap, proto.UserLeave, proto.MobLeave, proto.MapNpcLeave, proto.ChangeAppearance, proto.CharacterEquipment, proto.CharacterShape, proto.CharacterMove, proto.MobEnter, proto.GXMobEnter, proto.MobMove, proto.GXMobMove, proto.MapNpcEnter, proto.MapNpcMove, proto.MapNpcAttackPlayer, proto.MapNpcAttackMob:
@@ -464,9 +464,9 @@ case proto.CharacterEnteredMap, proto.UserLeave, proto.MobLeave, proto.MapNpcLea
 
 </details>
 
-<details><summary>applyEntitiesPacket — internal/game/state_entities_packets.go:132</summary>
+<details><summary>applyEntitiesPacket — internal/game/state_entities_packets.go:163</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L132)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L163)
 
 ```go
 case proto.MobMove, proto.GXMobMove:
@@ -509,9 +509,9 @@ Declarations: [packet.MobAttackCharacter](https://github.com/Spelunkern/Shaiya-G
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildMobAttackCharacter (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1482)
+**S→C serializers:** [buildMobAttackCharacter (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1478)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1079), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L174), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L209)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1087), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L174), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L211)
 
 ### Wire layouts and validation
 
@@ -519,7 +519,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildMobAttackCharacter — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1482)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1478)
 
 **Field operations in source order** — `w.U8(result)` → `w.U32(mobID)` → `w.U32(characterID)` → `w.U16(damage)` → `w.U16(0)` → `w.U16(0)`.
 
@@ -566,9 +566,9 @@ type AttackResult struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:1079</summary>
+<details><summary>Apply — internal/game/state.go:1087</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1079)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1087)
 
 ```go
 case proto.CharacterMobAutoAttack, proto.CharacterUserAutoAttack, proto.MobAttackCharacter:
@@ -592,9 +592,9 @@ case proto.MobAttackCharacter:
 
 </details>
 
-<details><summary>confirmedSystemChat — internal/app/system_chat.go:209</summary>
+<details><summary>confirmedSystemChat — internal/app/system_chat.go:211</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L209)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L211)
 
 ```go
 case proto.CharacterMobAutoAttack, proto.CharacterUserAutoAttack, proto.MobAttackCharacter:
@@ -634,9 +634,9 @@ Declarations: [packet.MobDeath](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildMobDeathBy (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1548)
+**S→C serializers:** [buildMobDeathBy (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1544)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1085), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L167), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L111)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1093), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L167), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L111)
 
 ### Wire layouts and validation
 
@@ -644,7 +644,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildMobDeathBy — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1548)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1544)
 
 **Field operations in source order** — `w.U32(mobID)` → `w.U8(deathType)` → `w.U32(killerID)`.
 
@@ -692,9 +692,9 @@ type Reader struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:1085</summary>
+<details><summary>Apply — internal/game/state.go:1093</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1085)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1093)
 
 ```go
 case proto.MobDeath, proto.CharacterDeath:
@@ -763,9 +763,9 @@ Declarations: [packet.MobPeriodicDamage](https://github.com/Spelunkern/Shaiya-GX
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildMobPeriodicDamage (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1556)
+**S→C serializers:** [buildMobPeriodicDamage (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1552)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L928), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L65)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L936), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L65)
 
 ### Wire layouts and validation
 
@@ -773,7 +773,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildMobPeriodicDamage — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1556)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1552)
 
 **Field operations in source order** — `w.U32(mobID)` → `w.U16(skillID)` → `w.U8(level)` → `w.U16(hp)` → `w.U16(sp)` → `w.U16(mp)`.
 
@@ -820,9 +820,9 @@ type PeriodicEffect struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:928</summary>
+<details><summary>Apply — internal/game/state.go:936</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L928)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L936)
 
 ```go
 case proto.SkillKeep, proto.MobPeriodicDamage:
@@ -888,7 +888,7 @@ Declarations: [proto.MobSpeed](https://github.com/Spelunkern/Shaiya-GX/blob/main
 
 **S→C serializers:** [buildMobSpeed (server/internal/world/mobeffects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/mobeffects.go#L149)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1007), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L157)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1015), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L157)
 
 ### Wire layouts and validation
 
@@ -945,9 +945,9 @@ type Reader struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:1007</summary>
+<details><summary>Apply — internal/game/state.go:1015</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1007)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1015)
 
 ```go
 case proto.MobSpeed:
@@ -991,7 +991,7 @@ Source notes: Monster skill results: native handlers 0x57add0/0x579b80/0x57a2c0.
 
 **S→C serializers:** [buildMobSkillPacket (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L388)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L940), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L149), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L45), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L232), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L253), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L259)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L948), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L149), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L45), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L234), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L255), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L261)
 
 ### Wire layouts and validation
 
@@ -1094,9 +1094,9 @@ func Op(payload []byte) Opcode {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:940</summary>
+<details><summary>Apply — internal/game/state.go:948</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L940)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L948)
 
 ```go
 case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMobDrain, proto.SkillPartyMember, proto.SkillMobOther, proto.MobSkillUse, proto.MobSkillDrain, proto.MobSkillOther:
@@ -1170,9 +1170,9 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 
 </details>
 
-<details><summary>confirmedSystemChat — internal/app/system_chat.go:232</summary>
+<details><summary>confirmedSystemChat — internal/app/system_chat.go:234</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L232)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L234)
 
 ```go
 case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMobDrain, proto.SkillPartyMember, proto.SkillMobOther, proto.MobSkillUse, proto.MobSkillDrain, proto.MobSkillOther:
@@ -1256,9 +1256,9 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 
 </details>
 
-<details><summary>confirmedSystemChat — internal/app/system_chat.go:253</summary>
+<details><summary>confirmedSystemChat — internal/app/system_chat.go:255</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L253)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L255)
 
 ```go
 if proto.Op(p) == proto.MobSkillUse || proto.Op(p) == proto.MobSkillDrain || proto.Op(p) == proto.MobSkillOther {
@@ -1268,9 +1268,9 @@ if proto.Op(p) == proto.MobSkillUse || proto.Op(p) == proto.MobSkillDrain || pro
 
 </details>
 
-<details><summary>confirmedSystemChat — internal/app/system_chat.go:259</summary>
+<details><summary>confirmedSystemChat — internal/app/system_chat.go:261</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L259)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L261)
 
 ```go
 if proto.Op(p) == proto.SkillUse || proto.Op(p) == proto.SkillUseNoTarget || proto.Op(p) == proto.SkillUserDrain || proto.Op(p) == proto.SkillMobDrain || proto.Op(p) == proto.MobSkillUse || proto.Op(p) == proto.MobSkillDrain {
@@ -1298,7 +1298,7 @@ Source notes: Monster skill results: native handlers 0x57add0/0x579b80/0x57a2c0.
 
 **S→C serializers:** [buildMobSkillPacket (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L388)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L940), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L149), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L45), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L232), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L253), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L259)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L948), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L149), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L45), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L234), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L255), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L261)
 
 ### Wire layouts and validation
 
@@ -1401,9 +1401,9 @@ func Op(payload []byte) Opcode {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:940</summary>
+<details><summary>Apply — internal/game/state.go:948</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L940)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L948)
 
 ```go
 case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMobDrain, proto.SkillPartyMember, proto.SkillMobOther, proto.MobSkillUse, proto.MobSkillDrain, proto.MobSkillOther:
@@ -1477,9 +1477,9 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 
 </details>
 
-<details><summary>confirmedSystemChat — internal/app/system_chat.go:232</summary>
+<details><summary>confirmedSystemChat — internal/app/system_chat.go:234</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L232)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L234)
 
 ```go
 case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMobDrain, proto.SkillPartyMember, proto.SkillMobOther, proto.MobSkillUse, proto.MobSkillDrain, proto.MobSkillOther:
@@ -1563,9 +1563,9 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 
 </details>
 
-<details><summary>confirmedSystemChat — internal/app/system_chat.go:253</summary>
+<details><summary>confirmedSystemChat — internal/app/system_chat.go:255</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L253)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L255)
 
 ```go
 if proto.Op(p) == proto.MobSkillUse || proto.Op(p) == proto.MobSkillDrain || proto.Op(p) == proto.MobSkillOther {
@@ -1575,9 +1575,9 @@ if proto.Op(p) == proto.MobSkillUse || proto.Op(p) == proto.MobSkillDrain || pro
 
 </details>
 
-<details><summary>confirmedSystemChat — internal/app/system_chat.go:259</summary>
+<details><summary>confirmedSystemChat — internal/app/system_chat.go:261</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L259)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L261)
 
 ```go
 if proto.Op(p) == proto.SkillUse || proto.Op(p) == proto.SkillUseNoTarget || proto.Op(p) == proto.SkillUserDrain || proto.Op(p) == proto.SkillMobDrain || proto.Op(p) == proto.MobSkillUse || proto.Op(p) == proto.MobSkillDrain {
@@ -1605,7 +1605,7 @@ Source notes: Monster skill results: native handlers 0x57add0/0x579b80/0x57a2c0.
 
 **S→C serializers:** [buildMobSkillPacket (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L388)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L940), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L149), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L45), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L232), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L253)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L948), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L149), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L45), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L234), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L255)
 
 ### Wire layouts and validation
 
@@ -1708,9 +1708,9 @@ func Op(payload []byte) Opcode {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:940</summary>
+<details><summary>Apply — internal/game/state.go:948</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L940)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L948)
 
 ```go
 case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMobDrain, proto.SkillPartyMember, proto.SkillMobOther, proto.MobSkillUse, proto.MobSkillDrain, proto.MobSkillOther:
@@ -1784,9 +1784,9 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 
 </details>
 
-<details><summary>confirmedSystemChat — internal/app/system_chat.go:232</summary>
+<details><summary>confirmedSystemChat — internal/app/system_chat.go:234</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L232)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L234)
 
 ```go
 case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMobDrain, proto.SkillPartyMember, proto.SkillMobOther, proto.MobSkillUse, proto.MobSkillDrain, proto.MobSkillOther:
@@ -1870,9 +1870,9 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 
 </details>
 
-<details><summary>confirmedSystemChat — internal/app/system_chat.go:253</summary>
+<details><summary>confirmedSystemChat — internal/app/system_chat.go:255</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L253)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L255)
 
 ```go
 if proto.Op(p) == proto.MobSkillUse || proto.Op(p) == proto.MobSkillDrain || proto.Op(p) == proto.MobSkillOther {
@@ -2042,9 +2042,9 @@ Declarations: [packet.MobCurrentHitpoints](https://github.com/Spelunkern/Shaiya-
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildMobCurrentHP (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1567)
+**S→C serializers:** [buildMobCurrentHP (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1563)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1069)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1077)
 
 ### Wire layouts and validation
 
@@ -2052,7 +2052,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildMobCurrentHP — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1567)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1563)
 
 **Field operations in source order** — `w.U32(mobID)` → `w.U32(hp)`.
 
@@ -2092,9 +2092,9 @@ type MobHealth struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:1069</summary>
+<details><summary>Apply — internal/game/state.go:1077</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1069)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1077)
 
 ```go
 case proto.TargetMobHpUpdate, proto.MobCurrentHitpoints:
@@ -2121,9 +2121,9 @@ Declarations: [packet.MapNpcEnter](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildNpcEnter (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1369)
+**S→C serializers:** [buildNpcEnter (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1362)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L145)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L176)
 
 ### Wire layouts and validation
 
@@ -2131,7 +2131,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildNpcEnter — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1369)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1362)
 
 **Field operations in source order** — `w.U32(n.ID)` → `w.U8(n.Type)` → `w.U16(n.TypeID)` → `w.F32(n.PosX)` → `w.F32(n.PosY)` → `w.F32(n.PosZ)` → `w.U16(n.Angle)` → `w.Bool(true)`.
 
@@ -2156,7 +2156,7 @@ func buildNpcEnter(n *MapNpc) []byte {
 
 <details><summary>DecodeNpcEnter — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L328)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L338)
 
 **Field operations in source order** — `r.U32()` → `r.U8()` → `r.U16()` → `r.F32()` → `r.F32()` → `r.F32()` → `r.U16()` → `r.Bool()`.
 
@@ -2187,9 +2187,9 @@ type NpcSpawn struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:1303</summary>
+<details><summary>Apply — internal/game/state.go:1311</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311)
 
 ```go
 case proto.CharacterEnteredMap, proto.UserLeave, proto.MobLeave, proto.MapNpcLeave, proto.ChangeAppearance, proto.CharacterEquipment, proto.CharacterShape, proto.CharacterMove, proto.MobEnter, proto.GXMobEnter, proto.MobMove, proto.GXMobMove, proto.MapNpcEnter, proto.MapNpcMove, proto.MapNpcAttackPlayer, proto.MapNpcAttackMob:
@@ -2198,9 +2198,9 @@ case proto.CharacterEnteredMap, proto.UserLeave, proto.MobLeave, proto.MapNpcLea
 
 </details>
 
-<details><summary>applyEntitiesPacket — internal/game/state_entities_packets.go:145</summary>
+<details><summary>applyEntitiesPacket — internal/game/state_entities_packets.go:176</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L145)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L176)
 
 ```go
 case proto.MapNpcEnter:
@@ -2223,9 +2223,9 @@ Declarations: [packet.MapNpcLeave](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildNpcLeave (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1384)
+**S→C serializers:** [buildNpcLeave (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1377)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L40)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L40)
 
 ### Wire layouts and validation
 
@@ -2233,7 +2233,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildNpcLeave — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1384)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1377)
 
 **Field operations in source order** — `w.U32(id)`.
 
@@ -2249,7 +2249,7 @@ func buildNpcLeave(id uint32) []byte {
 
 <details><summary>DecodeU32 — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L197)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L207)
 
 **Field operations in source order** — `r.U32()`.
 
@@ -2261,9 +2261,9 @@ func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); retu
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:1303</summary>
+<details><summary>Apply — internal/game/state.go:1311</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311)
 
 ```go
 case proto.CharacterEnteredMap, proto.UserLeave, proto.MobLeave, proto.MapNpcLeave, proto.ChangeAppearance, proto.CharacterEquipment, proto.CharacterShape, proto.CharacterMove, proto.MobEnter, proto.GXMobEnter, proto.MobMove, proto.GXMobMove, proto.MapNpcEnter, proto.MapNpcMove, proto.MapNpcAttackPlayer, proto.MapNpcAttackMob:
@@ -2305,9 +2305,9 @@ Declarations: [packet.MapNpcMove](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildNpcMove (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1390)
+**S→C serializers:** [buildNpcMove (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1383)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L151)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L182)
 
 ### Wire layouts and validation
 
@@ -2315,7 +2315,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildNpcMove — server/internal/world/entities.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1390)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1383)
 
 **Field operations in source order** — `w.U32(n.ID)` → `w.U8(motion)` → `w.F32(n.PosX)` → `w.F32(n.PosY)` → `w.F32(n.PosZ)`.
 
@@ -2335,7 +2335,7 @@ func buildNpcMove(n *MapNpc, motion uint8) []byte {
 
 <details><summary>DecodeNpcMove — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L345)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L355)
 
 **Field operations in source order** — `r.U32()` → `r.U8()` → `r.F32()` → `r.F32()` → `r.F32()`.
 
@@ -2359,9 +2359,9 @@ type NpcMotion struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:1303</summary>
+<details><summary>Apply — internal/game/state.go:1311</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311)
 
 ```go
 case proto.CharacterEnteredMap, proto.UserLeave, proto.MobLeave, proto.MapNpcLeave, proto.ChangeAppearance, proto.CharacterEquipment, proto.CharacterShape, proto.CharacterMove, proto.MobEnter, proto.GXMobEnter, proto.MobMove, proto.GXMobMove, proto.MapNpcEnter, proto.MapNpcMove, proto.MapNpcAttackPlayer, proto.MapNpcAttackMob:
@@ -2370,9 +2370,9 @@ case proto.CharacterEnteredMap, proto.UserLeave, proto.MobLeave, proto.MapNpcLea
 
 </details>
 
-<details><summary>applyEntitiesPacket — internal/game/state_entities_packets.go:151</summary>
+<details><summary>applyEntitiesPacket — internal/game/state_entities_packets.go:182</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L151)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L182)
 
 ```go
 case proto.MapNpcMove:
@@ -2396,7 +2396,7 @@ Requests interaction with an NPC and sends the server talk response when applica
 
 Declarations: [packet.NpcTalk](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L141), [proto.NpcTalk](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L125).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L119)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L122)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -2408,7 +2408,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>idPacket — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L39)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L48)
 
 **Field operations in source order** — `w.U32(id)`.
 
@@ -2424,9 +2424,9 @@ func idPacket(op Opcode, id uint32) []byte {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:119</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:122</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L119)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L122)
 
 ```go
 case packet.NpcTalk:
@@ -2448,9 +2448,9 @@ Declarations: [packet.MapNpcAttackPlayer](https://github.com/Spelunkern/Shaiya-G
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildNpcAttack (server/internal/world/npc_guard.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npc_guard.go#L262)
+**S→C serializers:** [buildNpcAttack (server/internal/world/npc_guard.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npc_guard.go#L247)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L160), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L151)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L191), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L151)
 
 ### Wire layouts and validation
 
@@ -2458,7 +2458,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildNpcAttack — server/internal/world/npc_guard.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npc_guard.go#L262)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npc_guard.go#L247)
 
 **Field operations in source order** — `w.U8(1)` → `w.U32(npcID)` → `w.U32(target)` → `w.U16(uint16(min(hp, 65535)))`.
 
@@ -2481,7 +2481,7 @@ func buildNpcAttack(npcID, target uint32, mob bool, hp uint32) []byte {
 
 <details><summary>DecodeNpcAttack — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L357)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L367)
 
 **Field operations in source order** — `r.U8()` → `r.U32()` → `r.U32()` → `r.U16()`.
 
@@ -2505,9 +2505,9 @@ type NpcAttack struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:1303</summary>
+<details><summary>Apply — internal/game/state.go:1311</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311)
 
 ```go
 case proto.CharacterEnteredMap, proto.UserLeave, proto.MobLeave, proto.MapNpcLeave, proto.ChangeAppearance, proto.CharacterEquipment, proto.CharacterShape, proto.CharacterMove, proto.MobEnter, proto.GXMobEnter, proto.MobMove, proto.GXMobMove, proto.MapNpcEnter, proto.MapNpcMove, proto.MapNpcAttackPlayer, proto.MapNpcAttackMob:
@@ -2516,9 +2516,9 @@ case proto.CharacterEnteredMap, proto.UserLeave, proto.MobLeave, proto.MapNpcLea
 
 </details>
 
-<details><summary>applyEntitiesPacket — internal/game/state_entities_packets.go:160</summary>
+<details><summary>applyEntitiesPacket — internal/game/state_entities_packets.go:191</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L160)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L191)
 
 ```go
 case proto.MapNpcAttackPlayer, proto.MapNpcAttackMob:
@@ -2557,9 +2557,9 @@ Declarations: [packet.MapNpcAttackMob](https://github.com/Spelunkern/Shaiya-GX/b
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildNpcAttack (server/internal/world/npc_guard.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npc_guard.go#L262)
+**S→C serializers:** [buildNpcAttack (server/internal/world/npc_guard.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npc_guard.go#L247)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L160), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L151)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311), [applyEntitiesPacket (internal/game/state_entities_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L191), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L151)
 
 ### Wire layouts and validation
 
@@ -2567,7 +2567,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildNpcAttack — server/internal/world/npc_guard.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npc_guard.go#L262)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/npc_guard.go#L247)
 
 **Field operations in source order** — `w.U8(1)` → `w.U32(npcID)` → `w.U32(target)` → `w.U16(uint16(min(hp, 65535)))`.
 
@@ -2590,7 +2590,7 @@ func buildNpcAttack(npcID, target uint32, mob bool, hp uint32) []byte {
 
 <details><summary>DecodeNpcAttack — internal/proto/world.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L357)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/world.go#L367)
 
 **Field operations in source order** — `r.U8()` → `r.U32()` → `r.U32()` → `r.U16()`.
 
@@ -2614,9 +2614,9 @@ type NpcAttack struct {
 
 ### Dispatch and client processing
 
-<details><summary>Apply — internal/game/state.go:1303</summary>
+<details><summary>Apply — internal/game/state.go:1311</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1303)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1311)
 
 ```go
 case proto.CharacterEnteredMap, proto.UserLeave, proto.MobLeave, proto.MapNpcLeave, proto.ChangeAppearance, proto.CharacterEquipment, proto.CharacterShape, proto.CharacterMove, proto.MobEnter, proto.GXMobEnter, proto.MobMove, proto.GXMobMove, proto.MapNpcEnter, proto.MapNpcMove, proto.MapNpcAttackPlayer, proto.MapNpcAttackMob:
@@ -2625,9 +2625,9 @@ case proto.CharacterEnteredMap, proto.UserLeave, proto.MobLeave, proto.MapNpcLea
 
 </details>
 
-<details><summary>applyEntitiesPacket — internal/game/state_entities_packets.go:160</summary>
+<details><summary>applyEntitiesPacket — internal/game/state_entities_packets.go:191</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L160)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_entities_packets.go#L191)
 
 ```go
 case proto.MapNpcAttackPlayer, proto.MapNpcAttackMob:

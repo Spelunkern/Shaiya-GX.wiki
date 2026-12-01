@@ -92,7 +92,7 @@ or character-mode requirements for forge attempts.
 The exact shipped changes, including item keys and matching English descriptions,
 are in [`tools/data/forge-item-patches.csv`](https://github.com/Spelunkern/Shaiya-GX/blob/main/tools/data/forge-item-patches.csv).
 It includes both Type44 and Type100 variants of numbered linking hammers,
-common/operator hammers, extraction hammers and lapisias. Lapisias now stack to
+common/operator hammers, extraction hammers and lapisias. Lapisias stack to
 255; existing player quantities are not rewritten or automatically merged.
 
 `cmd/itempatch` applies that CSV to a native Item.SData, preserving every unrelated

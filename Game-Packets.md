@@ -2,7 +2,7 @@
 
 > Generated from Go source by `tools/generate_server_reference.py`; do not edit by hand.
 
-This reference covers **334 GX opcodes** in **15 families**, from login through live world traffic.
+This reference covers **335 GX opcodes** in **15 families**, from login through live world traffic.
 Each entry describes the packet’s purpose in GX and links the code for its payload, processing and client behavior. The same numeric opcode can have separate request and response bodies or different meanings in different session phases.
 
 - [Complete numeric index](Server-Opcodes) for lookup by hexadecimal opcode or source name.
@@ -26,7 +26,7 @@ Each entry describes the packet’s purpose in GX and links the code for its pay
 | [Chat and legacy administration](Protocol-Chat) | 16 |
 | [Relics, friends and PvP rewards](Protocol-Social) | 37 |
 | [Item Mall and account points](Protocol-Mall) | 6 |
-| [GX protocol extensions](Protocol-Extensions) | 45 |
+| [GX protocol extensions](Protocol-Extensions) | 46 |
 | [Login and world handshakes](Protocol-Authentication) | 7 |
 
 ## Reading an entry

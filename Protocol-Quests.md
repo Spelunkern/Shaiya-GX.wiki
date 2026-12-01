@@ -31,7 +31,7 @@ Declarations: [packet.QuestList](https://github.com/Spelunkern/Shaiya-GX/blob/ma
 
 **S→C serializers:** [questListPackets (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L254)
 
-**Client receive paths:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L651), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L11), [confirmedQuest (internal/app/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/quests.go#L112)
+**Client receive paths:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L652), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L11), [confirmedQuest (internal/app/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/quests.go#L112)
 
 ### Wire layouts and validation
 
@@ -128,9 +128,9 @@ case proto.CharacterList, proto.CharacterDetails, proto.LevelUpSelf, proto.Chara
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:651</summary>
+<details><summary>Apply — internal/game/state.go:652</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L651)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L652)
 
 ```go
 case proto.QuestList, proto.QuestFinishedList, proto.QuestStart, proto.QuestCounter, proto.QuestChoose, proto.QuestEnd:
@@ -186,11 +186,11 @@ Requests quest acceptance and reports the start of the quest.
 
 Declarations: [packet.QuestStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L135), [proto.QuestStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L119).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L111)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L114)
 
 **S→C serializers:** [startQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L446)
 
-**Client receive paths:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L651), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L33), [confirmedQuest (internal/app/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/quests.go#L122)
+**Client receive paths:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L652), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L33), [confirmedQuest (internal/app/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/quests.go#L122)
 
 ### Wire layouts and validation
 
@@ -378,9 +378,9 @@ func (s *Session) handleQuestStart(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:111</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:114</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L111)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L114)
 
 ```go
 case packet.QuestStart, packet.QuestStartAlt:
@@ -403,9 +403,9 @@ case proto.CharacterList, proto.CharacterDetails, proto.LevelUpSelf, proto.Chara
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:651</summary>
+<details><summary>Apply — internal/game/state.go:652</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L651)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L652)
 
 ```go
 case proto.QuestList, proto.QuestFinishedList, proto.QuestStart, proto.QuestCounter, proto.QuestChoose, proto.QuestEnd:
@@ -463,11 +463,11 @@ Requests quest completion and returns the outcome.
 
 Declarations: [packet.QuestEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L136), [proto.QuestEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L120).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L113)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L116)
 
 **S→C serializers:** [completeQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L618), [awardQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L720)
 
-**Client receive paths:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L651), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L60), [confirmedQuest (internal/app/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/quests.go#L150)
+**Client receive paths:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L652), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L60), [confirmedQuest (internal/app/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/quests.go#L150)
 
 ### Wire layouts and validation
 
@@ -726,9 +726,9 @@ func (s *Session) handleQuestEnd(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:113</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:116</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L113)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L116)
 
 ```go
 case packet.QuestEnd:
@@ -751,9 +751,9 @@ case proto.CharacterList, proto.CharacterDetails, proto.LevelUpSelf, proto.Chara
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:651</summary>
+<details><summary>Apply — internal/game/state.go:652</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L651)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L652)
 
 ```go
 case proto.QuestList, proto.QuestFinishedList, proto.QuestStart, proto.QuestCounter, proto.QuestChoose, proto.QuestEnd:
@@ -857,7 +857,7 @@ Accepts the alternate quest-start request form.
 
 Declarations: [packet.QuestStartAlt](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L137), [proto.QuestStartAlt](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L121).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L111)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L114)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -922,9 +922,9 @@ func (s *Session) handleQuestStart(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:111</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:114</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L111)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L114)
 
 ```go
 case packet.QuestStart, packet.QuestStartAlt:
@@ -945,7 +945,7 @@ Declarations: [packet.QuestCounter](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** [bumpQuestCounter (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L832), [questKillCount (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L851)
 
-**Client receive paths:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L651), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L42), [confirmedQuest (internal/app/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/quests.go#L140)
+**Client receive paths:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L652), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L42), [confirmedQuest (internal/app/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/quests.go#L140)
 
 ### Wire layouts and validation
 
@@ -1081,9 +1081,9 @@ case proto.CharacterList, proto.CharacterDetails, proto.LevelUpSelf, proto.Chara
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:651</summary>
+<details><summary>Apply — internal/game/state.go:652</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L651)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L652)
 
 ```go
 case proto.QuestList, proto.QuestFinishedList, proto.QuestStart, proto.QuestCounter, proto.QuestChoose, proto.QuestEnd:
@@ -1139,7 +1139,7 @@ Declarations: [packet.QuestFinishedList](https://github.com/Spelunkern/Shaiya-GX
 
 **S→C serializers:** [questListPackets (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L254)
 
-**Client receive paths:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L651), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L22)
+**Client receive paths:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L652), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L22)
 
 ### Wire layouts and validation
 
@@ -1231,9 +1231,9 @@ case proto.CharacterList, proto.CharacterDetails, proto.LevelUpSelf, proto.Chara
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:651</summary>
+<details><summary>Apply — internal/game/state.go:652</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L651)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L652)
 
 ```go
 case proto.QuestList, proto.QuestFinishedList, proto.QuestStart, proto.QuestCounter, proto.QuestChoose, proto.QuestEnd:
@@ -1270,11 +1270,11 @@ Requests selection of a quest reward option and handles the corresponding result
 
 Declarations: [packet.QuestChoose](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L139), [proto.QuestChoose](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L123).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L115)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L118)
 
 **S→C serializers:** [completeQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L618)
 
-**Client receive paths:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L651), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L54), [confirmedQuest (internal/app/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/quests.go#L145)
+**Client receive paths:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L652), [applyQuestsPacket (internal/game/state_quests_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_quests_packets.go#L54), [confirmedQuest (internal/app/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/quests.go#L145)
 
 ### Wire layouts and validation
 
@@ -1424,9 +1424,9 @@ func (s *Session) handleQuestChoose(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:115</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:118</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L115)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L118)
 
 ```go
 case packet.QuestChoose:
@@ -1449,9 +1449,9 @@ case proto.CharacterList, proto.CharacterDetails, proto.LevelUpSelf, proto.Chara
 
 </details>
 
-<details><summary>Apply — internal/game/state.go:651</summary>
+<details><summary>Apply — internal/game/state.go:652</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L651)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L652)
 
 ```go
 case proto.QuestList, proto.QuestFinishedList, proto.QuestStart, proto.QuestCounter, proto.QuestChoose, proto.QuestEnd:
@@ -1497,7 +1497,7 @@ Requests abandonment of an active quest.
 
 Declarations: [packet.QuestAbandon](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L140), [proto.QuestAbandon](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L124).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L117)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L120)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -1541,9 +1541,9 @@ func (s *Session) handleQuestAbandon(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:117</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:120</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L117)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L120)
 
 ```go
 case packet.QuestAbandon:

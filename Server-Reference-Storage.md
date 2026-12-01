@@ -212,6 +212,40 @@ type NewCharacter struct {
 
 </details>
 
+### class_progression.go
+
+[server/internal/db/class_progression.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/class_progression.go#L1)
+
+| Declaration | Responsibility / source comment |
+|---|---|
+| [`ClassKey`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/class_progression.go#L10)<br>`type ClassKey` | ClassKey identifies a playable race and job pair. |
+| [`StartingSkillPoints`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/class_progression.go#L12)<br>`const StartingSkillPoints = 5` | See the source definition and the subsystem ownership contract. |
+| [`Playable`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/class_progression.go#L14)<br>`func (k ClassKey) Playable() bool` | See the source definition and the subsystem ownership contract. |
+| [`Attributes`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/class_progression.go#L19)<br>`type Attributes` | See the source definition and the subsystem ownership contract. |
+| [`ClassProgression`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/class_progression.go#L23)<br>`type ClassProgression` | See the source definition and the subsystem ownership contract. |
+| [`loadClassStats`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/class_progression.go#L28)<br>`func loadClassStats(ctx context.Context, pool *sql.DB) (map[ClassKey]ClassProgression, error)` | See the source definition and the subsystem ownership contract. |
+
+<details><summary>Type definitions and owned fields</summary>
+
+```go
+type ClassKey struct{ Race, Job uint8 }
+```
+
+```go
+type Attributes struct {
+	Str, Dex, Rec, Int, Wis, Luc uint16
+}
+```
+
+```go
+type ClassProgression struct {
+	Base, PerLevel                          Attributes
+	StatPointsPerLevel, SkillPointsPerLevel uint16
+}
+```
+
+</details>
+
 ### db.go
 
 [server/internal/db/db.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/db.go#L1)
@@ -269,25 +303,25 @@ Direct GX dependencies: `internal/element`, `internal/itemstack`, `internal/pote
 | [`BaseItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L192)<br>`type BaseItem` | BaseItem is a BaseItemsDefs row: an item a new character of that family and job starts with, in inventory bag 1 at Slot. |
 | [`BaseItemKey`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L199)<br>`type BaseItemKey` | BaseItemKey indexes BaseItemsDefs by family (race) and job. |
 | [`Defs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L202)<br>`type Defs` | Defs holds every PS_GameDefs table the world needs. |
-| [`defsOnce`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L217)<br>`var defsOnce sync.Once` | See the source definition and the subsystem ownership contract. |
-| [`defs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L218)<br>`var defs *Defs` | See the source definition and the subsystem ownership contract. |
-| [`defsErr`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L219)<br>`var defsErr error` | See the source definition and the subsystem ownership contract. |
-| [`SetDefsForTest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L223)<br>`func SetDefsForTest(d *Defs)` | SetDefsForTest installs definitions without a database (unit tests). |
-| [`ReloadDefsForTest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L229)<br>`func ReloadDefsForTest() (*Defs, error)` | ReloadDefsForTest replaces test definitions with the database's again. |
-| [`Definitions`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L236)<br>`func Definitions() (*Defs, error)` | Definitions returns the cached definitions, loading them on first use. |
-| [`MustDefs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L242)<br>`func MustDefs() *Defs` | MustDefs is for code paths that run only after a successful startup load. |
-| [`clampU8`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L250)<br>`func clampU8(v int64) uint8` | See the source definition and the subsystem ownership contract. |
-| [`clampU16`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L254)<br>`func clampU16(v int64) uint16` | See the source definition and the subsystem ownership contract. |
-| [`normalizeSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L259)<br>`func normalizeSkill(s *SkillDef, defenceType, fixRange uint8, keep uint32, aggro uint16, need [15]uint8, shield uint8)` | normalizeSkill applies CGameData::LoadConstSkill's load-time rules. |
-| [`MobRespawnSeconds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L305)<br>`func MobRespawnSeconds(special uint8) uint64` | MobRespawnSeconds maps Mobs.Attackspecial3 to the respawn delay. |
-| [`loadDefs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L316)<br>`func loadDefs() (*Defs, error)` | See the source definition and the subsystem ownership contract. |
-| [`loadSkillCatalog`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L588)<br>`func loadSkillCatalog(ctx context.Context, pool *sql.DB, table, levelColumn string) (map[SkillKey]*SkillDef, error)` | See the source definition and the subsystem ownership contract. |
-| [`Item`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L646)<br>`func (d *Defs) Item(itemType, typeID uint8) *ItemDef` | Item returns the definition for (type, typeID), or nil. |
-| [`Skill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L649)<br>`func (d *Defs) Skill(skillID uint16, level uint8) *SkillDef` | Skill returns the definition for (skillID, level), or nil. |
-| [`NPCSkillWireLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L654)<br>`const NPCSkillWireLevel = 100` | NPCSkillWireLevel distinguishes NPC effects from player effects on the wire. |
-| [`NPCSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L657)<br>`func (d *Defs) NPCSkill(skillID uint16) *SkillDef` | NPCSkill selects rank one from the independent NPC catalog. |
-| [`EffectSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L662)<br>`func (d *Defs) EffectSkill(skillID uint16, wireLevel uint8) *SkillDef` | EffectSkill resolves a stored or transmitted effect's level discriminator. |
-| [`MobQuestItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L671)<br>`func MobQuestItem(index int32) ItemKey` | MobQuestItem decodes LoadConstMob's quest-only index. This is not the ordinary Type*1000+TypeID format. Native item IDs are truncated to a byte. |
+| [`defsOnce`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L218)<br>`var defsOnce sync.Once` | See the source definition and the subsystem ownership contract. |
+| [`defs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L219)<br>`var defs *Defs` | See the source definition and the subsystem ownership contract. |
+| [`defsErr`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L220)<br>`var defsErr error` | See the source definition and the subsystem ownership contract. |
+| [`SetDefsForTest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L224)<br>`func SetDefsForTest(d *Defs)` | SetDefsForTest installs definitions without a database (unit tests). |
+| [`ReloadDefsForTest`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L230)<br>`func ReloadDefsForTest() (*Defs, error)` | ReloadDefsForTest replaces test definitions with the database's again. |
+| [`Definitions`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L237)<br>`func Definitions() (*Defs, error)` | Definitions returns the cached definitions, loading them on first use. |
+| [`MustDefs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L243)<br>`func MustDefs() *Defs` | MustDefs is for code paths that run only after a successful startup load. |
+| [`clampU8`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L251)<br>`func clampU8(v int64) uint8` | See the source definition and the subsystem ownership contract. |
+| [`clampU16`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L255)<br>`func clampU16(v int64) uint16` | See the source definition and the subsystem ownership contract. |
+| [`normalizeSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L260)<br>`func normalizeSkill(s *SkillDef, defenceType, fixRange uint8, keep uint32, aggro uint16, need [15]uint8, shield uint8)` | normalizeSkill applies CGameData::LoadConstSkill's load-time rules. |
+| [`MobRespawnSeconds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L306)<br>`func MobRespawnSeconds(special uint8) uint64` | MobRespawnSeconds maps Mobs.Attackspecial3 to the respawn delay. |
+| [`loadDefs`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L317)<br>`func loadDefs() (*Defs, error)` | See the source definition and the subsystem ownership contract. |
+| [`loadSkillCatalog`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L594)<br>`func loadSkillCatalog(ctx context.Context, pool *sql.DB, table, levelColumn string) (map[SkillKey]*SkillDef, error)` | See the source definition and the subsystem ownership contract. |
+| [`Item`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L652)<br>`func (d *Defs) Item(itemType, typeID uint8) *ItemDef` | Item returns the definition for (type, typeID), or nil. |
+| [`Skill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L655)<br>`func (d *Defs) Skill(skillID uint16, level uint8) *SkillDef` | Skill returns the definition for (skillID, level), or nil. |
+| [`NPCSkillWireLevel`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L660)<br>`const NPCSkillWireLevel = 100` | NPCSkillWireLevel distinguishes NPC effects from player effects on the wire. |
+| [`NPCSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L663)<br>`func (d *Defs) NPCSkill(skillID uint16) *SkillDef` | NPCSkill selects rank one from the independent NPC catalog. |
+| [`EffectSkill`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L668)<br>`func (d *Defs) EffectSkill(skillID uint16, wireLevel uint8) *SkillDef` | EffectSkill resolves a stored or transmitted effect's level discriminator. |
+| [`MobQuestItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/defs.go#L677)<br>`func MobQuestItem(index int32) ItemKey` | MobQuestItem decodes LoadConstMob's quest-only index. This is not the ordinary Type*1000+TypeID format. Native item IDs are truncated to a byte. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -489,6 +523,7 @@ type BaseItemKey struct{ Family, Job uint8 }
 
 ```go
 type Defs struct {
+	Classes      map[ClassKey]ClassProgression
 	Items        map[ItemKey]*ItemDef
 	ItemsByGrade map[uint16][]*ItemDef
 	Skills       map[SkillKey]*SkillDef
@@ -553,17 +588,22 @@ Direct GX dependencies: `server/internal/config`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`sqlExecutor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L9)<br>`type sqlExecutor` | See the source definition and the subsystem ownership contract. |
-| [`CharacterChange`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L15)<br>`type CharacterChange` | CharacterChange is a plan made under the owning sessions' state locks. Nothing is published in memory or to clients until CommitGameplay succeeds. |
-| [`QuestCompletion`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L21)<br>`type QuestCompletion` | See the source definition and the subsystem ownership contract. |
-| [`CommitGameplay`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L29)<br>`func CommitGameplay(changes []CharacterChange, quest *QuestCompletion) error` | CommitGameplay makes both trade participants, or one quest's entire reward, durable together. Expected inventory and money protect against stale plans. |
-| [`commitGameplayTx`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L39)<br>`func commitGameplayTx(c context.Context, tx *sql.Tx, changes []CharacterChange, quest *QuestCompletion) error` | See the source definition and the subsystem ownership contract. |
-| [`requireOne`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L94)<br>`func requireOne(result sql.Result) error` | See the source definition and the subsystem ownership contract. |
-| [`sameItemState`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L105)<br>`func sameItemState(a, b Item) bool` | See the source definition and the subsystem ownership contract. |
-| [`sameInventory`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L109)<br>`func sameInventory(a, b []Item) bool` | See the source definition and the subsystem ownership contract. |
-| [`writeInventoryChange`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L130)<br>`func writeInventoryChange(c context.Context, tx *sql.Tx, change CharacterChange) error` | See the source definition and the subsystem ownership contract. |
-| [`CommitItems`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L192)<br>`func CommitItems(charID uint32, before, after []Item, consumedSlots ...[2]uint8) error` | CommitItems applies an inventory-only plan without overwriting character money/stats. Used by item grants whose character state is owned elsewhere. |
-| [`CommitStatusItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L212)<br>`func CommitStatusItem(change CharacterChange, buffs []AppliedBuff) error` | CommitStatusItem saves the consumed item and remaining effects together. |
+| [`sqlExecutor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L10)<br>`type sqlExecutor` | See the source definition and the subsystem ownership contract. |
+| [`CharacterChange`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L16)<br>`type CharacterChange` | CharacterChange is a plan made under the owning sessions' state locks. Nothing is published in memory or to clients until CommitGameplay succeeds. |
+| [`QuestCompletion`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L22)<br>`type QuestCompletion` | See the source definition and the subsystem ownership contract. |
+| [`CommitGameplay`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L30)<br>`func CommitGameplay(changes []CharacterChange, quest *QuestCompletion) error` | CommitGameplay makes both trade participants, or one quest's entire reward, durable together. Expected inventory and money protect against stale plans. |
+| [`commitGameplayTx`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L40)<br>`func commitGameplayTx(c context.Context, tx *sql.Tx, changes []CharacterChange, quest *QuestCompletion) error` | See the source definition and the subsystem ownership contract. |
+| [`requireOne`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L95)<br>`func requireOne(result sql.Result) error` | See the source definition and the subsystem ownership contract. |
+| [`sameItemState`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L106)<br>`func sameItemState(a, b Item) bool` | See the source definition and the subsystem ownership contract. |
+| [`sameInventory`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L110)<br>`func sameInventory(a, b []Item) bool` | See the source definition and the subsystem ownership contract. |
+| [`writeInventoryChange`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L131)<br>`func writeInventoryChange(c context.Context, tx *sql.Tx, change CharacterChange) error` | See the source definition and the subsystem ownership contract. |
+| [`CommitItems`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L193)<br>`func CommitItems(charID uint32, before, after []Item, consumedSlots ...[2]uint8) error` | CommitItems applies an inventory-only plan without overwriting character money/stats. Used by item grants whose character state is owned elsewhere. |
+| [`CommitStatusItem`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L213)<br>`func CommitStatusItem(change CharacterChange, buffs []AppliedBuff) error` | CommitStatusItem saves the consumed item and remaining effects together. |
+| [`PointCredit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L230)<br>`type PointCredit` | PointCredit adds item-mall points to an account inside a gameplay transaction (an AP card sold to a merchant). |
+| [`PointLogAPCard`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L237)<br>`const PointLogAPCard = 3` | PointLogAPCard is the PS_GameData_PointLog UseType of a redeemed AP card (1 and 2 are the original purchase and gift). |
+| [`MaxPoints`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L240)<br>`const MaxPoints = 1<<31 - 1` | MaxPoints is the largest balance PS_UserData_Users_Master.Point holds. |
+| [`ErrPointLimit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L243)<br>`var ErrPointLimit` | ErrPointLimit means the credit would exceed MaxPoints. |
+| [`CommitGameplayCredit`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/gameplay.go#L249)<br>`func CommitGameplayCredit(changes []CharacterChange, credit PointCredit) (uint32, error)` | CommitGameplayCredit commits the plan and the point credit together: the expected inventory guards against a second sale of the same cards, the balance is added in the database (never from session memory) and the credit is logged. It returns the new balance. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -586,6 +626,13 @@ type QuestCompletion struct {
 	CharacterID uint32
 	QuestID     uint16
 	Repeatable  bool
+}
+```
+
+```go
+type PointCredit struct {
+	UserUID, CharID, Amount uint32
+	Code                    string // item key, recorded in the point log
 }
 ```
 
@@ -852,8 +899,9 @@ Direct GX dependencies: `internal/blessingrules`, `internal/enchantrules`, `inte
 | [`removeGrowthModesMigration`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/migrations.go#L46)<br>`var removeGrowthModesMigration string` | See the source definition and the subsystem ownership contract. |
 | [`consumableStacksMigration`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/migrations.go#L49)<br>`var consumableStacksMigration string` | See the source definition and the subsystem ownership contract. |
 | [`forgeHammersMigration`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/migrations.go#L52)<br>`var forgeHammersMigration string` | See the source definition and the subsystem ownership contract. |
-| [`migrations`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/migrations.go#L54)<br>`var migrations` | See the source definition and the subsystem ownership contract. |
-| [`migrate`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/migrations.go#L237)<br>`func migrate(ctx context.Context, pool *sql.DB, steps []migration) error` | Base user_version=1 remains compatible with the distributed development seed. GX migrations have their own transactional, checksummed ledger. |
+| [`classProgressionMigration`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/migrations.go#L55)<br>`var classProgressionMigration string` | See the source definition and the subsystem ownership contract. |
+| [`migrations`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/migrations.go#L57)<br>`var migrations` | See the source definition and the subsystem ownership contract. |
+| [`migrate`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/migrations.go#L242)<br>`func migrate(ctx context.Context, pool *sql.DB, steps []migration) error` | Base user_version=1 remains compatible with the distributed development seed. GX migrations have their own transactional, checksummed ledger. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -1034,28 +1082,6 @@ Direct GX dependencies: `internal/proto`.
 type TeleportPoint struct {
 	Saved   bool
 	Map     uint16
-	X, Y, Z float32
-}
-```
-
-</details>
-
-### teleport_runes.go
-
-[server/internal/db/teleport_runes.go](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/teleport_runes.go#L1)
-
-Direct GX dependencies: `internal/teleportrunes`.
-
-| Declaration | Responsibility / source comment |
-|---|---|
-| [`TeleportRuneDestination`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/teleport_runes.go#L5)<br>`type TeleportRuneDestination` | See the source definition and the subsystem ownership contract. |
-| [`TeleportRunes`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/db/teleport_runes.go#L10)<br>`func TeleportRunes() (map[int16][2]TeleportRuneDestination, error)` | See the source definition and the subsystem ownership contract. |
-
-<details><summary>Type definitions and owned fields</summary>
-
-```go
-type TeleportRuneDestination struct {
-	MapID   uint16
 	X, Y, Z float32
 }
 ```
