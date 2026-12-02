@@ -2242,7 +2242,7 @@ Declarations: [proto.GXEnchantRules](https://github.com/Spelunkern/Shaiya-GX/blo
 
 Source notes: GXEnchantRules publishes server enchant bonuses for authoritative tooltips.
 
-**C→S receive adapters:** [frame (server/cmd/gx_login/main.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/cmd/gx_login/main.go#L224)
+**C→S receive adapters:** [frame (server/cmd/gx_login/main.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/cmd/gx_login/main.go#L226)
 
 **S→C serializers:** [sendEnchantRules (server/internal/world/enchant_rules.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/enchant_rules.go#L80)
 
@@ -2387,9 +2387,9 @@ func Decode(payload []byte) (string, string, error) {
 
 ### Dispatch and client processing
 
-<details><summary>frame — server/cmd/gx_login/main.go:224</summary>
+<details><summary>frame — server/cmd/gx_login/main.go:226</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/cmd/gx_login/main.go#L224)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/cmd/gx_login/main.go#L226)
 
 ```go
 case packet.LoginRequest, packet.Opcode(authwire.Opcode):

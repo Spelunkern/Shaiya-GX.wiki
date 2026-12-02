@@ -2,7 +2,7 @@
 
 ## [Download the complete portable — Client + Server + Data](https://drive.google.com/file/d/13WCaePY_u8RnW8_WalPb2gEyTnqxDhBJ/view?usp=sharing)
 
-**gx-v0.1.26 for Windows, Linux and macOS (Apple Silicon and Intel).** This
+**gx-v0.1.26 for Windows and Linux.** This
 Google Drive package includes the clients, GX Server, GX Studio, client game
 data, fonts and the development database.
 **Everything is included; no separate data download is needed.**
@@ -13,27 +13,22 @@ Shaiya GX Portable/
   Client/
     Shaiya GX                        Linux
     Shaiya GX.exe                    Windows
-    Shaiya GX (Apple Silicon).app    macOS
-    Shaiya GX (Intel).app            macOS
     data/                            shared by every client
   Server/
     build/                           Linux and Windows
-    build/macos-arm64/  build/macos-amd64/
     data/
-    Start GX Server.sh / .bat / .command
+    Start GX Server.sh / .bat
   GX Studio/
-  Start GX Studio.sh / .bat / .command
+  Start GX Studio.sh / .bat
 ```
 
 Start the server with `Server/Start GX Server.bat` on Windows,
-`Server/Start GX Server.sh` on Linux or `Server/Start GX Server.command` on macOS,
+or `Server/Start GX Server.sh` on Linux,
 then enter `start server` in the console. Open the client for your system in `Client/`.
-Keep `Client/data/` beside the clients. The macOS apps are ad hoc signed, not
-notarized: if macOS blocks the first launch, allow it in System Settings →
-Privacy & Security.
+Keep `Client/data/` beside the clients.
 
 **Latest binary update: [GitHub Releases](https://github.com/Spelunkern/Shaiya-GX/releases/latest).**
-The Drive portable includes [GX Studio](https://github.com/Spelunkern/GX-Studio/releases) for every platform in `GX Studio/`.
+The Drive portable includes [GX Studio](https://github.com/Spelunkern/GX-Studio/releases) in `GX Studio/`.
 
 Client packages now include `data/Vehicle/bones.ini` alongside fonts; merge both.
 Server packages include the pinned player and structural dungeon mob
@@ -45,11 +40,11 @@ has the same `Client/` and `Server/` layout, with fonts and the server seed/maps
 Supply loose client data matching the binary release. Original client
 resources are not included in the source repository or GitHub binary archives.
 
-[GitHub releases](https://github.com/Spelunkern/Shaiya-GX/releases/latest) provide updated packages with external fonts for each OS, including Apple Silicon and Intel Macs since gx-v0.1.26, with `SHA256SUMS.txt`. On macOS, keep `data/` beside `Shaiya GX.app`. To update, close the client, extract the appropriate package and replace that OS's executable and merge the included `data/fonts/` into your existing `data/`. Retain the accompanying notices and licenses. The GitHub client packages include fonts, authored mount bindings and licenses, but no original game artwork/audio/maps or server database; GX Server is already included in the complete Drive package.
+[GitHub releases](https://github.com/Spelunkern/Shaiya-GX/releases/latest) provide updated packages with external fonts for Linux and Windows, with `SHA256SUMS.txt`. To update, close the client, extract the appropriate package and replace that OS's executable. Merge the included `data/fonts/` into your existing `data/`. Retain the accompanying notices and licenses. The GitHub client packages include fonts, authored mount bindings and licenses, but no original game artwork/audio/maps or server database; GX Server is already included in the complete Drive package.
 
 Both executables can share the same folder and `data/` directory. Keep the included licenses and notices when redistributing. Start GX Server separately, then open the executable for your OS. The client defaults to login address 127.0.0.1:31000; use `-login IP:PORT` and `-world-port PORT` for another server. Fonts are external resources in `data/fonts/`, including lazy Unicode and colour-emoji fallbacks. Preserve that directory and its license files with the data pack. Vorbis decoding is built in. No launcher, Go installation or media tools are needed.
 
-Windows requires a 64-bit OS and a GPU driver supporting OpenGL 3.3 Core. Linux requires a 64-bit OS, OpenGL 3.3 Core, ALSA and the X11/Wayland graphics libraries. The published Linux build targets the Ubuntu 24.04 runner; use glibc 2.39 or newer. An executable built locally on another Linux distribution may have different runtime requirements. If an archive tool loses execute permissions on Linux, run `chmod +x 'Shaiya GX'`. Older release binaries retain the graphics requirements listed in their release notes.
+Current Linux and Windows clients require a Vulkan 1.3-capable GPU and driver. Their shaders are embedded in the executable. Linux also needs ALSA and X11/Wayland runtime libraries. The published Linux build targets Ubuntu 24.04 (glibc 2.39); a local build may have different requirements. If extraction loses execute permissions, run `chmod +x 'Shaiya GX'`. The gx-v0.1.26 complete portable uses OpenGL 3.3 Core.
 
 The executable discovers adjacent data independently of the working directory. For development, `-data PATH` or `SHAIYA_DATA` overrides it. Compatible data uses PNG interface images and cursors, Ogg Vorbis audio, and an EP5 `Character/Skill.SData`. Legacy SAH/SAF archives do not load directly.
 

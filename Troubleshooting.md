@@ -6,8 +6,7 @@ The client writes `logs/client.log` beside its executable and retains the previo
 session in `client.previous.log`. If the installation is read-only, it tries
 `Shaiya GX/logs` under the user cache directory, then `shaiya-gx-logs` under the
 temporary directory. The header records the build, OS version, architecture,
-CPU model, logical CPU count and physical RAM. The OpenGL renderer and driver
-appear as soon as graphics initialization begins. The log records the selected
+CPU model, logical CPU count and physical RAM. The log names the Vulkan adapter after graphics initialization. The log records the selected
 data directory and diagnostic errors. It omits command arguments and account
 credentials. Runtime crash output also goes to the log.
 
@@ -27,31 +26,9 @@ blocking desktop dialog.
 
 ### Graphics startup
 
-GX requests an OpenGL 3.3 Core context through GLFW on Linux, Windows and
-macOS. The client uses GLSL 330 shaders and checks for optional capabilities
-such as native clip control and DDS compression. It handles the depth
-convention in GLSL when clip control is unavailable and uploads decoded RGBA8
-levels when native DDS compression is unavailable.
-
-Run `-gl-check` to verify context creation, startup shader compilation, sprite
-output and swap without loading game data. In PowerShell, run
-`& '.\Shaiya GX.exe' -gl-check`. Include `logs/client.log` when reporting a
-graphics issue.
-
-- A `create WGL context` error points to window or driver
-  initialization. Include the complete error and the graphics adapter and
-  driver from Windows.
-- `load OpenGL entry points` names the command the current driver could not
-  resolve. GX resolves its commands through the current GLFW context.
-- With `-verbose`, the last `OpenGL compiling` or `OpenGL linking` entry can
-  identify the shader involved in a native crash. Include the whole log so the driver version
-  and selected paths are available.
-- After `Client ready`, include the step and scene where the problem
-  occurs and a capture of the result. Pass `-gldebug` on a second run to record
-  graphics API messages from the driver.
-- An incomplete color/depth framebuffer logs the target size and status.
-  GX falls back to direct rendering or basic water and tries again when
-  the relevant target size changes.
+The current Linux and Windows clients require a Vulkan 1.3 driver.
+Run `-vk-check` to check device startup and sprite rendering without game
+artwork. In PowerShell, run `& '.\Shaiya GX.exe' -vk-check`.
 
 ## Linking example
 

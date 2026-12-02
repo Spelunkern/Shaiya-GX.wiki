@@ -2011,7 +2011,7 @@ if op == proto.UseItem {
 				if sk, ok := a.skillDefs[sdata.SkillKey{ID: d.Range, Level: d.AttackTime}]; ok && sk.Effect == 4 {
 					a.markCombatAction()
 					if a.wv != nil {
-						a.confirmAttackStop()
+						a.confirmSkillStop(0)
 					}
 				}
 			}
@@ -3077,7 +3077,7 @@ func (s *Session) beginSkill(op packet.Opcode, k db.CharacterSkill, def *db.Skil
 
 <details><summary>Preview — internal/app/preview.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/preview.go#L16)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/preview.go#L33)
 
 ```go
 func (a *App) Preview(name string) error {
@@ -3088,6 +3088,9 @@ func (a *App) Preview(name string) error {
 		}
 		a.inventory.open = false
 		a.openGameMenu()
+		if page == ui.MenuGraphics && a.cfg.ParityCapture {
+			a.gameMenu.SetDisplayModes([]platform.DisplayMode{{Width: 1024, Height: 768}, {Width: 1280, Height: 720}})
+		}
 		a.gameMenu.Open(page)
 		return nil
 	}
@@ -3236,11 +3239,12 @@ func (a *App) Preview(name string) error {
 		if a.wv.world == nil {
 			return fmt.Errorf("recording map 19 missing")
 		}
-		actor, err := scene.BuildCharacter(a.assets, scene.Appearance{Race: 0, Job: 5, Gender: 0, Height: 2, Face: 1, Hair: 1, Helmet: -1, Upper: 20, Lower: 20, Hand: 20, Foot: 20}, "000_normal")
+		appearance := scene.Appearance{Race: 0, Job: 5, Gender: 0, Height: 2, Face: 1, Hair: 1, Helmet: -1, Upper: 20, Lower: 20, Hand: 20, Foot: 20}
+		actor, err := a.buildWorldCharacter(appearance, "000_normal")
 		if err != nil {
 			return err
 		}
-		a.wv.self = actor
+		a.wv.self, a.wv.selfAppearance = actor, appearance
 		a.wv.facing = render.V3{0, 0, -1}
 		a.wv.eye = a.wv.pos.Add(render.V3{0, 1.5, -4})
 		if name == "world-recording-next" {
@@ -3277,6 +3281,7 @@ func (a *App) Preview(name string) error {
 			return err
 		}
 		a.wv.eye = a.wv.pos.Add(render.V3{3, 7, -7})
+		a.wv.snapRenderedCamera()
 		return nil
 	}
 	if name == "world-water" || name == "world-water-next" {
@@ -3284,8 +3289,9 @@ func (a *App) Preview(name string) error {
 			return err
 		}
 		v := a.wv
-		v.pos = render.V3{1100, v.world.Height(1100, 420), 420}
+		v.place(render.V3{1100, v.world.Height(1100, 420), 420})
 		v.eye = v.pos.Add(render.V3{0, 25, -20})
+		v.snapRenderedCamera()
 		if name == "world-water-next" {
 			v.world.Update(.12)
 		}
@@ -3386,7 +3392,7 @@ func (a *App) Preview(name string) error {
 		}
 		a.screen = screenWorld
 		a.enterWorld()
-		if strings.HasPrefix(name, "world-eager") {
+		if strings.HasPrefix(name, "world-eager") && a.loadMap == nil {
 			a.wv.world.Close()
 			var err error
 			a.wv.world, err = scene.LoadField(a.assets, "1")
@@ -3403,7 +3409,9 @@ func (a *App) Preview(name string) error {
 		a.login.ID.Text, a.login.Password.Text = "admin1", "secret"
 	case "login-settled":
 		a.login.ID.Text, a.login.Password.Text = "admin1", "secret"
-		if ls := a.loginBackdrop(); ls != nil {
+		if a.skipLoginCamera != nil {
+			a.skipLoginCamera()
+		} else if ls := a.loginBackdrop(); ls != nil {
 			ls.Camera.Skip()
 		}
 	case "servers":
@@ -3442,6 +3450,7 @@ func (a *App) Preview(name string) error {
 			}
 			a.state.Chat = append(a.state.Chat, game.ChatLine{Op: proto.ChatNormal, Sender: "Player3", Text: "A longer message wraps onto another line instead of disappearing outside the window."})
 			a.chatOpen, a.chatInput.Text = true, "/party Ready to go?"
+			a.chatUI.KeepCaretVisible = a.cfg.ParityCapture
 		}
 		for i := uint32(0); i < 2; i++ {
 			a.state.Entities[i+2] = &game.Entity{Kind: game.KindUser, ID: i + 2, X: selectActorPos[0] + float32(i)*1.5, Y: selectActorPos[1], Z: selectActorPos[2], Shape: &proto.UserShape{ID: i + 2, Name: fmt.Sprintf("Player%d", i+2), Race: uint8(i), Gender: uint8(i), Class: 3 * uint8(i), Height: 2}}
@@ -3478,11 +3487,11 @@ func (a *App) Preview(name string) error {
 			sh.Class = 5
 			sh.Name = "Casting Ice Arrow"
 			delete(a.state.Entities, 3)
-			actor, err := scene.BuildCharacter(a.assets, a.appearance(&proto.CharacterSlot{Race: sh.Race, Class: sh.Class, Height: sh.Height}), "000_normal")
-			if err != nil {
-				return err
+			a.prepareRemotePlayers()
+			actor := a.playerActor(2)
+			if actor == nil {
+				return fmt.Errorf("%s: missing preview actor", name)
 			}
-			a.wv.actors = map[uint32]*remoteActor{2: {shape: *sh, character: actor}}
 			a.state.LastCast = proto.SkillCast{Source: 2, Target: 2, ID: 37, Level: 1}
 			a.confirmedAnimation(proto.NewWriter(proto.SkillCastStarted).Bytes())
 			a.confirmedEffects(proto.NewWriter(proto.SkillCastStarted).Bytes())
@@ -3495,11 +3504,10 @@ func (a *App) Preview(name string) error {
 			sh.Class = 5
 			sh.Name = "Ice Arrow"
 			delete(a.state.Entities, 3)
-			actor, err := scene.BuildCharacter(a.assets, a.appearance(&proto.CharacterSlot{Race: sh.Race, Class: sh.Class, Height: sh.Height}), "000_normal")
-			if err != nil {
-				return err
+			a.prepareRemotePlayers()
+			if a.playerActor(2) == nil {
+				return fmt.Errorf("%s: missing preview actor", name)
 			}
-			a.wv.actors = map[uint32]*remoteActor{2: {shape: *sh, character: actor}}
 			a.state.Entities[11] = &game.Entity{Kind: game.KindMob, ID: 11, TypeID: 2009, X: selectActorPos[0] + 3, Y: selectActorPos[1], Z: selectActorPos[2]}
 			a.state.LastSkill = proto.SkillResult{Source: 2, Target: 11, ID: 37, Level: 1, HP: 57}
 			packet := proto.NewWriter(proto.SkillUse).Bytes()
@@ -3519,11 +3527,10 @@ func (a *App) Preview(name string) error {
 				sh.Name = "Bash"
 			}
 			delete(a.state.Entities, 3)
-			actor, err := scene.BuildCharacter(a.assets, a.appearance(&proto.CharacterSlot{Race: sh.Race, Class: sh.Class, Height: sh.Height}), "000_normal")
-			if err != nil {
-				return err
+			a.prepareRemotePlayers()
+			if a.playerActor(2) == nil {
+				return fmt.Errorf("%s: missing preview actor", name)
 			}
-			a.wv.actors = map[uint32]*remoteActor{2: {shape: *sh, character: actor}}
 			a.state.Entities[11] = &game.Entity{Kind: game.KindMob, ID: 11, TypeID: 2009, X: selectActorPos[0] + 3, Y: selectActorPos[1], Z: selectActorPos[2]}
 			r := proto.SkillResult{Source: 2, Target: 11, ID: 57, Level: 1, HP: 57}
 			if name == "world-self-effect" {
@@ -3977,7 +3984,7 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 			return
 		}
 		if r.Source == a.state.SelfID && r.Result <= 4 && !(r.Result == 3 && r.Target == 0) {
-			a.confirmAttackStop()
+			a.confirmSkillStop(r.Target)
 		}
 		if prediction, current := a.takeInstantPrediction(r); prediction != nil {
 			if current {
@@ -4324,7 +4331,7 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 			return
 		}
 		if r.Source == a.state.SelfID && r.Result <= 4 && !(r.Result == 3 && r.Target == 0) {
-			a.confirmAttackStop()
+			a.confirmSkillStop(r.Target)
 		}
 		if prediction, current := a.takeInstantPrediction(r); prediction != nil {
 			if current {
@@ -5122,7 +5129,7 @@ func UseSkillPacket(number uint8, target uint32, userTarget bool) []byte {
 
 <details><summary>Preview — internal/app/preview.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/preview.go#L16)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/preview.go#L33)
 
 ```go
 func (a *App) Preview(name string) error {
@@ -5133,6 +5140,9 @@ func (a *App) Preview(name string) error {
 		}
 		a.inventory.open = false
 		a.openGameMenu()
+		if page == ui.MenuGraphics && a.cfg.ParityCapture {
+			a.gameMenu.SetDisplayModes([]platform.DisplayMode{{Width: 1024, Height: 768}, {Width: 1280, Height: 720}})
+		}
 		a.gameMenu.Open(page)
 		return nil
 	}
@@ -5281,11 +5291,12 @@ func (a *App) Preview(name string) error {
 		if a.wv.world == nil {
 			return fmt.Errorf("recording map 19 missing")
 		}
-		actor, err := scene.BuildCharacter(a.assets, scene.Appearance{Race: 0, Job: 5, Gender: 0, Height: 2, Face: 1, Hair: 1, Helmet: -1, Upper: 20, Lower: 20, Hand: 20, Foot: 20}, "000_normal")
+		appearance := scene.Appearance{Race: 0, Job: 5, Gender: 0, Height: 2, Face: 1, Hair: 1, Helmet: -1, Upper: 20, Lower: 20, Hand: 20, Foot: 20}
+		actor, err := a.buildWorldCharacter(appearance, "000_normal")
 		if err != nil {
 			return err
 		}
-		a.wv.self = actor
+		a.wv.self, a.wv.selfAppearance = actor, appearance
 		a.wv.facing = render.V3{0, 0, -1}
 		a.wv.eye = a.wv.pos.Add(render.V3{0, 1.5, -4})
 		if name == "world-recording-next" {
@@ -5322,6 +5333,7 @@ func (a *App) Preview(name string) error {
 			return err
 		}
 		a.wv.eye = a.wv.pos.Add(render.V3{3, 7, -7})
+		a.wv.snapRenderedCamera()
 		return nil
 	}
 	if name == "world-water" || name == "world-water-next" {
@@ -5329,8 +5341,9 @@ func (a *App) Preview(name string) error {
 			return err
 		}
 		v := a.wv
-		v.pos = render.V3{1100, v.world.Height(1100, 420), 420}
+		v.place(render.V3{1100, v.world.Height(1100, 420), 420})
 		v.eye = v.pos.Add(render.V3{0, 25, -20})
+		v.snapRenderedCamera()
 		if name == "world-water-next" {
 			v.world.Update(.12)
 		}
@@ -5431,7 +5444,7 @@ func (a *App) Preview(name string) error {
 		}
 		a.screen = screenWorld
 		a.enterWorld()
-		if strings.HasPrefix(name, "world-eager") {
+		if strings.HasPrefix(name, "world-eager") && a.loadMap == nil {
 			a.wv.world.Close()
 			var err error
 			a.wv.world, err = scene.LoadField(a.assets, "1")
@@ -5448,7 +5461,9 @@ func (a *App) Preview(name string) error {
 		a.login.ID.Text, a.login.Password.Text = "admin1", "secret"
 	case "login-settled":
 		a.login.ID.Text, a.login.Password.Text = "admin1", "secret"
-		if ls := a.loginBackdrop(); ls != nil {
+		if a.skipLoginCamera != nil {
+			a.skipLoginCamera()
+		} else if ls := a.loginBackdrop(); ls != nil {
 			ls.Camera.Skip()
 		}
 	case "servers":
@@ -5487,6 +5502,7 @@ func (a *App) Preview(name string) error {
 			}
 			a.state.Chat = append(a.state.Chat, game.ChatLine{Op: proto.ChatNormal, Sender: "Player3", Text: "A longer message wraps onto another line instead of disappearing outside the window."})
 			a.chatOpen, a.chatInput.Text = true, "/party Ready to go?"
+			a.chatUI.KeepCaretVisible = a.cfg.ParityCapture
 		}
 		for i := uint32(0); i < 2; i++ {
 			a.state.Entities[i+2] = &game.Entity{Kind: game.KindUser, ID: i + 2, X: selectActorPos[0] + float32(i)*1.5, Y: selectActorPos[1], Z: selectActorPos[2], Shape: &proto.UserShape{ID: i + 2, Name: fmt.Sprintf("Player%d", i+2), Race: uint8(i), Gender: uint8(i), Class: 3 * uint8(i), Height: 2}}
@@ -5523,11 +5539,11 @@ func (a *App) Preview(name string) error {
 			sh.Class = 5
 			sh.Name = "Casting Ice Arrow"
 			delete(a.state.Entities, 3)
-			actor, err := scene.BuildCharacter(a.assets, a.appearance(&proto.CharacterSlot{Race: sh.Race, Class: sh.Class, Height: sh.Height}), "000_normal")
-			if err != nil {
-				return err
+			a.prepareRemotePlayers()
+			actor := a.playerActor(2)
+			if actor == nil {
+				return fmt.Errorf("%s: missing preview actor", name)
 			}
-			a.wv.actors = map[uint32]*remoteActor{2: {shape: *sh, character: actor}}
 			a.state.LastCast = proto.SkillCast{Source: 2, Target: 2, ID: 37, Level: 1}
 			a.confirmedAnimation(proto.NewWriter(proto.SkillCastStarted).Bytes())
 			a.confirmedEffects(proto.NewWriter(proto.SkillCastStarted).Bytes())
@@ -5540,11 +5556,10 @@ func (a *App) Preview(name string) error {
 			sh.Class = 5
 			sh.Name = "Ice Arrow"
 			delete(a.state.Entities, 3)
-			actor, err := scene.BuildCharacter(a.assets, a.appearance(&proto.CharacterSlot{Race: sh.Race, Class: sh.Class, Height: sh.Height}), "000_normal")
-			if err != nil {
-				return err
+			a.prepareRemotePlayers()
+			if a.playerActor(2) == nil {
+				return fmt.Errorf("%s: missing preview actor", name)
 			}
-			a.wv.actors = map[uint32]*remoteActor{2: {shape: *sh, character: actor}}
 			a.state.Entities[11] = &game.Entity{Kind: game.KindMob, ID: 11, TypeID: 2009, X: selectActorPos[0] + 3, Y: selectActorPos[1], Z: selectActorPos[2]}
 			a.state.LastSkill = proto.SkillResult{Source: 2, Target: 11, ID: 37, Level: 1, HP: 57}
 			packet := proto.NewWriter(proto.SkillUse).Bytes()
@@ -5564,11 +5579,10 @@ func (a *App) Preview(name string) error {
 				sh.Name = "Bash"
 			}
 			delete(a.state.Entities, 3)
-			actor, err := scene.BuildCharacter(a.assets, a.appearance(&proto.CharacterSlot{Race: sh.Race, Class: sh.Class, Height: sh.Height}), "000_normal")
-			if err != nil {
-				return err
+			a.prepareRemotePlayers()
+			if a.playerActor(2) == nil {
+				return fmt.Errorf("%s: missing preview actor", name)
 			}
-			a.wv.actors = map[uint32]*remoteActor{2: {shape: *sh, character: actor}}
 			a.state.Entities[11] = &game.Entity{Kind: game.KindMob, ID: 11, TypeID: 2009, X: selectActorPos[0] + 3, Y: selectActorPos[1], Z: selectActorPos[2]}
 			r := proto.SkillResult{Source: 2, Target: 11, ID: 57, Level: 1, HP: 57}
 			if name == "world-self-effect" {
@@ -5828,7 +5842,7 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 			return
 		}
 		if r.Source == a.state.SelfID && r.Result <= 4 && !(r.Result == 3 && r.Target == 0) {
-			a.confirmAttackStop()
+			a.confirmSkillStop(r.Target)
 		}
 		if prediction, current := a.takeInstantPrediction(r); prediction != nil {
 			if current {
@@ -6175,7 +6189,7 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 			return
 		}
 		if r.Source == a.state.SelfID && r.Result <= 4 && !(r.Result == 3 && r.Target == 0) {
-			a.confirmAttackStop()
+			a.confirmSkillStop(r.Target)
 		}
 		if prediction, current := a.takeInstantPrediction(r); prediction != nil {
 			if current {

@@ -4,80 +4,54 @@ Run commands from the repository root unless noted. Client and server share the 
 
 ## Linux
 
-Install Go, GCC, `pkg-config`, OpenGL development headers, X11, Wayland/xkbcommon headers and ALSA development libraries. For Debian/Ubuntu:
+Install Go, GCC, pkg-config, Vulkan, X11, Wayland and ALSA development libraries. For Debian/Ubuntu:
 
 ```sh
-sudo apt-get install build-essential pkg-config libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev libasound2-dev
+sudo apt-get install build-essential pkg-config libvulkan-dev mesa-vulkan-drivers xorg-dev libwayland-dev libxkbcommon-dev libasound2-dev
 ./tools/build.sh
 ```
 
-The script runs vet and unit tests. It builds `build/Shaiya GX`,
-`build/shaiyacli`, `build/assets` and the three
-GX Server programs in `server/build/`. On other distributions install the
-equivalent packages. The client needs an OpenGL 3.3 Core-capable GPU and driver.
-To build the terminal-only server programs with Go and CGO disabled, use
-`./server/tools/build.sh`.
-
-## Portable runtime requirements
-
-GX Server's login, world and terminal console are built with CGO=0. Prebuilt
-server programs require no desktop, OpenGL, C compiler or separate database
-library. Run `build/gx_console[.exe]`, then enter `start server` or
-`shutdown server`. Closing the console leaves the services running.
-
-The client needs system graphics/audio libraries and a working OpenGL 3.3 Core driver.
-Windows users should install their GPU vendor's driver. No Go toolchain or build
-headers are needed to run prebuilt programs. Older released packages may still
-contain the removed graphical controller; use their included terminal console.
+The script runs vet and unit tests. It produces `build/client/Shaiya GX`, the client
+utilities in `build/` and the three GX Server programs in `server/build/`.
+Use `./tools/build.sh --client` to build only the game. The Linux build uses
+the GLFW `vulkan` build tag. Set `GX_CLIENT_OUTPUT` to choose a destination.
 
 ## Windows (native)
 
-Install the Go 1.27.4 amd64 toolchain and a 64-bit MinGW-w64 GCC (for example MSYS2 UCRT64's `mingw-w64-ucrt-x86_64-gcc`). Add Go and that GCC's `bin` directory to your PowerShell PATH, then confirm:
+Install Go 1.27.4 amd64 and MSYS2 UCRT64. Install `mingw-w64-ucrt-x86_64-gcc`
+in the UCRT64 shell, then put Go and the UCRT64 `bin` directory on your
+PowerShell PATH.
 
 ```powershell
-go version
-gcc --version
-$env:CGO_ENABLED = '1'
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1
 ```
 
-Use 64-bit MinGW-w64 GCC for CGO. The script builds `build/Shaiya GX.exe`,
-`build/shaiyacli.exe`, `build/assets.exe` and
-`server/build/gx_{login,world,console}.exe`. Server programs build with Go and
-CGO disabled. The client uses Windows audio. Run the client from a desktop
-session with your GPU vendor's OpenGL 3.3 Core driver.
+The script builds `build/client/Shaiya GX.exe`, the client utilities in
+`build/` and GX Server in `server/build/`.
 
-## macOS client bundle
+## Graphics and runtime requirements
 
-On a Mac with Go 1.27.4 and the Xcode Command Line Tools, run
-`./tools/build-macos.sh`. It creates an ad hoc signed
-`build/macos-arm64/Shaiya GX.app` for Apple Silicon. The bundle targets
-macOS 13 Ventura or later. Set `GX_MAC_ARCH=amd64`
-to build the Intel bundle. Place your loose `data/` directory, including the
-external font pack, beside the app in a writable folder.
-`python3 tools/package_client.py --platform macos-arm64` (or `macos-amd64`)
-packages the built bundle with the font pack and notices, like the other
-client archives; releases publish both. `CONFIG.INI` and
-client logs are also stored beside the app. The bundle connects to a GX Server
-using the ordinary client settings.
+The game client uses native Vulkan 1.3 on Linux and Windows. Install a
+Vulkan 1.3-capable GPU driver for your platform. The client embeds its SPIR-V
+shaders. Regenerate them after shader changes with
+`go generate ./internal/render/shaders` and `glslc` on PATH.
 
-## Windows cross build from Linux
+Run `'./build/client/Shaiya GX' -vk-check` on Linux or
+`& '.\build\client\Shaiya GX.exe' -vk-check` in PowerShell to verify device
+startup and sprite rendering without game artwork. Add `-vk-validation`
+when the Khronos validation layer is installed. Older `API` and
+`GRAPHICS_API` entries are ignored when loading `CONFIG.INI` and omitted
+when saving it.
 
-With `x86_64-w64-mingw32-gcc` installed:
-
-```sh
-CGO_ENABLED=1 GOOS=windows GOARCH=amd64 CC=x86_64-w64-mingw32-gcc \
-  go build -o "build/Shaiya GX.exe" ./cmd/shaiya
-python3 server/tools/package.py --platform windows-amd64 --output out/portable
-```
-
-All server programs use CGO=0 and can be cross-built without MinGW. The client still requires its CGO toolchain. Cross-compilation proves build compatibility; native Windows execution is checked separately by CI.
+GX Server's terminal console, login and world services are built with CGO=0.
+Run `build/gx_console[.exe]` and enter `start server` or `shutdown server`.
+Closing the console leaves services running.
 
 ## Tests and continuous integration
 
 ```sh
-go vet ./...
-go test ./...
+go vet -tags vulkan ./...
+go test -tags vulkan ./...
 go test -tags integration ./server/... -count=1
 python3 -m unittest discover -s server/tools -p 'test_*.py'
 python3 tools/check_publication.py --history
@@ -85,33 +59,23 @@ python3 tools/check_publication.py --history
 
 The publication check inspects staged source and, with `--history`, reachable history. Stage intended files first. It permits the explicitly distributed `server/data/` fixtures, the synthetic audio test tone, while rejecting client assets, local runtime copies, credentials and generated binaries.
 
-`.github/workflows/ci.yml` builds and tests on native Linux and Windows runners, including server integration, portable startup from a relocated directory containing spaces, and console Start/Stop isolation from a second running installation. Portable packages are uploaded as workflow artifacts. Tagged GX releases publish the portable archives and checksums. A green run does not establish full visual parity: graphical tests need licensed local assets and a real OpenGL context.
+`.github/workflows/ci.yml` builds the native client packages and checks
+Vulkan drawing and window presentation with Mesa under Xvfb on Linux.
+CI also runs server integration
+and portable startup checks. Client visual parity requires local game assets.
 
 ## Local assets and graphics checks
 
-Linux CI checks OpenGL startup and runs asset-free renderer integration tests
-under Xvfb with Mesa software rendering.
-Windows CI verifies process startup and attempts the graphics check on the
-hosted desktop. The macOS job builds Apple Silicon and Intel bundles. Run
-`-gl-check` on a desktop with an OpenGL 3.3 Core driver to verify context
-creation, shaders and sprite output without game data.
-
-When reporting a client problem, include `logs/client.log` from beside the
-executable. The header records the build, OS, CPU and physical RAM. After
-graphics initialization begins, the log records the OpenGL renderer and driver.
-The default log keeps failures and limits recurring warnings. Run with
-`-verbose` for detailed graphics initialization, shader names and all recurring
-warnings. Add `-gldebug` to capture OpenGL driver messages when the client can
-create a context. If the regular log cannot be written, the startup error shows
-the fallback path.
+When reporting a client problem, include `logs/client.log`. The header records
+the build, OS, CPU and physical RAM. The log records the API after successful
+graphics initialization. Run with `-verbose` for detailed startup diagnostics.
 
 Place the converted loose `data/` directory beside the Shaiya GX executable, or set `SHAIYA_DATA` / `-data` to that directory. The game no longer reads SAH/SAF. See [data formats and conversion](Data-Formats). The client loads external fonts from `data/fonts/`. Release packaging installs the versioned `resources/fonts/` pack, including its coverage manifest and licenses; no OS font installation is used.
 
 ```sh
-SHAIYA_TEST_RENDER=1 SHAIYA_DATA=/path/to/ShaiyaGX/data \
-SHAIYA_TEST_ARTIFACTS=/path/to/private/captures \
-  go test -tags integration ./internal/app \
-  -run 'TestHUDPolishOriginalAssetsGL|TestNativeChatAndLoginLogoGL' -count=1 -v
+GX_VULKAN_TEST=1 SHAIYA_DATA=/path/to/ShaiyaGX/data \
+  go test -tags 'vulkan integration' ./internal/app \
+  -run 'TestVulkanLoginFormPixelParity|TestUnderwaterViewTransitionsVulkan|TestDungeonClickMoveSelectsFloorVulkan' -count=1 -v
 ```
 
 The internal N2 probe exercises end-to-end client/server behavior on Linux with a disposable SQLite database and isolated ports. Public integration tests live in `internal/app` and `server/`.
@@ -124,11 +88,11 @@ python3 server/tools/package.py --output out/portable
 
 This requires Go and Python 3; the server needs no C compiler or GUI libraries. It emits `gx-server-linux-amd64.tar.gz`, `gx-server-windows-amd64.tar.gz` and `SHA256SUMS.txt`. Every package includes the terminal console, login/world, seed, server data, license notices and optional account/backup tools. The packager validates seed hashes, table counts and integrity before shipping and starts the native target in a disposable relocated directory.
 
-Rebuilding does not take a new snapshot from a personal runtime. Refresh deliberately using [server storage instructions](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/docs/sqlite.md), then build. Release binaries are attached to the GX repository's releases rather than committed into source history.
+Rebuilding does not take a new snapshot from a personal runtime. Refresh deliberately using [server storage instructions](Server-Storage), then build. Release binaries are attached to the GX repository's releases rather than committed into source history.
 
 ## Prepare a private client folder (Linux)
 
-`python3 tools/package.py --source /path/to/converted/data --output /path/to/play-folder` writes only `Shaiya GX` and its adjacent `data/` directory. It installs the versioned external fonts into `data/fonts/`; no launcher or development tools are needed. `--update` replaces the Linux executable atomically and preserves the installed game data and refreshes the external font resources. Start GX Server separately, then run the client directly. Windows uses the same converted data directory and its own `Shaiya GX.exe`; the Linux binary does not run on Windows. Keep source documentation/licenses in the repository and game archives out of Git.
+`python3 tools/package.py --source /path/to/converted/data --output /path/to/play-folder` builds a private Vulkan client with the executable and adjacent `data/` directory. It installs the versioned external fonts into `data/fonts/`; no launcher or development tools are needed. `--update` updates the Vulkan client and preserves the installed game data and refreshes the external font resources. Start GX Server separately, then run the client directly. Windows uses the same converted data directory and its own `Shaiya GX.exe`; the Linux binary does not run on Windows. Keep source documentation/licenses in the repository and game archives out of Git.
 
 ## External typography and UTF-8
 
@@ -137,8 +101,8 @@ Noto Unicode/colour-emoji fallback faces indexed by `fonts.json`. The complete
 redistributable pack is versioned under `resources/fonts/` and included in both
 native client release archives. Preserve its LGPL/OFL license notices and per-font
 copyrights. No game fonts are embedded and no OS font installation is required.
-Place your local Arial regular and bold files at `data/fonts/arial.ttf` and
-`data/fonts/arialbd.ttf`. `SHAIYA_FONT` and `SHAIYA_FONT_BOLD` override these paths. `python3 tools/font_pack.py`
+The primary UI font is the bundled Tahoma (`data/fonts/ui.ttf`); a local `arial.ttf`
+is no longer preferred. `SHAIYA_FONT` and `SHAIYA_FONT_BOLD` override the font paths. `python3 tools/font_pack.py`
 verifies the pack inventory and hashes; `tools/prepare_fonts.py` is an optional
 maintainer import step requiring fontTools, not a runtime/build dependency.
 
@@ -152,7 +116,20 @@ These are byte budgets,
 not character counts. Truncation and backspace preserve whole grapheme clusters.
 SQLite stores the resulting text without an encoding migration.
 
-The current Drive bundle includes gx-v0.1.11 client/server binaries and complete
+The current Drive bundle includes gx-v0.1.26 client/server binaries and complete
 client data. For later binary-only updates, update both endpoints from the
 matching GitHub release. Tagged releases use the reviewed
 notes in `docs/releases/<tag>.md`. Local work does not trigger publication automatically.
+
+## Application icon
+
+For a local installation, extract an optional icon from your own EP5
+`Game.exe`. Put the generated PNG sizes in `data/icon/` for the Windows and
+X11 window. Wayland uses the icon configured in the `shaiya-gx` desktop entry.
+For a private Windows build, the extraction tool can also generate an executable
+icon resource. Keep the extracted artwork and resource local.
+
+```sh
+go run ./cmd/gameicon -exe /path/to/Game.exe -data /path/to/Client/data/icon
+go run ./cmd/gameicon -ico /path/to/Client/data/icon/Game.ico -syso cmd/shaiya/rsrc_windows_amd64.syso
+```
