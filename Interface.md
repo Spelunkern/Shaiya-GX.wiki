@@ -14,7 +14,7 @@ The interface is being reconstructed incrementally from original EP5 artwork and
 | Chat | Phoenix geometry, external Tahoma with Unicode fallbacks, channel colours, persistent grey histories, single input row, six-channel picker and original SysMsg messages | Remaining special notices and complete state comparison |
 | Effects | Independently draggable positive/negative strips; 32px icons, 6px gaps, native yellow duration bars and the original white debuff pulse | Full effect categories and all special states |
 | Maps | Native World Map with region previews, ring buttons, expanded-map name, original clock frame with date/seconds and portrait resource text styling and native zone/hover labels, draggable minimap/full map, pan and zoom | Remaining map services and indicator variants |
-| Options | Menu and six subpages; classic glow/brightness/detail/distance sliders, cloak/helmet visibility, audio, mouse, chat, editable hotkeys and monitor resolution selection | Other service controls |
+| Options | Menu and six subpages; classic glow/brightness/detail/distance sliders, cloak/helmet visibility, audio, mouse, chat, editable hotkeys and resolution and screen mode selection | Other service controls |
 | Party/raid | Member frames, invitations, leader and selection flows | Complete badges, buffs and visual variants |
 | Player context | Original classic TipBox frame, SysMsg rows, hover, character/target/party picking, whisper focus and supported inspect/party/trade/duel/guild actions | Follow, personal shops and remaining social windows/services |
 | Quests | Original U button, journal artwork, state icons, seven 31px rows, three scrollbars, selection and confirmed abandonment; NPC dialogs/rewards/progress and the native Quest Goal window | Remaining markers |
@@ -90,7 +90,7 @@ The CPU solver reproduces native directed springs, masses, forces, Euler integra
 
 Attacking or using a targeted skill turns toward the current target immediately and publishes the heading before the action packet. Targets outside weapon or skill range start an approach that updates as they move. A double click keeps the basic attack queued until it can be requested in range. Monster picking uses the original EP5 camera-facing rectangle, sized by Monster.SData Size and scaled MON height. Movement keys and clicks on walkable ground stop repeated basic attacks and end the chase while keeping the target selected. A confirmed swing keeps playing during the server movement pause. Held movement resumes once the pause ends, and the swing blends into locomotion after its last frame. While seated, only keyboard movement can stand the character for travel. Ground clicks leave the character seated. Changing targets or issuing a new action also replaces the current request. This uses existing movement collision handling rather than a new pathfinding system. Results and resource changes remain server-owned.
 
-Floating numbers use `count.tga` digit cells of 26×32, the Critical region at `(260,0,156,32)` and Miss at `(416,0,96,32)`. Phoenix parameters are a one-second lifetime, 0.3-unit rise per second, 0.2-unit digit width and 1.1875 height ratio. Critical digits are 1.5 times wider; healing is native RGB `00FF00` (digit renderer `004274ff`). Numbers detach from the target's displayed position, retain world scale under camera movement and expire from a queue capped at 128 entries. Attack, skill, drain and periodic result packets supply the displayed values; ordinary HP snapshots do not invent healing events. The death notice starts the monster’s death animation. Basic attacks with two contact markers present each damage number at its own marker.
+Floating numbers use `count.tga` digit cells of 26×32, the Critical region at `(260,0,156,32)` and Miss at `(416,0,96,32)`. Phoenix parameters are a one-second lifetime, 0.3-unit rise per second, 0.2-unit digit width and 1.1875 height ratio. Critical digits are 1.5 times wider; healing is native RGB `00FF00` (digit renderer `004274ff`). Numbers detach from the target's displayed position, retain world scale under camera movement and expire from a queue capped at 128 entries. Attack, skill, drain and periodic result packets supply the displayed values; ordinary HP snapshots do not invent healing events. As in the original client, a death announced while the lethal blow is still in the air starts at the next weapon or missile contact, and immediately otherwise. A monster felled by a melee contact turns to its killer. Basic attacks with two contact markers present each damage number at its own marker.
 
 Drain results (0x0512, 0x0518, 0x060C) show the actual resources gained above the caster using the healing-number animation. HP uses native recovery green `#00FF00`, SP uses the original gauge yellow `#F9BD0F`, and MP uses the original gauge blue `#00AFE5`. The examined EP4/EP5 digit renderer draws all three recovery types green. GX uses the tones from `main_stats_bar` to distinguish SP and MP.
 
@@ -187,7 +187,7 @@ Profanity, system notices and in-game item links are outside the content checks.
 
 ## Item details, cooldowns and cursors
 
-Equipment for a different class displays the red SysMsg 456 warning in its tooltip. Item properties use original SysMsg labels, yellow titles/base bonuses, orange remake values and white prices. Recovery amounts on consumable families are no longer shown as permanent equipment bonuses. Classes, stack metadata and extra attribute requirements have been removed from the tooltip. Original inline description controls and confirmed gem sockets remain. Full modifier-key/rarity presentation still needs comparison. Hovering gear in a bag also shows the equipped piece from the corresponding slot beside it, with the same tooltip layout and its own bonuses and sockets. Mounts display a single tooltip.
+Equipment for a different class displays the red SysMsg 456 warning in its tooltip. Item properties use original SysMsg labels, yellow titles/base bonuses, orange remake values and white prices. Recovery amounts on consumable families are no longer shown as permanent equipment bonuses. Classes, stack metadata and extra attribute requirements have been removed from the tooltip. Original inline description controls and confirmed gem sockets remain. Full modifier-key/rarity presentation still needs comparison. Hovering gear in a bag also shows the equipped piece from the corresponding slot beside it, with the same tooltip layout and its own bonuses and sockets. Mounts display a single tooltip. The frame, row order, comparison labels and number layout follow EP5.4; GX rows such as link chances and Max OJ stay after the native description and sockets. Item endurance is not shown.
 
 K has nine rows in one column: icons at `(46,78+43*i)`, names at `(88,81+43*i)`, requirements at y=97+43*i, and 32px learn buttons at `(278,84+43*i)` with 22px hit regions. Original SysMsg labels and red unmet requirements replace the compact two-column labels. Learning, scrolling, drag/drop, tooltips and skill use share those rows.
 
@@ -219,7 +219,13 @@ ranged release. Wind Spin and Enhance Wind Spin use their dedicated spin sound.
 A direct melee skill's confirmed weapon hit, damage number, and eligible
 target reaction follow the ALT contact markers. One result with two contacts divides
 its damage presentation between them. A lethal hit starts the monster's death
-at first contact.
+at first contact. Health bars wait for the visible contact. A dying monster stays
+targeted, with its name and effects, until its death starts. Flying spells apply
+their damage, number and death on arrival.
+
+Spell effects on a caster or target move with their owner and keep the heading
+they were cast with. Skills with target type 1 or 7 leave their effect in place;
+each recipient's own effect still follows that recipient.
 
 Spell impact audio uses separate target and area selectors. The primary area
 announcement places the cue at the caster or target center. Secondary player
@@ -261,7 +267,7 @@ half/three-quarter/full view and fog ranges; this scaling is an implementation
 adaptation, not a claim that the entire native distance pipeline is recovered.
 The Etc. Option area lists two options per row: Own/Other Shadows, Own Cape
 and Other Capes, Own/Other Helmets, Own/Other Skill FX and Own/Other Enchant,
-then Map Effects, Water Surface, Mob Effects, Anti Aliasing and VSync. Own
+then Map Effects, Water Surface, Mob Effects and Anti Aliasing. Own
 covers your character; Other covers other players, and effects without an
 owner such as fireworks or NPC quest markers. Checked Cape/Helmet boxes mean visible; the
 stored hide flags remain compatible with existing settings. Changes preview live, Cancel restores them, Reset restores defaults, and OK
@@ -308,39 +314,34 @@ Friendly skill results are sent after the recipient applies the heal. Green numb
 
 ## Display selection
 
-Graphics options list numeric resolutions only. The client always uses a
-resizable window; there are no Window/Fullscreen entries or mode suffixes.
-Common sizes, monitor-advertised sizes and the current custom size remain
-available. Common presets fit the logical work area; a native monitor-size
-choice preserves its requested client size and keeps the title bar reachable.
-Old saved fullscreen resolutions migrate to ordinary window sizes. Resolution
-changes apply on OK, Cancel discards them, and explicit `-w`/`-h` arguments retain
-their startup override. The graphics device remains active while the framebuffer is resized.
+**Resolution** lists numeric sizes only. **Screen**, below it, selects how the
+window occupies its monitor:
 
-VSync retains the fixed startup behavior (enabled); there is no VSync setting.
-Help remains visible but disabled in the options menu.
-Validation covers window-only transitions, real GL resize/resource preservation
-and graphics settings save/restart with real AA rendering.
+| Screen | Behaviour |
+|---|---|
+| Windowed (default) | Resizable decorated window at the selected resolution |
+| Borderless | Covers the desktop without minimizing on focus loss; the resolution selector is disabled |
+| Fullscreen | Uses the selected monitor video mode, or the desktop's when the size is not one. Wayland has no video mode changes, so it always uses the desktop resolution and the selector is disabled |
+
+On Wayland, Borderless and Fullscreen differ only in focus-loss handling, which
+the compositor decides. Returning to Windowed restores the previous window size
+and maximized state. Both settings apply on OK, Cancel discards them, and
+explicit `-w`/`-h` arguments force a window. The choice is saved as
+`SCREEN_MODE` in the `VIDEO` section of CONFIG.INI. VSync and
+FPS Cap (120) are stacked checkboxes in the same panel; the cap is saved as `FPS_LIMIT`
+(0 or 120) under `[GX]`. The graphics API is chosen only in CONFIG.INI
+(`RENDERER`, Windows) or automatically.
+
+The options menu has no Help page.
+Validation covers the mode transitions on GLFW's headless platform and settings
+save/restart.
 
 ## Antialiasing
 
-The former `Color Bit` slot offers **Off** (default), FXAA, TAA and supported
-MSAA levels. Existing settings remain Off; unsupported saved MSAA counts fall
-back to the nearest lower supported count. Colour/depth format support is queried
-separately. Selection previews immediately; OK saves and Cancel restores it.
-
-MSAA resolves scene colour and float depth before glow/UI, including water
-refraction captures. FXAA filters the scene in one pass. TAA uses subpixel Halton
-sampling, camera/depth reprojection, depth rejection and neighbourhood/variance
-clamping, with resets for scene/camera cuts, resize and mode changes. It restores
-stable colour/depth before annotations; HUD/text are not filtered. Visibility
-culling uses the jittered projection, while UI anchors and input rays stay stable.
-FXAA, TAA and supported MSAA have been verified to reload after saving with OK
-and activate their actual rendering resources on a fresh application instance.
-TAA currently has no per-object/skinned motion-vector buffer, so fast animation
-and translucent effects still need broader ghosting evaluation. At 1080p its
-three colour/depth surfaces use about 47.5 MiB; Off allocates no AA surfaces and
-switching Off releases them. Shadows and clipped reflections remain unjittered.
+The **Anti Aliasing** checkbox selects MSAA 4x and is on by default. Off disables
+antialiasing. Changes preview live, OK saves them and Cancel restores them. MSAA
+resolves scene colour and depth before glow and interface drawing; HUD and text
+are not filtered.
 
 ## Water and scene transparency
 
@@ -603,8 +604,10 @@ Blacksmith selectors and action buttons use original EP5 sprites at the existing
 positions: `repair_button3`, `repair_button4`, `rapis_button2` and
 `Btn_Remodeling`. There are no blank button faces with replacement labels.
 Equipment, socketed/new lapis, hammers, lapisias, materials and recreation runes
-share inventory tooltips. Only the required enchantment material uses a muted icon/tooltip hint; lapisias
-are chosen by the player.
+share inventory tooltips. The required enchantment material is suggested with a muted icon and
+a normal item tooltip; lapisias are chosen by the player. The window shows the native
+instructions (SysMsg 5506, 5178 and 5420). Enchant results use 67 and 68 with the level.
+The service menu has a Recreation button.
 
 A read-only server quote provides the current success rate and gold cost.
 Linking and extraction confirmations format original SysMsgTxt 10011/840;
@@ -704,11 +707,12 @@ Floating combat numbers now use the native anchor policy from `0x450a10`:
 players add 1.2 to their logical origin (2.1 above GX feet), while creatures use
 the authored MON height plus native 0.2 headroom (`0x431770`) instead of a fixed
 1.2 offset. Their sampled position
-still detaches from the actor when the number is emitted.
+still detaches from the actor when the number is emitted. Terrain, walls and
+static objects hide numbers and overhead text; characters do not.
 
 Physical bows, crossbows and javelins now use the original arrow/thrown weapon
 models for basic attacks and offensive physical skills. Recipient effects and
-numbers wait for arrival; health still follows the server. See the
+numbers wait for arrival, and health bars follow the visible contact. See the
 [ranged-projectile guide](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/ranged-projectiles.md).
 
 See [skill targeting and effects](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/skill-targeting-and-effects.md) for friendly

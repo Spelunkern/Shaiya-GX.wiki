@@ -1,6 +1,6 @@
 # Protocol: Chat and legacy administration
 
-> Generated from Go source by `tools/generate_server_reference.py`; do not edit by hand.
+> Generated from Go source by the local server reference tool.
 
 [Game packets](Game-Packets) · [All opcodes](Server-Opcodes) · [Wire conventions](Server-Protocol) · [Server architecture](Server-Architecture)
 
@@ -35,7 +35,7 @@ Routes normal chat within 30 world units. The server identifies the speaker by c
 
 Declarations: [packet.ChatNormal](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L143), [proto.ChatNormal](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L127).
 
-**C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L77), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
+**C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L77), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L76)
 
 **S→C serializers:** [buildChatByID (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L152)
 
@@ -103,9 +103,9 @@ case packet.ChatNormal, packet.ChatNormalAdmin:
 
 </details>
 
-<details><summary>dispatch — server/internal/world/dispatch.go:79</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:76</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L76)
 
 ```go
 case packet.ChatNormal, packet.ChatWorld, packet.ChatMap, packet.ChatNormalAdmin, packet.ChatWorldAdmin,
@@ -152,7 +152,7 @@ Sends and delivers a private whisper with the named recipient or sender.
 
 Declarations: [packet.ChatWhisper](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L193), [proto.ChatWhisper](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L180).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L82)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
 
 **S→C serializers:** [buildWhisper (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L133)
 
@@ -259,9 +259,9 @@ func (s *Session) handleWhisper(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:82</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:79</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L82)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
 
 ```go
 case packet.ChatWhisper:
@@ -344,7 +344,7 @@ Routes trade chat to the speaker's faction and GM recipients, identifying the sp
 
 Declarations: [packet.ChatWorld](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L144), [proto.ChatWorld](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L128).
 
-**C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L80), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
+**C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L80), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L76)
 
 **S→C serializers:** [buildChatByName (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L163)
 
@@ -416,9 +416,9 @@ case packet.ChatWorld, packet.ChatWorldAdmin:
 
 </details>
 
-<details><summary>dispatch — server/internal/world/dispatch.go:79</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:76</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L76)
 
 ```go
 case packet.ChatNormal, packet.ChatWorld, packet.ChatMap, packet.ChatNormalAdmin, packet.ChatWorldAdmin,
@@ -477,9 +477,9 @@ Sends and delivers guild chat.
 
 Declarations: [packet.ChatGuild](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L192), [proto.ChatGuild](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L179).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L167)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L164)
 
-**S→C serializers:** [guildChat (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L279)
+**S→C serializers:** [guildChat (server/internal/world/guild.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L278)
 
 **Client receive paths:** [audience (internal/game/chat_protection.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/chat_protection.go#L108), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1313), [applyChatPacket (internal/game/state_chat_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state_chat_packets.go#L36), [chatEntry (internal/app/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/chat.go#L341)
 
@@ -489,7 +489,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>guildChat — server/internal/world/guild.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L279)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/guild.go#L278)
 
 **Field operations in source order** — `w.FixedString(s.char.Name, 21)`.
 
@@ -539,9 +539,9 @@ type Chat struct {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:167</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:164</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L167)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L164)
 
 ```go
 case packet.ChatGuild:
@@ -616,7 +616,7 @@ Sends and delivers party chat.
 
 Declarations: [packet.ChatParty](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L76), [proto.ChatParty](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L60).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L153)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L150)
 
 **S→C serializers:** [buildChatByID (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L152)
 
@@ -672,9 +672,9 @@ type Chat struct {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:153</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:150</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L153)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L150)
 
 ```go
 case packet.ChatParty:
@@ -872,7 +872,7 @@ Routes shout chat within 100 world units and enforces a per-sender cooldown.
 
 Declarations: [packet.ChatShout](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L194), [proto.ChatShout](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L181).
 
-**C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L83), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
+**C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L83), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L76)
 
 **S→C serializers:** [buildChatByID (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L152)
 
@@ -944,9 +944,9 @@ case packet.ChatShout:
 
 </details>
 
-<details><summary>dispatch — server/internal/world/dispatch.go:79</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:76</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L76)
 
 ```go
 case packet.ChatNormal, packet.ChatWorld, packet.ChatMap, packet.ChatNormalAdmin, packet.ChatWorldAdmin,
@@ -1004,7 +1004,7 @@ The GX client understands the legacy world shout delivery. The world recognizes 
 
 Declarations: [packet.ChatWorldShout](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L195), [proto.ChatWorldShout](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L182).
 
-**C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L90), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
+**C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L90), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L76)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -1056,9 +1056,9 @@ case packet.ChatWorldShout:
 
 </details>
 
-<details><summary>dispatch — server/internal/world/dispatch.go:79</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:76</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L76)
 
 ```go
 case packet.ChatNormal, packet.ChatWorld, packet.ChatMap, packet.ChatNormalAdmin, packet.ChatWorldAdmin,
@@ -1381,7 +1381,7 @@ Routes area chat to players on the speaker's map, subject to faction filtering. 
 
 Declarations: [packet.ChatMap](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L146), [proto.ChatMap](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L130).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L76)
 
 **S→C serializers:** [buildChatByName (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L163)
 
@@ -1441,9 +1441,9 @@ type Chat struct {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:79</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:76</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L76)
 
 ```go
 case packet.ChatNormal, packet.ChatWorld, packet.ChatMap, packet.ChatNormalAdmin, packet.ChatWorldAdmin,
@@ -1505,7 +1505,7 @@ Declarations: [packet.ChatRaid](https://github.com/Spelunkern/Shaiya-GX/blob/mai
 
 Source notes: raid leader/sub-leader notice, shown as "[Union] <text>"
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L161)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L158)
 
 **S→C serializers:** [buildChatByID (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L152)
 
@@ -1590,9 +1590,9 @@ type Chat struct {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:161</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:158</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L161)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L158)
 
 ```go
 case packet.ChatRaid:
@@ -1653,7 +1653,7 @@ Accepts legacy privileged normal chat only from a GM account. The world forwards
 
 Declarations: [packet.ChatNormalAdmin](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L216), [proto.ChatNormalAdmin](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L203).
 
-**C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L77), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
+**C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L77), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L76)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -1704,9 +1704,9 @@ case packet.ChatNormal, packet.ChatNormalAdmin:
 
 </details>
 
-<details><summary>dispatch — server/internal/world/dispatch.go:79</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:76</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L76)
 
 ```go
 case packet.ChatNormal, packet.ChatWorld, packet.ChatMap, packet.ChatNormalAdmin, packet.ChatWorldAdmin,
@@ -1764,7 +1764,7 @@ Accepts legacy privileged world chat only from a GM account. The world forwards 
 
 Declarations: [packet.ChatWorldAdmin](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L217), [proto.ChatWorldAdmin](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L204).
 
-**C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L80), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
+**C→S receive adapters:** [handlePublicChat (server/internal/world/chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/chat.go#L80), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L76)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -1815,9 +1815,9 @@ case packet.ChatWorld, packet.ChatWorldAdmin:
 
 </details>
 
-<details><summary>dispatch — server/internal/world/dispatch.go:79</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:76</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L79)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L76)
 
 ```go
 case packet.ChatNormal, packet.ChatWorld, packet.ChatMap, packet.ChatNormalAdmin, packet.ChatWorldAdmin,

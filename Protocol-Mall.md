@@ -1,6 +1,6 @@
 # Protocol: Item Mall and account points
 
-> Generated from Go source by `tools/generate_server_reference.py`; do not edit by hand.
+> Generated from Go source by the local server reference tool.
 
 [Game packets](Game-Packets) · [All opcodes](Server-Opcodes) · [Wire conventions](Server-Protocol) · [Server architecture](Server-Architecture)
 
@@ -60,7 +60,7 @@ Purchases an Item Mall product with account points and returns the purchase resu
 
 Declarations: [packet.PointBuy](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L204), [proto.PointBuy](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L191).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L291)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L288)
 
 **S→C serializers:** [buildPointBuyResult (server/internal/world/itemmall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemmall.go#L29)
 
@@ -241,9 +241,9 @@ func (s *Session) handlePointBuy(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:291</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:288</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L291)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L288)
 
 ```go
 case packet.PointBuy:
@@ -309,7 +309,7 @@ Sends an Item Mall gift to a recipient and reports the outcome.
 
 Declarations: [packet.PointGiftSend](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L205), [proto.PointGiftSend](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L192).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L293)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L290)
 
 **S→C serializers:** [buildGiftSendResult (server/internal/world/itemmall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/itemmall.go#L44)
 
@@ -448,9 +448,9 @@ func (s *Session) handleGiftSend(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:293</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:290</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L293)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L290)
 
 ```go
 case packet.PointGiftSend:
@@ -516,7 +516,7 @@ Queries or updates the Item Mall account points display.
 
 Declarations: [packet.CashPoint](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L208), [proto.CashPoint](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L195).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L301)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L298)
 
 **S→C serializers:** [buildCashPoints (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L103)
 
@@ -566,9 +566,9 @@ func DecodeU32(p []byte) (uint32, error) { r := NewReader(p); v := r.U32(); retu
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:301</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:298</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L301)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L298)
 
 ```go
 case packet.CashPoint:
@@ -728,9 +728,9 @@ Requests claiming a stored Item Mall item and returns the claim result.
 
 Declarations: [packet.PointStoredItemGet](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L207), [proto.PointStoredItemGet](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L194).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L295)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L292)
 
-**S→C serializers:** [tradePacket (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L76)
+**S→C serializers:** [tradePacket (server/internal/world/trade.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L80)
 
 **Client receive paths:** [applyMall (internal/game/mall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/mall.go#L61), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L658), [confirmedMall (internal/app/mall.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/mall.go#L48)
 
@@ -740,7 +740,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>tradePacket — server/internal/world/trade.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L76)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/trade.go#L80)
 
 **Field operations in source order** — `w.Bytes(b)`.
 
@@ -853,9 +853,9 @@ func (s *Session) handleGiftClaim(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:295</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:292</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L295)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L292)
 
 ```go
 case packet.PointStoredItemGet:

@@ -1,5 +1,6 @@
 # Building, testing and packaging GX
 
+Commands that use maintenance scripts refer to the [archived maintenance checkout](https://github.com/Spelunkern/Shaiya-GX/tree/c09edbcca1898f3d5865b7feaf56eeca0e16bee4).
 Run commands from the repository root unless noted. Client and server share the root `go.mod` / `go.sum`; `server/` has no separate Go module or Git repository. Go 1.27.4 is the tested toolchain. Confirm the version with `go version` and use the toolchain for your target architecture.
 
 ## Linux
@@ -31,9 +32,12 @@ The script builds `build/client/Shaiya GX.exe`, the client utilities in
 
 ## Graphics and runtime requirements
 
-The game client uses native Vulkan 1.3 on Linux and Windows. Install a
-Vulkan 1.3-capable GPU driver for your platform. The client embeds its SPIR-V
-shaders. Regenerate them after shader changes with
+The Linux client requires Vulkan 1.3 with dynamic rendering and
+synchronization2. Windows tries Vulkan first and falls back to Direct3D 11
+feature level 11_0 during startup in Auto mode. Select DX11 for one Windows
+launch with `-renderer dx11`.
+
+The client embeds its SPIR-V shaders. Regenerate them after shader changes with
 `go generate ./internal/render/shaders` and `glslc` on PATH.
 
 Run `'./build/client/Shaiya GX' -vk-check` on Linux or
@@ -47,22 +51,25 @@ GX Server's terminal console, login and world services are built with CGO=0.
 Run `build/gx_console[.exe]` and enter `start server` or `shutdown server`.
 Closing the console leaves services running.
 
-## Tests and continuous integration
+## Local verification
+
+Run from the repository root:
 
 ```sh
 go vet -tags vulkan ./...
 go test -tags vulkan ./...
 go test -tags integration ./server/... -count=1
-python3 -m unittest discover -s server/tools -p 'test_*.py'
-python3 tools/check_publication.py --history
 ```
 
-The publication check inspects staged source and, with `--history`, reachable history. Stage intended files first. It permits the explicitly distributed `server/data/` fixtures, the synthetic audio test tone, while rejecting client assets, local runtime copies, credentials and generated binaries.
+The Linux and Windows build scripts also run unit tests. Packaging, font
+preparation and additional verification tools are maintained locally.
 
-`.github/workflows/ci.yml` builds the native client packages and checks
-Vulkan drawing and window presentation with Mesa under Xvfb on Linux.
-CI also runs server integration
-and portable startup checks. Client visual parity requires local game assets.
+## External font package
+
+The client loads fonts from `data/fonts/`. Published client packages include
+the fonts, coverage manifest and licenses. For a source-built client, extract
+the [versioned font archive](https://github.com/Spelunkern/Shaiya-GX/releases/tag/gx-fonts-v1)
+into your client's `data/fonts/` directory.
 
 ## Local assets and graphics checks
 
@@ -70,7 +77,7 @@ When reporting a client problem, include `logs/client.log`. The header records
 the build, OS, CPU and physical RAM. The log records the API after successful
 graphics initialization. Run with `-verbose` for detailed startup diagnostics.
 
-Place the converted loose `data/` directory beside the Shaiya GX executable, or set `SHAIYA_DATA` / `-data` to that directory. The game no longer reads SAH/SAF. See [data formats and conversion](Data-Formats). The client loads external fonts from `data/fonts/`. Release packaging installs the versioned `resources/fonts/` pack, including its coverage manifest and licenses; no OS font installation is used.
+Place the converted loose `data/` directory beside the Shaiya GX executable, or set `SHAIYA_DATA` / `-data` to that directory. The game no longer reads SAH/SAF. See [data formats and conversion](Data-Formats). The client loads external fonts from `data/fonts/`. Official client packages include the pinned external pack with its coverage manifest and licenses.
 
 ```sh
 GX_VULKAN_TEST=1 SHAIYA_DATA=/path/to/ShaiyaGX/data \
@@ -98,12 +105,12 @@ Rebuilding does not take a new snapshot from a personal runtime. Refresh deliber
 
 The bundled regular face is unmodified Wine Tahoma in `data/fonts/ui.ttf`, with 217 lazy
 Noto Unicode/colour-emoji fallback faces indexed by `fonts.json`. The complete
-redistributable pack is versioned under `resources/fonts/` and included in both
+redistributable pack is pinned by [`tools/font_pack.lock.json`](https://github.com/Spelunkern/Shaiya-GX/blob/c09edbcca1898f3d5865b7feaf56eeca0e16bee4/tools/font_pack.lock.json) and included in both
 native client release archives. Preserve its LGPL/OFL license notices and per-font
 copyrights. No game fonts are embedded and no OS font installation is required.
 The primary UI font is the bundled Tahoma (`data/fonts/ui.ttf`); a local `arial.ttf`
 is no longer preferred. `SHAIYA_FONT` and `SHAIYA_FONT_BOLD` override the font paths. `python3 tools/font_pack.py`
-verifies the pack inventory and hashes; `tools/prepare_fonts.py` is an optional
+verifies the pack inventory and hashes; [`tools/prepare_fonts.py`](https://github.com/Spelunkern/Shaiya-GX/blob/c09edbcca1898f3d5865b7feaf56eeca0e16bee4/tools/prepare_fonts.py) is an optional
 maintainer import step requiring fontTools, not a runtime/build dependency.
 
 The gx-v0.1.4 client/server changes use UTF-8, retaining legacy ANSI decoding

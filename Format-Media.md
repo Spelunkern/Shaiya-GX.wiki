@@ -2,7 +2,7 @@
 
 [Format catalog](Data-Formats) · [Runtime data and import](Data-Formats)
 
-![GX gameplay with the minimap, interface icons and text shown over the 3D scene](https://raw.githubusercontent.com/Spelunkern/Shaiya-GX/main/gallery/2026-11-29-in-game.png)
+![GX gameplay with the minimap, interface icons and text shown over the 3D scene](https://raw.githubusercontent.com/Spelunkern/Shaiya-GX/main/screenshot.png)
 
 *GX gameplay capture. The interface and minimap are PNG resources, text is rasterized from the font pack, and the world textures are loaded from their own materials.*
 
@@ -32,7 +32,7 @@ The outer PNG chunk keeps standard big-endian framing and CRC. [Chunk parser and
 
 *Watermill wood material.*
 
-DDS stores texture properties, pixels and authored mipmaps. GX reads DXT1, DXT2/3, DXT4/5 and supported uncompressed 24/32-bit channel masks. GX uses DDS for 3D materials and effect textures. The importer converts interface DDS to PNG. [DDS reader](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/data/image/dds.go)
+DDS stores texture properties, pixels and authored mipmaps. Model textures without authored mip levels get the missing ones when loaded, as in the original client. GX reads DXT1, DXT2/3, DXT4/5 and supported uncompressed 24/32-bit channel masks. GX uses DDS for 3D materials and effect textures. The importer converts interface DDS to PNG. [DDS reader](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/data/image/dds.go)
 
 `DDS ` at 0, header size at 4, height at 12, width at 16, mip count at 28, pixel-format flags at 80, FourCC at 84, bit count at 88, masks at 92/96/100/104. The supported level payload starts at 128. Block levels use 8 bytes per 4×4 DXT1 block and 16 bytes for DXT2/3/4/5.
 

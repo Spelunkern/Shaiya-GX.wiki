@@ -1,6 +1,6 @@
 # Protocol: Quest lifecycle
 
-> Generated from Go source by `tools/generate_server_reference.py`; do not edit by hand.
+> Generated from Go source by the local server reference tool.
 
 [Game packets](Game-Packets) · [All opcodes](Server-Opcodes) · [Wire conventions](Server-Protocol) · [Server architecture](Server-Architecture)
 
@@ -186,7 +186,7 @@ Requests quest acceptance and reports the start of the quest.
 
 Declarations: [packet.QuestStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L135), [proto.QuestStart](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L119).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L114)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L111)
 
 **S→C serializers:** [startQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L446)
 
@@ -378,9 +378,9 @@ func (s *Session) handleQuestStart(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:114</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:111</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L114)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L111)
 
 ```go
 case packet.QuestStart, packet.QuestStartAlt:
@@ -463,7 +463,7 @@ Requests quest completion and returns the outcome.
 
 Declarations: [packet.QuestEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L136), [proto.QuestEnd](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L120).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L116)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L113)
 
 **S→C serializers:** [completeQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L618), [awardQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L720)
 
@@ -726,9 +726,9 @@ func (s *Session) handleQuestEnd(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:116</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:113</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L116)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L113)
 
 ```go
 case packet.QuestEnd:
@@ -857,7 +857,7 @@ Accepts the alternate quest-start request form.
 
 Declarations: [packet.QuestStartAlt](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L137), [proto.QuestStartAlt](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L121).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L114)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L111)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -922,9 +922,9 @@ func (s *Session) handleQuestStart(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:114</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:111</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L114)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L111)
 
 ```go
 case packet.QuestStart, packet.QuestStartAlt:
@@ -1270,7 +1270,7 @@ Requests selection of a quest reward option and handles the corresponding result
 
 Declarations: [packet.QuestChoose](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L139), [proto.QuestChoose](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L123).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L118)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L115)
 
 **S→C serializers:** [completeQuest (server/internal/world/quests.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/quests.go#L618)
 
@@ -1424,9 +1424,9 @@ func (s *Session) handleQuestChoose(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:118</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:115</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L118)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L115)
 
 ```go
 case packet.QuestChoose:
@@ -1497,7 +1497,7 @@ Requests abandonment of an active quest.
 
 Declarations: [packet.QuestAbandon](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L140), [proto.QuestAbandon](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L124).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L120)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L117)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -1541,9 +1541,9 @@ func (s *Session) handleQuestAbandon(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:120</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:117</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L120)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L117)
 
 ```go
 case packet.QuestAbandon:

@@ -1,8 +1,8 @@
 # Shaiya GX portable client and server
 
-## [Download the complete portable — Client + Server + Data](https://drive.google.com/file/d/10ZgxV9vWPsF_ycMKqsgvjCD7K5m0o6q4/view?usp=sharing)
+## [Download the complete portable — Client + Server + Data](https://drive.google.com/file/d/1BzxHvysS4D5HOQ7WSs2NRHuAHzOrPQMF/view?usp=sharing)
 
-**gx-v0.1.27 for Windows and Linux.** This
+**gx-v0.1.28 for Windows and Linux.** This
 Google Drive package includes the clients, GX Server, GX Studio, client game
 data, fonts and the development database.
 **Everything is included; no separate data download is needed.**
@@ -44,7 +44,14 @@ resources are not included in the source repository or GitHub binary archives.
 
 Both executables can share the same folder and `data/` directory. Keep the included licenses and notices when redistributing. Start GX Server separately, then open the executable for your OS. The client defaults to login address 127.0.0.1:31000; use `-login IP:PORT` and `-world-port PORT` for another server. Fonts are external resources in `data/fonts/`, including lazy Unicode and colour-emoji fallbacks. Preserve that directory and its license files with the data pack. Vorbis decoding is built in. No launcher, Go installation or media tools are needed.
 
-Current Linux and Windows clients require a Vulkan 1.3-capable GPU and driver. Their shaders are embedded in the executable. Linux also needs ALSA and X11/Wayland runtime libraries. The published Linux build targets Ubuntu 24.04 (glibc 2.39); a local build may have different requirements. If extraction loses execute permissions, run `chmod +x 'Shaiya GX'`.
+The current Windows source builds default to Vulkan 1.3 and switch to Direct3D 11
+if Vulkan cannot start. There is no in-game selector. To choose one, set
+`RENDERER=AUTO`, `RENDERER=VULKAN` or `RENDERER=DX11` under `[GX]` in
+`CONFIG.INI`, or use the `-renderer` flag for one launch. Explicit modes
+require the chosen API. An existing `RENDERER=OPENGL` entry is treated as
+`AUTO`. The Linux client always uses Vulkan and ignores the INI renderer entry.
+The active API appears below the metrics.
+The executable includes its shaders. Linux also needs ALSA and X11/Wayland runtime libraries. The published Linux build targets Ubuntu 24.04 (glibc 2.39); a local build may have different requirements. If extraction loses execute permissions, run `chmod +x 'Shaiya GX'`.
 
 The executable discovers adjacent data independently of the working directory. For development, `-data PATH` or `SHAIYA_DATA` overrides it. Compatible data uses PNG interface images and cursors, Ogg Vorbis audio, and an EP5 `Character/Skill.SData`. Legacy SAH/SAF archives do not load directly.
 

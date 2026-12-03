@@ -1,8 +1,8 @@
 # Shaiya GX Wiki
 
-## [Download Shaiya GX — Client + Server + Data](https://drive.google.com/file/d/10ZgxV9vWPsF_ycMKqsgvjCD7K5m0o6q4/view?usp=sharing)
+## [Download Shaiya GX — Client + Server + Data](https://drive.google.com/file/d/1BzxHvysS4D5HOQ7WSs2NRHuAHzOrPQMF/view?usp=sharing)
 
-**The complete gx-v0.1.27 portable for Windows and Linux includes the clients, GX Server, GX Studio,
+**The complete gx-v0.1.28 portable for Windows and Linux includes the clients, GX Server, GX Studio,
 game data, fonts and the development database.** Extract the package, start
 the server with `Server/Start GX Server` (`.bat` on Windows or `.sh` on Linux), enter `start server`, then open the client for your system in `Client/`.
 [Setup, requirements and updates](Client-Portable).
@@ -146,10 +146,10 @@ item or authorize a mutation.
 
 Editable Markdown sources live under `docs/wiki/` in the development checkout.
 The GitHub Wiki is a separate Git repository, `Shaiya-GX.wiki.git`; changing a
-local Markdown file alone does not publish it. `tools/generate_server_reference.py` regenerates the server API/opcode/codec
-inventories. Update `tools/packet_behavior.tsv` when an opcode is added, removed
+local Markdown file alone does not publish it. [`tools/generate_server_reference.py`](https://github.com/Spelunkern/Shaiya-GX/blob/c09edbcca1898f3d5865b7feaf56eeca0e16bee4/tools/generate_server_reference.py) regenerates the server API/opcode/codec
+inventories. Update [`tools/packet_behavior.tsv`](https://github.com/Spelunkern/Shaiya-GX/blob/c09edbcca1898f3d5865b7feaf56eeca0e16bee4/tools/packet_behavior.tsv) when an opcode is added, removed
 or changes meaning. The generator checks that every opcode has an explanation.
-Use `--check` to detect stale generated pages. `tools/publish_wiki.py` validates
+Use `--check` to detect stale generated pages. [`tools/publish_wiki.py`](https://github.com/Spelunkern/Shaiya-GX/blob/c09edbcca1898f3d5865b7feaf56eeca0e16bee4/tools/publish_wiki.py) validates
 page links and exports native Wiki page filenames before an explicit push.
 Keep rules and examples aligned with executable handlers, not only legacy item
 descriptions. Do not publish private runtime files, credentials or original

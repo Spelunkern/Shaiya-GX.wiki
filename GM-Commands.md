@@ -4,7 +4,7 @@ GM authority comes exclusively from `PS_UserData_Users_Master.Admin`: `0` is
 normal and `1` is GM. It is loaded on world login; changing it requires a new
 session. `AdminLevel` does not grant this role. The distributed seed enables GM
 for its ten test accounts. Existing runtime databases are preserved; the narrow
-SQL in `server/tools/enable_test_gms.sql` can update those named accounts in an
+SQL in [`server/tools/enable_test_gms.sql`](https://github.com/Spelunkern/Shaiya-GX/blob/c09edbcca1898f3d5865b7feaf56eeca0e16bee4/server/tools/enable_test_gms.sql) can update those named accounts in an
 intentionally selected offline database.
 
 GM characters display a light-blue `(GM)` prefix (`#66CCFF`) beside their white
@@ -79,8 +79,10 @@ replaces the current group with the requested number of bots around the GM.
 The count is split between Light and Fury, with at most one extra Light bot
 for an odd count. Opposing bots deploy in nearby pairs, keep a short distance
 in melee and stay within five world units of their spawn point when chasing.
-Allies can heal one another. Bots use class-appropriate gear and skills and
-revive near their original position.
+Allies can heal one another. Bots wear matching five-piece armor sets for
+their faction and class. Their class-appropriate weapons carry a +10 enchant,
+so the normal weapon effects can be measured in a crowd. Bots also use skills
+for their class and revive near their original position.
 
 Nearby players receive normal World updates. Large groups appear in batches over several ticks. Combat targets
 are limited to bots, and the bots have no accounts or persistent characters.

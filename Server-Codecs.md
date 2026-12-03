@@ -1,6 +1,6 @@
 # Shared codec appendix
 
-> Generated from Go source by `tools/generate_server_reference.py`; do not edit by hand.
+> Generated from Go source by the local server reference tool.
 
 Complete shared codec source inventory, including helper readers, nested row definitions and codecs without a statically mapped opcode. Each file lists types and function definitions. This closes gaps left by dynamic dispatch; it is not a claim that every declared packet is accepted by the server.
 
@@ -1400,14 +1400,6 @@ func DecodeGemRemoveResult(p []byte) (GemRemoveResult, error) {
 		}
 	}
 	return v, nil
-}
-```
-
-```go
-func GemRemovePacket(itemBag, itemSlot uint8) []byte {
-	w := NewWriter(GemRemove)
-	w.Raw([]byte{itemBag, itemSlot})
-	return w.Bytes()
 }
 ```
 
@@ -4194,14 +4186,6 @@ func DecodeItemRepair(p []byte) (ItemRepairResult, error) {
 		return v, fmt.Errorf("invalid repair position")
 	}
 	return v, nil
-}
-```
-
-```go
-func ItemRepairPacket(bag, slot uint8) []byte {
-	w := NewWriter(ItemRepair)
-	w.Raw([]byte{bag, slot})
-	return w.Bytes()
 }
 ```
 

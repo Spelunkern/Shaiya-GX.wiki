@@ -160,7 +160,7 @@ bounded. A local `fonts/arial.ttf` takes precedence over the bundled Wine Tahoma
 Pair it with `fonts/arialbd.ttf` for 12 px emphasized tooltip headings.
 `SHAIYA_FONT` and `SHAIYA_FONT_BOLD` can explicitly select the two local files.
 The Unicode and color emoji fallbacks remain available with each face.
-`tools/prepare_fonts.py` indexes an existing primary/fallback source; fontTools is
+[`tools/prepare_fonts.py`](https://github.com/Spelunkern/Shaiya-GX/blob/c09edbcca1898f3d5865b7feaf56eeca0e16bee4/tools/prepare_fonts.py) indexes an existing primary/fallback source; fontTools is
 an offline import dependency, never a game runtime dependency. Keep the primary
 font's license beside `ui.ttf`. No font data is embedded in the game executable.
 Emoji ZWJ, flag, skin-tone and keycap clusters use the colour-emoji face, with a
@@ -204,7 +204,13 @@ the EFT.
 DUN keeps the black background when no valid sky layers are defined. Its native
 fog RGB, start and end fields are used when they contain a valid authored range.
 The stock grey RGB 128/128/128 with range 150–200 is treated as an unset
-placeholder. Changing the fog does not change the black backdrop.
+placeholder. A dungeon with sky layers and no authored fog (maps 39, 40 and 60 in
+the GX data) uses its WLD fog colour with EP5.4's view ranges: 150–200, 200–300 or
+200–400 for low, middle and high distance. Dungeons with neither have no fog.
+Changing the fog does not change the black backdrop.
+
+WLD `Grass` placements (plants, cobwebs, blood) are alpha blended, depth sorted and
+drawn without depth writes in fields and dungeons, like `0x44a642`.
 
 The native DUN format lacks FLD's three sky filenames. GX reads an optional
 `GXSK` footer immediately after the DUN fog fields. The four ASCII tag bytes
@@ -216,8 +222,8 @@ does not alter native bytes.
 PS0107's dungeon branch at `0x451fd6` assigns `Sky_A1.bmp` to map 39 and
 `sky_B1.bmp` to map 40, with two `clouds01_A1.tga` layers in both cases.
 EP5.4's `0x452196` also checks ID 60, whose shipped and installed WLD is an
-FLD with its own sky. The GX data uses the two DUN assignments, without
-map checks in the renderer. The EP5.4 wedding DUN files 59 and 61 already
+FLD with its own sky. The GX data uses a DUN for 60 with a `GXSK` sky. GX has no
+map-ID checks for this in the renderer. The EP5.4 wedding DUN files 59 and 61 already
 contain fog 200–300 and need no patch.
 
 To prepare a loose data pack, build `cmd/assets` and run the following with a
@@ -279,7 +285,7 @@ summon prompts read map names from `sysmsg-uni.txt`. The message index is
 uses `11100`, and map 199 uses `11200`. Missing names display as `Map N`.
 
 The initial block covers IDs 0–99. To add it to older loose client data,
-run the migration tool from the source checkout with the client closed:
+run the [archived migration tool](https://github.com/Spelunkern/Shaiya-GX/blob/7e81d95e2590e5b64a01a4db3696fbac9d2e3aac/tools/migrate_map_names.py) from that revision with the client closed:
 
 ```sh
 python3 tools/migrate_map_names.py '/path/to/data/sysmsg-uni.txt' \

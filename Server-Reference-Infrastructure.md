@@ -1,6 +1,6 @@
 # Infrastructure and command package API
 
-> Generated from Go source by `tools/generate_server_reference.py`; do not edit by hand.
+> Generated from Go source by the local server reference tool.
 
 [Package responsibilities](Server-Packages) · [Server architecture](Server-Architecture)
 
@@ -100,9 +100,8 @@ Direct GX dependencies: `server/internal/admin`, `server/internal/control`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`short`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/cmd/gx_console/main.go#L17)<br>`func short(name string) string` | See the source definition and the subsystem ownership contract. |
-| [`status`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/cmd/gx_console/main.go#L19)<br>`func status()` | See the source definition and the subsystem ownership contract. |
-| [`main`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/cmd/gx_console/main.go#L29)<br>`func main()` | See the source definition and the subsystem ownership contract. |
+| [`status`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/cmd/gx_console/main.go#L17)<br>`func status()` | See the source definition and the subsystem ownership contract. |
+| [`main`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/cmd/gx_console/main.go#L27)<br>`func main()` | See the source definition and the subsystem ownership contract. |
 
 ## server/cmd/gx_export_catalogs
 
@@ -321,13 +320,11 @@ Direct GX dependencies: `server/internal/controlplane`.
 | [`binPath`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/control.go#L53)<br>`func binPath(name string) string` | binPath is a server program beside the running one. |
 | [`pids`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/control.go#L56)<br>`func pids(name string) []int` | pids lists running processes started from this checkout's build/<name>. |
 | [`Running`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/control.go#L76)<br>`func Running(name string) bool` | Running reports whether the named server is running. |
-| [`AllRunning`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/control.go#L79)<br>`func AllRunning() bool` | AllRunning reports whether every server is running. |
-| [`AnyRunning`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/control.go#L89)<br>`func AnyRunning() bool` | AnyRunning reports whether at least one server is running. |
-| [`Stop`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/control.go#L99)<br>`func Stop(name string)` | Stop requests graceful shutdown before falling back to force termination. |
-| [`Start`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/control.go#L135)<br>`func Start(name string) error` | Start launches the named server detached, from the repository root. |
-| [`startupGrace`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/control.go#L152)<br>`const startupGrace = 3 * time.Second` | startupGrace is how long a fresh server gets to fail before it counts as up. |
-| [`StartAll`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/control.go#L157)<br>`func StartAll() error` | StartAll starts the database, then (re)starts every server, stopping old instances first. A server that exits during startupGrace is reported with the last line of its log. |
-| [`StopAll`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/control.go#L177)<br>`func StopAll()` | StopAll stops every server and then the database. |
+| [`Stop`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/control.go#L79)<br>`func Stop(name string)` | Stop requests graceful shutdown before falling back to force termination. |
+| [`Start`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/control.go#L115)<br>`func Start(name string) error` | Start launches the named server detached, from the repository root. |
+| [`startupGrace`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/control.go#L132)<br>`const startupGrace = 3 * time.Second` | startupGrace is how long a fresh server gets to fail before it counts as up. |
+| [`StartAll`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/control.go#L137)<br>`func StartAll() error` | StartAll starts the database, then (re)starts every server, stopping old instances first. A server that exits during startupGrace is reported with the last line of its log. |
+| [`StopAll`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/control.go#L157)<br>`func StopAll()` | StopAll stops every server and then the database. |
 
 ### database.go
 
@@ -337,10 +334,9 @@ Direct GX dependencies: `server/internal/config`, `server/internal/db`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`DatabaseRunning`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/database.go#L12)<br>`func DatabaseRunning() bool` | SQLite is embedded; database availability follows the runtime file. |
-| [`EnsureDatabase`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/database.go#L20)<br>`func EnsureDatabase() error` | See the source definition and the subsystem ownership contract. |
-| [`StopDatabase`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/database.go#L28)<br>`func StopDatabase()` | No external database process needs to be stopped. |
-| [`lastLogLine`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/database.go#L31)<br>`func lastLogLine(name string) string` | lastLogLine returns the last non-empty line of logs/<name>.log. |
+| [`EnsureDatabase`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/database.go#L11)<br>`func EnsureDatabase() error` | See the source definition and the subsystem ownership contract. |
+| [`StopDatabase`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/database.go#L19)<br>`func StopDatabase()` | No external database process needs to be stopped. |
+| [`lastLogLine`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/control/database.go#L22)<br>`func lastLogLine(name string) string` | lastLogLine returns the last non-empty line of logs/<name>.log. |
 
 ### detach_other.go
 
@@ -399,13 +395,14 @@ Direct GX dependencies: `server/internal/telemetry`.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`descriptor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/controlplane/controlplane.go#L25)<br>`type descriptor` | See the source definition and the subsystem ownership contract. |
-| [`Server`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/controlplane/controlplane.go#L31)<br>`type Server` | See the source definition and the subsystem ownership contract. |
-| [`loopback`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/controlplane/controlplane.go#L40)<br>`func loopback(addr string) bool` | See the source definition and the subsystem ownership contract. |
-| [`Start`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/controlplane/controlplane.go#L45)<br>`func Start(ctx context.Context, service, addr string, cancel context.CancelFunc, observe ...func()) (*Server, error)` | See the source definition and the subsystem ownership contract. |
-| [`Address`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/controlplane/controlplane.go#L144)<br>`func (s *Server) Address() string` | See the source definition and the subsystem ownership contract. |
-| [`Close`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/controlplane/controlplane.go#L145)<br>`func (s *Server) Close()` | See the source definition and the subsystem ownership contract. |
-| [`RequestStop`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/controlplane/controlplane.go#L164)<br>`func RequestStop(root, service string, pid int, executable string) error` | RequestStop validates the PID and executable selected by the controller before sending its private token. It never targets another installation by image name. |
+| [`descriptor`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/controlplane/controlplane.go#L26)<br>`type descriptor` | See the source definition and the subsystem ownership contract. |
+| [`Server`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/controlplane/controlplane.go#L32)<br>`type Server` | See the source definition and the subsystem ownership contract. |
+| [`loopback`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/controlplane/controlplane.go#L41)<br>`func loopback(addr string) bool` | See the source definition and the subsystem ownership contract. |
+| [`Start`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/controlplane/controlplane.go#L46)<br>`func Start(ctx context.Context, service, addr string, cancel context.CancelFunc, observe ...func()) (*Server, error)` | See the source definition and the subsystem ownership contract. |
+| [`validProfileDuration`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/controlplane/controlplane.go#L147)<br>`func validProfileDuration(r *http.Request) bool` | Match the duration formats used by the corresponding pprof handlers. |
+| [`Address`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/controlplane/controlplane.go#L160)<br>`func (s *Server) Address() string` | See the source definition and the subsystem ownership contract. |
+| [`Close`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/controlplane/controlplane.go#L161)<br>`func (s *Server) Close()` | See the source definition and the subsystem ownership contract. |
+| [`RequestStop`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/controlplane/controlplane.go#L180)<br>`func RequestStop(root, service string, pid int, executable string) error` | RequestStop validates the PID and executable selected by the controller before sending its private token. It never targets another installation by image name. |
 
 <details><summary>Type definitions and owned fields</summary>
 
@@ -578,24 +575,12 @@ Package netx holds TCP helpers shared by the login and world servers.
 
 | Declaration | Responsibility / source comment |
 |---|---|
-| [`Tune`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/netx.go#L14)<br>`func Tune(conn net.Conn)` | Tune enables TCP keepalive (idle clients are never reaped; vanished peers are) and disables Nagle so small packets such as skill acks go out immediately. |
-| [`Limiter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/netx.go#L27)<br>`type Limiter` | Limiter caps simultaneous connections. |
-| [`NewLimiter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/netx.go#L32)<br>`func NewLimiter(max int64) *Limiter` | See the source definition and the subsystem ownership contract. |
-| [`Acquire`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/netx.go#L34)<br>`func (l *Limiter) Acquire() bool` | See the source definition and the subsystem ownership contract. |
-| [`Release`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/netx.go#L46)<br>`func (l *Limiter) Release()` | See the source definition and the subsystem ownership contract. |
-| [`Active`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/netx.go#L47)<br>`func (l *Limiter) Active() int64` | See the source definition and the subsystem ownership contract. |
-| [`Frames`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/netx.go#L51)<br>`type Frames` | Frames splits a byte stream into length-prefixed Shaiya frames (length:u16 counts the whole frame). |
-| [`Push`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/netx.go#L55)<br>`func (f *Frames) Push(data []byte) ([][]byte, bool)` | Push appends received bytes and returns every complete frame. A frame length below 4 is a protocol error. |
-| [`Abort`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/netx.go#L79)<br>`func Abort(conn net.Conn)` | Abort interrupts pending TLS/TCP IO before closing, so error handling cannot block simulation while attempting a graceful TLS close notification. |
+| [`Tune`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/netx.go#L13)<br>`func Tune(conn net.Conn)` | Tune enables TCP keepalive (idle clients are never reaped; vanished peers are) and disables Nagle so small packets such as skill acks go out immediately. |
+| [`Frames`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/netx.go#L27)<br>`type Frames` | Frames splits a byte stream into length-prefixed Shaiya frames (length:u16 counts the whole frame). |
+| [`Push`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/netx.go#L31)<br>`func (f *Frames) Push(data []byte) ([][]byte, bool)` | Push appends received bytes and returns every complete frame. A frame length below 4 is a protocol error. |
+| [`Abort`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/netx.go#L55)<br>`func Abort(conn net.Conn)` | Abort interrupts pending TLS/TCP IO before closing, so error handling cannot block simulation while attempting a graceful TLS close notification. |
 
 <details><summary>Type definitions and owned fields</summary>
-
-```go
-type Limiter struct {
-	max    int64
-	active atomic.Int64
-}
-```
 
 ```go
 type Frames struct{ buf []byte }
@@ -659,9 +644,11 @@ Direct GX dependencies: `server/internal/telemetry`.
 | [`Writer`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/writer.go#L19)<br>`type Writer` | Writer preserves packet order without blocking simulation on a slow client. Its memory budget includes the packet currently being written. Overflow closes the connection rather than dropping authoritative messages silently. |
 | [`NewWriter`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/writer.go#L30)<br>`func NewWriter(conn net.Conn, packets, maxBytes int) *Writer` | See the source definition and the subsystem ownership contract. |
 | [`Write`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/writer.go#L35)<br>`func (w *Writer) Write(packet []byte) error` | See the source definition and the subsystem ownership contract. |
-| [`failLocked`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/writer.go#L58)<br>`func (w *Writer) failLocked(err error)` | See the source definition and the subsystem ownership contract. |
-| [`run`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/writer.go#L71)<br>`func (w *Writer) run()` | See the source definition and the subsystem ownership contract. |
-| [`Close`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/writer.go#L96)<br>`func (w *Writer) Close() error` | Close drains queued output with per-write deadlines. Call after producers stop. |
+| [`WriteImmutable`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/writer.go#L41)<br>`func (w *Writer) WriteImmutable(packet []byte) error` | WriteImmutable queues a packet without copying it. The caller must never modify the slice after handing it to a writer. Several writers may share it. |
+| [`write`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/writer.go#L45)<br>`func (w *Writer) write(packet []byte, immutable bool) error` | See the source definition and the subsystem ownership contract. |
+| [`failLocked`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/writer.go#L71)<br>`func (w *Writer) failLocked(err error)` | See the source definition and the subsystem ownership contract. |
+| [`run`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/writer.go#L84)<br>`func (w *Writer) run()` | See the source definition and the subsystem ownership contract. |
+| [`Close`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/netx/writer.go#L133)<br>`func (w *Writer) Close() error` | Close drains queued output with per-write deadlines. Call after producers stop. |
 
 <details><summary>Type definitions and owned fields</summary>
 
