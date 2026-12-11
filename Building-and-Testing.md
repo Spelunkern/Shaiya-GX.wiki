@@ -33,7 +33,7 @@ The script builds `build/client/Shaiya GX.exe`, the client utilities in
 ## Graphics and runtime requirements
 
 The client requires Vulkan 1.3 with dynamic rendering and synchronization2.
-Source builds after gx-v0.1.32 render with Vulkan 1.3 only. The gx-v0.1.32
+gx-v0.1.33 and later render with Vulkan 1.3 only. The gx-v0.1.32
 release and earlier also offered OpenGL 3.3 and, on Windows, Direct3D 11.
 
 The client embeds its SPIR-V shaders. Regenerate them after shader changes with
