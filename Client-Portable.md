@@ -38,11 +38,8 @@ development seed and the offline mount-definition migration tool.
 
 The [GitHub combined binary portable](https://github.com/Spelunkern/Shaiya-GX/releases/latest/download/gx-portable-linux-windows.tar.gz)
 has the same `Client/` and `Server/` layout, with fonts, server maps and the development seed.
-Current builds use `AUTO` by default. Linux tries Vulkan 1.3, then OpenGL
-3.3 Core if Vulkan cannot start. Windows tries Vulkan, Direct3D 11, then OpenGL.
-To force one API, set `RENDERER=VULKAN`, `RENDERER=OPENGL` or, on Windows,
-`RENDERER=DX11` under `[GX]` in `CONFIG.INI`. Use `-renderer opengl` for
-a single launch. Explicit modes require the chosen API.
+Source builds after gx-v0.1.32 render with Vulkan 1.3 only. The gx-v0.1.32
+release and earlier also offered OpenGL 3.3 and, on Windows, Direct3D 11.
 The active API appears below the metrics.
 The executable includes its shaders. Linux also needs ALSA and X11/Wayland runtime libraries. The published Linux build targets Ubuntu 24.04 (glibc 2.39); a local build may have different requirements. If extraction loses execute permissions, run `chmod +x 'Shaiya GX'`.
 
