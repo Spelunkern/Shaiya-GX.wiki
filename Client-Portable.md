@@ -36,10 +36,10 @@ dungeon geometry catalogs. Player collision and floor detection run in the
 client. Server packages still include the distributable SVMAP files, the
 development seed and the offline mount-definition migration tool.
 
-The [GitHub combined binary portable](https://github.com/Spelunkern/Shaiya-GX/releases/latest/download/gx-portable-linux-windows.tar.gz)
+The [GitHub combined binary portable](https://github.com/Spelunkern/Shaiya-GX/releases/latest/download/gx-portable-linux-windows.zip)
 has the same `Client/` and `Server/` layout, with fonts, server maps and the development seed.
-gx-v0.1.33 and later render with Vulkan 1.3 only. The gx-v0.1.32
-release and earlier also offered OpenGL 3.3 and, on Windows, Direct3D 11.
+The client renders with Vulkan 1.3. Older `RENDERER` entries in `CONFIG.INI`
+are ignored.
 The active API appears below the metrics.
 The executable includes its shaders. Linux also needs ALSA and X11/Wayland runtime libraries. The published Linux build targets Ubuntu 24.04 (glibc 2.39); a local build may have different requirements. If extraction loses execute permissions, run `chmod +x 'Shaiya GX'`.
 
@@ -50,7 +50,7 @@ Source, build instructions and third-party font sources: https://github.com/Spel
 ## Updating existing client data
 
 Update GX Server and the client together and preserve the existing server runtime database.
-See the [gx-v0.1.24 upgrade guide](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/releases/gx-v0.1.24-upgrade.md).
+See the [gx-v0.1.24 upgrade guide](https://github.com/Spelunkern/Shaiya-GX/releases).
 
 To update an older installation with the GitHub binaries, close the client and
 run the following commands from a source checkout. Set `ORIGINAL_CLIENT` to the
@@ -58,12 +58,9 @@ original archive directory and `SHAIYA_DATA` to your active loose-data directory
 
 ```sh
 go run ./cmd/assets -data "$ORIGINAL_CLIENT" png cl.tga "$SHAIYA_DATA/interface/cl.png"
-go run ./cmd/skillpatch -spear-wind-spin-only -input "$SHAIYA_DATA/Character/Skill.SData" -output "$SHAIYA_DATA/Character/Skill.v18.SData"
 ```
 
-Back up `Character/Skill.SData`, then replace it with the generated
-`Skill.v18.SData` under the original filename. The light uses `interface/cl.png`
-and the skill catalog enables spears for Enhance Wind Spin.
+The light uses `interface/cl.png`.
 
 ## Optional maintainer packaging
 
@@ -87,4 +84,4 @@ preceding session). The log starts with the system specifications and records
 failures. Use `-verbose` for detailed graphics and resource diagnostics.
 Read-only installations fall back to the user cache or
 temporary directory. Blocking errors display the diagnostic location; see
-[troubleshooting](Troubleshooting#startup-and-incomplete-interface-resources).
+[troubleshooting](Troubleshooting).

@@ -8,18 +8,18 @@ Existing runtime databases are preserved.
 
 GM characters display a light-blue `(GM)` prefix (`#66CCFF`) beside their white
 world name when visible to the viewer. GMs start transparent and unattackable
-(`/char on`, `/attack on`; these never protect from drowning or fall damage, and only `/turbo` cancels fall damage); skill-based stealth follows the ordinary faction
+(`/char on`, `/attack on`); skill-based stealth follows the ordinary faction
 visibility rules. Stored character names are unchanged. Turbo starts disabled
 for GM sessions. When enabled, the client
 multiplies movement speed by 12, including backward movement, mounts and
-swimming. World skips the horizontal speed limit and fall damage for that GM.
+swimming. World skips the horizontal speed limit for that GM.
 Map bounds, collision, gravity, immobilization and death still apply.
 
 `/char on|off` and `/attack on|off` are the original admin switches (Game.exe
 chat handler `0x471c20`; World `CUser::PacketAdminCmdE` packets `0xFA01/0xFA02`
 for `bVisible` and `0xFA05/0xFA06` for `bAttackable`). `/char on` makes your
 character transparent to every non-GM player; `/attack on` makes you
-unattackable: players cannot target or hit you, monsters no longer detect you or keep you as a target, and active debuffs
+unattackable: players cannot target or hit you, monsters no longer detect you or keep you as a target (your hits still damage them, but they gain no aggro and do not fight back or reset), and active debuffs
 are cleared. Sacrificial attacks such as Eraser still consume the caster's
 entire HP. Replies use the original system messages: "Character's transparent
 setting is on/off", "Won't be attacked anymore" and "Will be attacked". Both
@@ -36,13 +36,14 @@ are on at every GM login; turbo is off.
 | `/iclear` | Permanently deletes the issuing character's carried items (bags 1–5). Equipped items, mounts, other characters and account storage are preserved. |
 | `/char on` / `/char off` | Makes your character transparent / visible to non-GM players (original `bVisible`). |
 | `/attack on` / `/attack off` | Makes you unattackable / attackable again (original `bAttackable`). |
-| `/turbo` | Toggles turbo for the issuing GM's session and reports the current fall-damage and speed rules. |
+| `/turbo` | Toggles turbo for the issuing GM's session and reports the current speed rules. |
 | `/mera` | Aims at your current target (no argument needed; the old `t` still works). Kills the targeted monster with no drop, experience or kill credit. A monster with a common respawn comes back after its normal respawn time. |
 | `/mera <range>` | The same for every living monster within `<range>` units of you on this map (1 to 1000), for example `/mera 100`. |
 | `/nera` | Removes the targeted NPC from its map until the server restarts (an ordinary svmap NPC returns then). |
 | `/kill` | Kills the targeted monster or player at once, of any faction. A monster drops and rewards you as a legitimate kill; a player's death is credited to you like any player kill, even through immunity. |
 | `/bless` | Activates the goddess blessing for your faction at once: its kill count jumps to the top tier, with the normal 10-minute hold, reset of the other faction and relic reset. Does nothing while either faction already has a blessing. |
 | `/cure` | Restores your HP, MP and SP, clears active debuffs, and resets skill, consumable and mount cooldowns in the server and client. |
+| `/autocure`, `/noautocure` | Repeats `/cure` every half second without messages until turned off or you select a character again. |
 | `/getitem type id [quantity]` | Defaults to one when quantity is omitted. Grants the complete quantity, respecting definition stack limits and free bag slots. `/getitem 25 1 200` grants 200 apples in one stack with the current 255 limit. |
 | `/mmake mobid [quantity=1]` | Spawns 1–100 live mobs around the GM, with their normal stats, AI and drops, without automatic respawn. |
 | `/nmake type id` | Spawns exactly one static NPC around the GM, retaining its definition and services. `/nmake 1 1` selects merchant 1; `/nmake 2 1` selects gatekeeper 1. Type and row ID are separate arguments. |
@@ -98,8 +99,7 @@ Camera collision still applies.
 
 ## Practical examples
 
-Use `/turbo` again to restore the normal movement speed limit and the server's
-fall-damage setting. Turbo resets on the next session.
+Use `/turbo` again to restore the normal movement speed limit. Turbo resets on the next session.
 
 `/getitem 25 1 255` requests 255 units of Type 25, ID 1. Arguments are separate
 integers, not the packed item ID 25001. The request uses the selected definition's
@@ -150,9 +150,9 @@ and revoking GM status disables the view. Movement continues to collide.
 Gold shows blocking faces, cyan model support surfaces, blue the terrain and
 magenta the player's ellipsoid. Grass, VANI/MANI animations and models without
 collision remain traversable according to the recovered original rules.
-See [Original world collisions](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/collisions.md) for geometry selection,
+See Original world collisions for geometry selection,
 native evidence and validation. The server uses versioned geometry and
-authoritative movement checks; see [ground navigation](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/mob-navigation.md).
+authoritative movement checks; see ground navigation.
 
 ## Teleport from a map
 

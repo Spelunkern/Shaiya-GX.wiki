@@ -26,8 +26,8 @@ These pages follow the current development branch. See the [binary update instru
 - [Monster sizes](Monster-Sizes) covers the original scale codes, target widths and examples.
 - [Combat stats and damage](Combat-Stats) covers the live damage, critical,
   accuracy, evasion and higher-level monster rules.
-- [Combat, world and interface changes in v0.1.17](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/releases/gx-v0.1.17.md).
-- [gx-v0.1.24 patch notes](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/releases/gx-v0.1.24.md) and [upgrade guide](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/releases/gx-v0.1.24-upgrade.md).
+- [Combat, world and interface changes in v0.1.17](https://github.com/Spelunkern/Shaiya-GX/releases).
+- [gx-v0.1.24 patch notes](https://github.com/Spelunkern/Shaiya-GX/releases) and [upgrade guide](https://github.com/Spelunkern/Shaiya-GX/releases).
 
 
 - [Map rules, weather and progression](Map-Rules): map access and respawn,
@@ -38,8 +38,6 @@ These pages follow the current development branch. See the [binary update instru
 
 - [Mounts](Mounts): single/two-seat riding, native effects/audio, jumping,
   invitations, server boarding range and shared racial bones.ini.
-- [Fall damage](Fall-Damage): enabled by default, reduced curve, safe jumps,
-  server-owned landings and loss-free environmental death.
 
 
 - [Goddess blessing](Goddess-Blessing): faction counters, original tier effects,

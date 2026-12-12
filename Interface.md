@@ -8,7 +8,7 @@ The interface is being reconstructed incrementally from original EP5 artwork and
 | HUD | Player portrait, resources, mob level colours, elemental target icon, selection dots, buffs/debuffs with applicable skill levels | Remaining target states and secondary indicators |
 | Action bars and skills | Three draggable/rotatable bars with five shared shortcut pages, drag and drop, original single-column skill book, confirmed reuse timers and native press feedback | Additional settings and complete state coverage |
 | Inventory | Equipment, bags, drag, left-click use, right-click equipment swaps, tooltips without zero sale prices and larger full-body preview | Remaining contexts and special dialogs |
-| Weapon enchantments | Original Weapon.Seff enchantments plus four ITM-selected innate EFT glows, equipped and remote models, both dual bindings | Full visual comparison across animations; see [weapon enchantments](Weapon-Effects) |
+| Weapon enchantments | Original Weapon.Seff enchantments plus four ITM-selected innate EFT glows, equipped and remote models, both dual bindings | Full visual comparison across animations; see weapon enchantments |
 | Cloaks | Original PC/CTL/3DC loading, equipment slot 7, all body families, native spring modes and animated attachment pins | Body/ground contact adapter, map wind and guild emblem overlay; full physical parity is not yet claimed |
 | Status | Allocation, EXP, current/max HP/MP/SP bars and native hover help for six attributes (SysMsg 5283–5288) | Native graph |
 | Chat | Phoenix geometry, external Tahoma with Unicode fallbacks, channel colours, persistent grey histories, single input row, six-channel picker and original SysMsg messages | Remaining special notices and complete state comparison |
@@ -54,7 +54,7 @@ Click an NPC to approach its displayed position and talk within two units. NPC c
 
 Inventory (I), Status (T), Skills (K) and Actions (B) open independently through either hotkeys or the bottom bar. Opening one keeps the others visible. New frames use free horizontal space when possible; manually positioned frames keep their layout. Overlapping personal panels route clicks, title dragging and Escape in their drawing order: Status, Actions, Skills, Inventory. Escape closes one panel at a time. A visible message box, such as the guild house Etin confirmation, takes presses on its area before any window behind it can start a drag.
 
-Options remains nonmodal: opening it preserves keyboard movement and automatic travel. Pointer gestures belong to the window where they started. **Characters** and **Exit** show a five-second countdown. Mounted characters dismount before sitting to start it. Standing up, choosing **Cancel**, receiving a hostile attack (including a miss), or taking damage interrupts it.
+Options remains nonmodal: opening it preserves keyboard movement and automatic travel. Pointer gestures belong to the window where they started. As over the other windows, a press on its surface away from the controls moves it, a held right button orbits the camera and the wheel zooms the camera; only an open resolution list scrolls. **Characters** and **Exit** show a five-second countdown. Mounted characters dismount before sitting to start it. Standing up, choosing **Cancel**, receiving a hostile attack (including a miss), or taking damage interrupts it.
 
 Click a binding in **Keys** or **Extra Hotkey**, press its new key and confirm with OK. Press Escape to cancel a pending assignment. **User Option → Invert Mouse** exchanges the two mouse buttons. Click walkable terrain or a model surface to move there while keeping the selected target. **F12** and **Print Screen** save a PNG in the `screenshot` directory next to the executable. The capture is written in the background, and the system chat shows the filename once it is saved.
 
@@ -130,6 +130,10 @@ camera controls work with either setting.
 
 Both chat histories remain visible. Press Enter to open the chat entry row. Auto-run and click-to-move continue while typing, and the chat panel handles clicks on its own controls.
 
+To send a single message to another channel, type `~ message` for Area,
+`@ message` for Party, `# message` for Guild, `$ message` for Trade or
+`! name message` for Whisper. Include the space after `~`.
+
 **Banned words Filter** in User Options masks matching text in received player chat and
 speech bubbles. Edit `data/Filter.INI` next to `sysmsg-uni.txt` and restart the
 client to load your rules. Add one `Word=` line per word or phrase under
@@ -175,7 +179,7 @@ two 16-pixel `mon_*.png` markers matching its element. Hovering a different
 monster shows its unmarked name. Text starts at the projected Y coordinate;
 the markers start three pixels above it with a one-pixel side gap.
 
- The English client's grave-accent key (`0x43cd51`, DirectInput `0x29`) cycles living monsters by increasing distance and wraps. Backspace (`0x43c7a5`, `0x4cb2d0`) restores the previous selection; text editing still receives repeated Backspace events. The native locale-specific Tab variant is not substituted for the existing walk/run binding.
+ The English client's grave-accent key (`0x43cd51`, DirectInput `0x29`) cycles living monsters by increasing distance and wraps. During an attack the chase and swings move to the new target (`0x43cf95` keeps the action state). Backspace (`0x43c7a5`, `0x4cb2d0`) restores the previous selection; text editing still receives repeated Backspace events. The native locale-specific Tab variant is not substituted for the existing walk/run binding.
 
 ## Local chat protection
 
@@ -195,7 +199,7 @@ GX Server already validates skill reuse by SkillID and consumables by ReqIg. The
 
 Accepted healing potions followed by the authoritative resource snapshot emit green SysMsg 100 for each restored pool, using the actual clamped gain. Ordinary regeneration does not create potion notices. Buff badges display their transmitted level except absent/special level 100.
 
-All seven `Cursor/01.png` through `07.png` files load from loose data into OS cursors. Lossless conversion preserves native dimensions and RGBA pixels, including the original AND-mask transparency. All supplied cursors use a `(0,0)` hotspot; the loader applies that directly. The CUR decoder remains an import utility. Context selection covers attack, loot, NPC conversation, bar interaction, dragging and skill aiming, with the default cursor elsewhere. Remaining specialized service/targeting states still need comparison. Cursor handles are released before the window system closes.
+All seven `Cursor/01.png` through `07.png` files load from loose data into OS cursors. Lossless conversion preserves native dimensions and RGBA pixels, including the original AND-mask transparency. All supplied cursors use a `(0,0)` hotspot; the loader applies that directly. The CUR decoder remains an import utility. The attack cursor is reserved for monsters; players use the normal arrow, including enemy and duel targets. Other cursor states cover loot, NPC conversation, bar interaction and dragging. Remaining specialized service/targeting states still need comparison. Cursor handles are released before the window system closes.
 
 ## Inventory, monster presentation and graphics controls
 
@@ -267,11 +271,17 @@ half/three-quarter/full view and fog ranges; this scaling is an implementation
 adaptation, not a claim that the entire native distance pipeline is recovered.
 The Etc. Option area lists two options per row: Own/Other Shadows, Own Cape
 and Other Capes, Own/Other Helmets, Own/Other Skill FX and Own/Other Enchant,
-then Map Effects, Water Surface, Mob Effects and Anti Aliasing. Own
+then Map Effects, Water Surface, Mob Effects, Dynamic Shadows and Anti Aliasing. Own
 covers your character; Other covers other players, and effects without an
 owner such as fireworks or NPC quest markers. Checked Cape/Helmet boxes mean visible; the
 stored hide flags remain compatible with existing settings. Changes preview live, Cancel restores them, Reset restores defaults, and OK
 persists them. Opening Options remains nonmodal.
+
+Dynamic Shadows (off by default) casts shadows from the sun over outdoor maps:
+map objects, characters and monsters cast them; the ground, objects and actors
+receive them. It covers 120 units around the player and replaces Own and Other
+Shadows while active. Dungeons keep the original shadows. It needs about 100
+MiB of extra video memory and some frame time.
 
 Other Shadows uses the batched ground blob for visible remote players,
 NPCs and monsters. Own Shadows controls the local silhouette. Remote
@@ -298,7 +308,7 @@ three seconds; membership changes follow ACKs.
 
 Open **Sub Skill** with **B** and choose **Setup Market**. This action can also be assigned to a shortcut. Drag items from a bag into any of the 20 listing slots and enter a gold price per unit. Select an existing listing to change its price or remove it. Enter a market message and choose **Open Market**. The seller sits and the message appears above the character. **Stop selling** returns to setup with unsold offers available for editing. Standing, moving, dying, changing maps or logging out closes the market. The last sale closes an empty market.
 
-To buy, right-click a nearby seller and choose **View markets**. Select a listing, choose **Buy**, and confirm the quantity and total. The server updates both inventories and balances in one SQLite transaction, then updates the visible stock. Available space, both gold balances, the original item's identity and the buyer's distance are checked on purchase. The closing notice also dismisses the purchase dialog if a seller stops while someone is browsing.
+Left-click a seller, then select **View markets** in the player menu to open their market. If they are out of reach, the character approaches after the menu selection. Clicking nearby ground only moves the character. Listing tooltips show the price per unit and the full stack total. When buying a stack, the quantity selector shows the live cost and caps the quantity at what the buyer can afford. The server updates both inventories and balances in one SQLite transaction, then updates the visible stock. Available space, both gold balances, the original item's identity and the buyer's distance are checked on purchase. The closing notice also dismisses the purchase dialog if a seller stops while someone is browsing.
 
 Markets can be opened in maps 35, 36 and 42. Buyers must be within ten world units of the seller. Map 42 allows buyers from either faction. A market has up to 16 active browsers.
 
@@ -368,7 +378,7 @@ shadow captures and the water option in a rendered map.
 
 Player guild captions are
 centred 15px above character names. Player plates use the native standing or
-lowered height, with adjustments for race, creature forms and mounts. The raw guild
+lowered height (lowered once the sit-down clip ends, as in states 5 and 7 at `0x44b877`), with adjustments for race, creature forms and mounts. The raw guild
 name has no added brackets: members use `#E4E4E4`, and the guild master uses
 `#E0AFFA` on the guild caption only. Character-name/GM/faction colours remain
 independent. The confirmed directory master or own-guild role determines the
@@ -415,13 +425,6 @@ the death-benefit strip shows the next claim level divided by 31. Their
 native widths are 153px and 200px, using the red and violet atlas strips.
 The death count shows deaths divided by the next claim threshold. Each track
 shows **All rewards claimed** once its last reward has been collected.
-
-Diving below the swimming surface starts a 30-second oxygen bar. It uses the
-cast bar's shape and drains from full to empty. At the surface or on dry land
-it refills in up to three seconds and hides when full. Diving again uses the air
-currently available. At zero air, drowning deals 20% of maximum HP every two
-seconds. World tracks oxygen from the character's position and applies normal
-environmental death handling.
 
 Swimming and floating use the original 007_swim and 006_swnormal clips, including
 race/sex filename aliases. Entering swimming releases a previous locked pose;
@@ -484,7 +487,9 @@ Merchant sales that would exceed the 4,000,000,000 gold cap are refused with
 SysMsg 467. Sale and drop quantity fields accept digits from the number row
 and numeric keypad.
 Player portrait clicks still select self, while a drag moves its frame. The whole
-target frame and minimap surface/information plate can be dragged; minimap buttons
+target frame and minimap surface/information plate can be dragged. Selecting
+an NPC hides the target frame. Approaching an actor or dropped item clears the
+previous ground destination marker. Minimap buttons
 and wheel zoom retain their functions. The original clock plate is preserved unchanged; only its text displays
 `dd/mm/yyyy hh:mm:ss`, fitted to its existing interior with the same white text and shadow as the portrait resource values.
 
@@ -586,6 +591,10 @@ lapisia, material and rune positions follow those panels. Changing operation
 clears stale selections without sending requests. Repair actions and durability
 information are removed.
 
+In Link Lapis, right-click compatible equipment, a hammer or a lapis in the inventory
+to place it in the corresponding slot. Dropping a lapis on any socket stages it
+for the first free socket. An equipment piece cannot link another copy of a
+lapis it already contains.
 
 Item Mall reads native `Cash.SData`; the server uses SQL ProductList. Purchases,
 gifts and claims use the original workflow without a catalog hash handshake.
@@ -596,7 +605,8 @@ the arrows at the numbered end of each bar to change its page. The +/− buttons
 on the first and second bars show or hide the next bar. The third bar starts
 hidden and opens on page three. The number row controls the primary bar, the
 keypad controls the visible secondary bar, and **Ctrl + 1–0** controls the
-visible third bar. The native icon overlay placement comes from EP5.4
+visible third bar. Either mouse button uses a consumable or swaps equipment
+from an action-bar slot. The native icon overlay placement comes from EP5.4
 `0x4df520`, `0x4e0160`, and `0x4a1810`.
 
 The Revolver bar displays the previous, current and next actions in a sequence.
@@ -727,9 +737,9 @@ static objects hide numbers and overhead text; characters do not.
 Physical bows, crossbows and javelins now use the original arrow/thrown weapon
 models for basic attacks and offensive physical skills. Recipient effects and
 numbers wait for arrival, and health bars follow the visible contact. See the
-[ranged-projectile guide](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/ranged-projectiles.md).
+ranged-projectile guide.
 
-See [skill targeting and effects](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/skill-targeting-and-effects.md) for friendly
+See skill targeting and effects for friendly
 self fallback, fast instant-skill chaining and native selected-target effect icons.
 
 

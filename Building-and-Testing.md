@@ -33,8 +33,6 @@ The script builds `build/client/Shaiya GX.exe`, the client utilities in
 ## Graphics and runtime requirements
 
 The client requires Vulkan 1.3 with dynamic rendering and synchronization2.
-gx-v0.1.33 and later render with Vulkan 1.3 only. The gx-v0.1.32
-release and earlier also offered OpenGL 3.3 and, on Windows, Direct3D 11.
 
 The client embeds its SPIR-V shaders. Regenerate them after shader changes with
 `go generate ./internal/render/shaders` and `glslc` on PATH.
@@ -56,12 +54,10 @@ Run from the repository root:
 
 ```sh
 go vet -tags vulkan ./...
-go test -tags vulkan ./...
-go test -tags integration ./server/... -count=1
 ```
 
-The Linux and Windows build scripts also run unit tests. Packaging, font
-preparation and additional verification tools are maintained locally.
+Automated tests are maintained locally, as are packaging, font preparation and
+additional verification tools.
 
 ## External font package
 
@@ -78,21 +74,13 @@ graphics initialization. Run with `-verbose` for detailed startup diagnostics.
 
 Place the converted loose `data/` directory beside the Shaiya GX executable, or set `SHAIYA_DATA` / `-data` to that directory. The game no longer reads SAH/SAF. See [data formats and conversion](Data-Formats). The client loads external fonts from `data/fonts/`. Official client packages include the pinned external pack with its coverage manifest and licenses.
 
-```sh
-GX_VULKAN_TEST=1 SHAIYA_DATA=/path/to/ShaiyaGX/data \
-  go test -tags 'vulkan integration' ./internal/app \
-  -run 'TestVulkanLoginFormPixelParity|TestUnderwaterViewTransitionsVulkan|TestDungeonClickMoveSelectsFloorVulkan' -count=1 -v
-```
-
-The internal N2 probe exercises end-to-end client/server behavior on Linux with a disposable SQLite database and isolated ports. Public integration tests live in `internal/app` and `server/`.
-
 ## Package a portable server
 
 ```sh
 python3 server/tools/package.py --output out/portable
 ```
 
-This requires Go and Python 3; the server needs no C compiler or GUI libraries. It emits `gx-server-linux-amd64.tar.gz`, `gx-server-windows-amd64.tar.gz` and `SHA256SUMS.txt`. Every package includes the terminal console, login/world, seed, server data, license notices and optional account/backup tools. The packager validates seed hashes, table counts and integrity before shipping and starts the native target in a disposable relocated directory.
+This requires Go and Python 3; the server needs no C compiler or GUI libraries. It emits `gx-server-linux-amd64.zip`, `gx-server-windows-amd64.zip` and `SHA256SUMS.txt`. Every package includes the terminal console, login/world, seed, server data, license notices and optional account/backup tools. The packager validates seed hashes, table counts and integrity before shipping and starts the native target in a disposable relocated directory.
 
 Rebuilding does not take a new snapshot from a personal runtime. Refresh deliberately using [server storage instructions](Server-Storage), then build. Release binaries are attached to the GX repository's releases rather than committed into source history.
 

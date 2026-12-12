@@ -21,7 +21,11 @@ The controller checks executable paths, including on Windows, so stopping one in
 - Local overrides: `.local/runtime.env` (KEY=VALUE, not committed).
 - Logs: `logs/gx_login.log`, `logs/gx_world.log`.
 
-The distributed database intentionally retains the current development accounts, characters and inventory requested by the author. Treat it as a shared test fixture. **SQLite is the primary production database, chosen for its embedded operation and straightforward deployment.** The gameplay-facing database API remains isolated in `server/internal/db`.
+The distributed database intentionally retains the current development
+accounts, characters and inventory requested by the author. Treat it as a
+shared test fixture. **SQLite is the primary production database, chosen for
+its embedded operation and straightforward deployment.** The gameplay-facing
+database API remains isolated in `server/internal/db`.
 
 Existing `RAPTURE_*` configuration names and SQLite filenames are retained for compatibility. They do not imply an external Rapture installation is required.
 
@@ -64,7 +68,7 @@ applied on startup to the runtime, with versions recorded in
 `GX_SchemaMigrations`. The current source applies migrations through version
 23. File-backed catalogs load from `data/game`. The former definition
 tables remain available for exporting a customized database. See the
-[file-backed catalog guide](Server-Operations#file-backed-game-catalogs).
+file-backed catalog guide.
 
 Use [GX Studio](GX-Studio) for supported catalogs and verify the chosen
 database path before editing. Restart GX World to reload changed definitions.
@@ -133,10 +137,6 @@ Monsters do not regenerate health passively, regardless of the legacy
 `RecoverValue` definition. Returning home preserves their remaining HP. A fresh
 spawn/respawn still starts with its defined maximum health. Explicit healing
 attacks or skill effects retain their own rules; they are not passive recovery.
-
-GX fall damage is **enabled by default**, with half the previous damage curve.
-Set `RAPTURE_FALL_DAMAGE=false` in the environment or `.local/runtime.env`, then
-restart the world server to opt out. See [the complete fall rules](Fall-Damage).
 
 ## Modernized runtime and administration
 

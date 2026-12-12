@@ -176,7 +176,7 @@ arrow and `MiniMap/<MapNum>.png` previews. CFG coordinates refer to its original
 Outdoor FLD geometry uses the original finest four-triangle fan per eight-unit
 square, preserving corner/centre samples and reconstructing unused intermediate
 heights. Mesh, height queries and shadow receivers share this surface. See
-[terrain reverse engineering](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/terrain.md) for original addresses and validation.
+terrain reverse engineering for original addresses and validation.
 
 
 ### Map effect libraries

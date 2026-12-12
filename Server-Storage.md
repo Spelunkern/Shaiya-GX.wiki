@@ -130,7 +130,7 @@ character state, buffs, skill delays and quest counters in one transaction.
 World handoff tickets store a token digest and expire from the runtime.
 The local `gx_console account upgrade-legacy` command hashes legacy password
 rows in place and reports conversion and reset counts. See the
-[SQLite production guide](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/docs/sqlite.md) for disk-backed load
+SQLite production guide for disk-backed load
 validation, administration and backups.
 
 ## Transaction contracts
@@ -232,4 +232,5 @@ four processes and 800 committed transfers, forced termination before/after comm
 WAL recovery and backup/restore integrity. Real-wire tests inspect persisted state
 at acknowledgement and after reconnect.
 
-Tests establish these invariants for their fixtures, not an unlimited throughput claim or full crash persistence of all live entities.
+Tests establish these invariants for their fixtures, not an unlimited
+throughput claim or full crash persistence of all live entities.

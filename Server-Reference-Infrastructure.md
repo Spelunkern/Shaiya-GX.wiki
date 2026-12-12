@@ -253,7 +253,6 @@ back to .local/runtime.env for local overrides. SQLite needs no credentials.
 | [`CombatDEXThresholds`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/config/config.go#L150)<br>`func CombatDEXThresholds() (uint32, uint32, error)` | CombatDEXThresholds reads the two points where DEX gains change rate. |
 | [`resolvePaths`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/config/config.go#L165)<br>`func resolvePaths(root string)` | Launchers and direct binaries resolve storage/data against their checkout. |
 | [`sqliteURIPath`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/config/config.go#L177)<br>`func sqliteURIPath(path string) string` | A Windows drive is part of the URI path, never its authority. Without the leading slash net/url emits file://C:/..., which SQLite rejects. |
-| [`FallDamageEnabled`](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/config/config.go#L185)<br>`func FallDamageEnabled() bool` | FallDamageEnabled defaults to the GX landing rule; an explicit false opts out. |
 
 ### gameini.go
 

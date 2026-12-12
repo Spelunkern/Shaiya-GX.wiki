@@ -31,7 +31,7 @@ received takes effect before the next swing.
 
 Successful skill releases and consumable skill actions also reserve basic
 attack recovery using the table. Player skill recovery and per-skill reuse
-follow the separate [skill timing and effects](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/skill-targeting-and-effects.md)
+follow the separate skill timing and effects
 rules. Stun, sleep, mounting and active cast preparation prohibit normal
 attacks. Beginning preparation stops autoattack and publishes attack speed as
 blocked until preparation ends or is cancelled.
@@ -41,7 +41,7 @@ a 200 ms loop that plays for two seconds, so neither length is the action time.
 After the 800 ms any skill follows under the ordinary rules; there is no combo
 exception.
 Stinger movement is server-authored and replicated by 0x7F11; ordinary movement
-cannot override it. See [skill timing and effects](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/skill-targeting-and-effects.md).
+cannot override it. See skill timing and effects.
 
 ## Native item and skill fields
 
@@ -84,7 +84,18 @@ remain available for carried items, shops and the Item Mall.
 
 ## Native evidence
 
-Reference `ps_game.exe` SHA-256: `0fb7c9f13b5bcf186118f8bfe73ab214226b93e8aa502b8e6fded4a8312bc547`. `InitEquipment` clears attack speed at `0x4545e2`; weapon `ItemEquipmentAdd` adds `stItemInfo +0x44` directly at `0x454fac`. Accessories add the same field at `0x454d0a`; gem addition is at `0x456122`. `GetAttackSpeed`/`GetAttackSpeedNow` (`0x48a460`/`0x48a4b0`) clamp to 0–9, and `g_ConstUserAttackSpeed` at `0x5424e0` contains the ten millisecond intervals above. In `CUser::UpdateAttack`, `0x48ca63` checks the current tick against the stored deadline at `CUser +0x1450`. Both basic attack paths reach `0x48cd88`, where the server looks up the interval, adds the tick and stores the next deadline. Isolated execution verifies 108 weapon/accessory/Flash/Sonic accumulation combinations.
+Reference `ps_game.exe` SHA-256:
+`0fb7c9f13b5bcf186118f8bfe73ab214226b93e8aa502b8e6fded4a8312bc547`.
+`InitEquipment` clears attack speed at `0x4545e2`; weapon `ItemEquipmentAdd`
+adds `stItemInfo +0x44` directly at `0x454fac`. Accessories add the same field
+at `0x454d0a`; gem addition is at `0x456122`.
+`GetAttackSpeed`/`GetAttackSpeedNow` (`0x48a460`/`0x48a4b0`) clamp to 0–9, and
+`g_ConstUserAttackSpeed` at `0x5424e0` contains the ten millisecond intervals
+above. In `CUser::UpdateAttack`, `0x48ca63` checks the current tick against
+the stored deadline at `CUser +0x1450`. Both basic attack paths reach
+`0x48cd88`, where the server looks up the interval, adds the tick and stores
+the next deadline. Isolated execution verifies 108
+weapon/accessory/Flash/Sonic accumulation combinations.
 
 Reference `Game.exe` SHA-256:
 `8e5ef14a2a3bfef15bae61b03d185e551b6c3fd44d09a2861d57428400bb3263`.
@@ -142,7 +153,7 @@ refreshes and malformed/rejected updates leave the cast intact. Idle packets
 cannot translate the caster horizontally during preparation. A real interruption restores the published attack speed,
 so the client does not remain stuck with the casting speed sentinel 255.
 
-See [prepared spells and area effects](https://github.com/Spelunkern/Shaiya-GX/blob/main/docs/prepared-spells-and-area-effects.md)
+See prepared spells and area effects
 for native evidence and visual routing.
 
 An accepted hit is committed at release; subsequently leaving range does not
