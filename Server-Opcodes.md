@@ -319,8 +319,8 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x7F1F` | [GXAuction](Protocol-Extensions#opcode-7f1f) | yes | yes | yes |
 | `0x7F20` | [GXLootNotice](Protocol-Extensions#opcode-7f20) | — | yes | yes |
 | `0x7F21` | [GXFormAppearance](Protocol-Extensions#opcode-7f21) | — | yes | yes |
-| `0x7F22` | [GXEvolutionBar](Protocol-Extensions#opcode-7f22) | — | yes | yes |
-| `0x7F23` | [GXEvolutionCast](Protocol-Extensions#opcode-7f23) | yes | — | yes |
+| `0x7F22` | [GXEvolutionBar](Protocol-Extensions#opcode-7f22) | — | — | yes |
+| `0x7F23` | [GXEvolutionCast](Protocol-Extensions#opcode-7f23) | — | — | — |
 | `0x7F24` | [GXFirecracker](Protocol-Extensions#opcode-7f24) | — | yes | yes |
 | `0x7F25` | [GXPlayerFeedback](Protocol-Extensions#opcode-7f25) | — | yes | yes |
 | `0x7F28` | [GXPartyAssist](Protocol-Extensions#opcode-7f28) | yes | yes | yes |

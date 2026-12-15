@@ -58,7 +58,7 @@ Accepts client movement input and broadcasts character movement state to observe
 
 Declarations: [packet.CharacterMove](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L100), [proto.CharacterMove](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L83).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L218)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L216)
 
 **S→C serializers:** [buildCharacterMove (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L524)
 
@@ -279,7 +279,7 @@ func (s *Session) handleCharacterMove(p []byte) {
 	moved := ch.PosX != oldX || ch.PosZ != oldZ
 	if proto.CastInterruptingMotion(motion) || moved {
 		s.cancelTravelCast()
-		if s.cast != nil {
+		if s.cast != nil && !(s.cast.hitGrace && s.compelled()) {
 			s.log.Printf("GX Server World cast interrupted by locomotion skill_number=%d motion=0x%02X from=(%.3f,%.3f) to=(%.3f,%.3f)", s.cast.number, motion, oldX, oldZ, ch.PosX, ch.PosZ)
 			s.cast = nil
 			s.syncPlayerSpeed(false)
@@ -330,9 +330,9 @@ func (s *Session) handleCharacterMove(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:218</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:216</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L218)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L216)
 
 ```go
 case packet.CharacterMove:
@@ -523,9 +523,9 @@ Requests auto-attacking a player and broadcasts the authoritative player attack 
 
 Declarations: [packet.CharacterUserAutoAttack](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L102), [proto.CharacterUserAutoAttack](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L85).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L25), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L263)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L25), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L261)
 
-**S→C serializers:** [buildCharacterUserAttack (server/internal/world/pvp.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L319)
+**S→C serializers:** [buildCharacterUserAttack (server/internal/world/pvp.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L324)
 
 **Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1094), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L170), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L197)
 
@@ -535,7 +535,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildCharacterUserAttack — server/internal/world/pvp.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L319)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L324)
 
 **Field operations in source order** — `w.U8(result)` → `w.U32(attackerID)` → `w.U32(targetID)` → `w.U16(damage)` → `w.U16(0)` → `w.U16(0)`.
 
@@ -611,9 +611,9 @@ case packet.CharacterMobAutoAttack, packet.CharacterUserAutoAttack, packet.Skill
 
 </details>
 
-<details><summary>dispatch — server/internal/world/dispatch.go:263</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:261</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L263)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L261)
 
 ```go
 case packet.CharacterUserAutoAttack:
@@ -729,7 +729,7 @@ Requests auto-attacking a mob and broadcasts the authoritative attack outcome.
 
 Declarations: [packet.CharacterMobAutoAttack](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L103), [proto.CharacterMobAutoAttack](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L86).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L25), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L256)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L25), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L254)
 
 **S→C serializers:** [buildCharacterMobAttack (server/internal/world/entities.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/entities.go#L1539)
 
@@ -817,9 +817,9 @@ case packet.CharacterMobAutoAttack, packet.CharacterUserAutoAttack, packet.Skill
 
 </details>
 
-<details><summary>dispatch — server/internal/world/dispatch.go:256</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:254</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L256)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L254)
 
 ```go
 case packet.CharacterMobAutoAttack:
@@ -1165,7 +1165,7 @@ Requests or broadcasts character motion state for animation.
 
 Declarations: [packet.CharacterMotion](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L105), [proto.CharacterMotion](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L88).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L25), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L220)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L25), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L218)
 
 **S→C serializers:** [buildCharacterMotion (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L536)
 
@@ -1269,7 +1269,7 @@ func GestureAction(motion uint8) (int, bool) {
 
 <details><summary>handleMotion — server/internal/world/session.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L1085)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L1098)
 
 ```go
 func (s *Session) handleMotion(p []byte) {
@@ -1336,9 +1336,9 @@ case packet.CharacterMobAutoAttack, packet.CharacterUserAutoAttack, packet.Skill
 
 </details>
 
-<details><summary>dispatch — server/internal/world/dispatch.go:220</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:218</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L220)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L218)
 
 ```go
 case packet.CharacterMotion:
@@ -1530,7 +1530,7 @@ Declarations: [packet.LevelUpSelf](https://github.com/Spelunkern/Shaiya-GX/blob/
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L651)
+**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L658)
 
 **Client receive paths:** [questMapStateChanged (internal/game/quest_map.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/quest_map.go#L13), [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L985), [confirmedPlayerFeedback (internal/app/player_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/player_feedback.go#L43), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L159), [applyWorldPacket (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L135)
 
@@ -1540,7 +1540,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildLevelUp — server/internal/world/combat.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L651)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L658)
 
 **Field operations in source order** — `w.U32(ch.ID)` → `w.U16(ch.Level)` → `w.U16(ch.StatPoint)` → `w.U16(ch.SkillPoint)` → `w.U32(prev)` → `w.U32(next)`.
 
@@ -1694,11 +1694,11 @@ Requests use of an item in inventory and reports the result.
 
 Declarations: [packet.UseItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L122), [proto.UseItem](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L105).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L25), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L88)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L25), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L86)
 
 **S→C serializers:** [buildUseItemResult (server/internal/world/inventory.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/inventory.go#L114)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L754), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L118), [confirmedItems (internal/app/item_cooldowns.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/item_cooldowns.go#L65), [dispatchShortcut (internal/app/revolver.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L476), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L179), [applyInventoryFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L345)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L754), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L118), [confirmedItems (internal/app/item_cooldowns.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/item_cooldowns.go#L65), [dispatchShortcut (internal/app/revolver.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L482), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L179), [applyInventoryFeedback (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L351)
 
 ### Wire layouts and validation
 
@@ -2009,9 +2009,9 @@ case packet.CharacterMobAutoAttack, packet.CharacterUserAutoAttack, packet.Skill
 
 </details>
 
-<details><summary>dispatch — server/internal/world/dispatch.go:88</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:86</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L88)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L86)
 
 ```go
 case packet.UseItem:
@@ -2100,9 +2100,9 @@ if op == proto.UseItem {
 
 </details>
 
-<details><summary>dispatchShortcut — internal/app/revolver.go:476</summary>
+<details><summary>dispatchShortcut — internal/app/revolver.go:482</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L476)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/revolver.go#L482)
 
 ```go
 if proto.Op(p) == proto.UseItem || proto.Op(p) == proto.ItemBagToBag {
@@ -2134,9 +2134,9 @@ case proto.UseItem:
 
 </details>
 
-<details><summary>applyInventoryFeedback — internal/app/world_packets.go:345</summary>
+<details><summary>applyInventoryFeedback — internal/app/world_packets.go:351</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L345)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L351)
 
 ```go
 if op == proto.UseItem && proto.NewReader(p).U32() == a.state.SelfID {
@@ -2443,7 +2443,7 @@ Declarations: [packet.BuffRemove](https://github.com/Spelunkern/Shaiya-GX/blob/m
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [removeEffectsInternal (server/internal/world/playereffects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L250), [clearBuffsOnDeath (server/internal/world/skillattack.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L325)
+**S→C serializers:** [removeEffectsInternal (server/internal/world/playereffects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/playereffects.go#L250), [clearBuffsOnDeath (server/internal/world/skillattack.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L330)
 
 **Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L692)
 
@@ -2507,7 +2507,7 @@ func (s *Session) removeEffectsInternal(match func(*ActiveBuff) bool, why string
 
 <details><summary>clearBuffsOnDeath — server/internal/world/skillattack.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L325)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L330)
 
 **Field operations in source order** — `w.U32(id)`.
 
@@ -2919,7 +2919,7 @@ Declarations: [packet.SkillCastStarted](https://github.com/Spelunkern/Shaiya-GX/
 
 **S→C serializers:** [applyRequest (server/internal/world/bots.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/bots.go#L281), [beginSkill (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L207)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L805), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L156), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L66), [confirmedSkills (internal/app/skill_cooldowns.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_cooldowns.go#L14), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L62), [applyWorldPresentation (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L323)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L805), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L156), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L66), [confirmedSkills (internal/app/skill_cooldowns.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_cooldowns.go#L14), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L66), [applyWorldPresentation (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L329)
 
 ### Wire layouts and validation
 
@@ -2995,7 +2995,7 @@ func (a *worldBotArena) applyRequest(i int, payload []byte, target int, now time
 **Field operations in source order** — `w.U32(ch.ID)` → `w.U32(castTarget)` → `w.U16(k.SkillID)` → `w.U8(k.Level)`.
 
 ```go
-func (s *Session) beginSkill(op packet.Opcode, k db.CharacterSkill, def *db.SkillDef, target, evolution uint32, p []byte) {
+func (s *Session) beginSkill(op packet.Opcode, k db.CharacterSkill, def *db.SkillDef, target uint32, p []byte) {
 	if !s.attackMovementAllowed() {
 		s.sendSkillMessage(k.SkillID, proto.MsgCannotUseSkill)
 		return
@@ -3018,7 +3018,7 @@ func (s *Session) beginSkill(op packet.Opcode, k db.CharacterSkill, def *db.Skil
 		return
 	}
 	if !s.skillActionReady(def, time.Now()) {
-		if evolution == 0 && s.holdSkillUse(def, op, p, time.Now()) {
+		if s.holdSkillUse(def, op, p, time.Now()) {
 			return
 		}
 		s.sendSkillMessage(k.SkillID, 215)
@@ -3044,7 +3044,7 @@ func (s *Session) beginSkill(op packet.Opcode, k db.CharacterSkill, def *db.Skil
 		s.rejectSafeZoneSkill(k, false)
 		return
 	}
-	if !s.definitionReady(def) {
+	if !s.skillReady(def.SkillID) {
 		s.sendSkillMessage(k.SkillID, 215)
 		return
 	}
@@ -3147,7 +3147,7 @@ func (s *Session) beginSkill(op packet.Opcode, k db.CharacterSkill, def *db.Skil
 	}
 	now := time.Now()
 	s.lastActionAt = now
-	s.cast = &pendingCast{targetMobID: target, number: number, op: op, readyAt: now.Add(castTime), targetPos: pos, corpse: corpse, evolution: evolution}
+	s.cast = &pendingCast{targetMobID: target, number: number, op: op, readyAt: now.Add(castTime), targetPos: pos, corpse: corpse}
 	s.syncPlayerSpeed(false)
 	s.log.Printf("GX Server World skill cast started skill_id=%d level=%d cast_time=%s", k.SkillID, k.Level, castTime)
 }
@@ -3807,9 +3807,9 @@ case proto.SkillCastStarted:
 
 </details>
 
-<details><summary>confirmedEffects — internal/app/skill_effects.go:62</summary>
+<details><summary>confirmedEffects — internal/app/skill_effects.go:66</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L62)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L66)
 
 ```go
 case proto.SkillCastStarted:
@@ -3840,9 +3840,9 @@ case proto.SkillCastStarted:
 
 </details>
 
-<details><summary>applyWorldPresentation — internal/app/world_packets.go:323</summary>
+<details><summary>applyWorldPresentation — internal/app/world_packets.go:329</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L323)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L329)
 
 ```go
 if op == proto.SkillCastStarted && a.state.Self.Mounted && a.state.LastCast.Source == a.state.SelfID {
@@ -3860,11 +3860,11 @@ Requests or broadcasts use of a skill that takes no explicit target.
 
 Declarations: [packet.SkillUseNoTarget](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L150), [proto.SkillUseNoTarget](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L134).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L25), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L273)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L25), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L271)
 
 **S→C serializers:** [buildSkillUseResult (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L127)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L953), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L159), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L87), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L55), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L220), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L247)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L953), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L159), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L87), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L59), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L220), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L247)
 
 ### Wire layouts and validation
 
@@ -3996,7 +3996,7 @@ func (s *Session) handleUseSkill(op packet.Opcode, p []byte) {
 	target, _ := packet.U32(p[3:])
 	s.pendingSkill = nil
 	s.cancelVehicleCast()
-	if s.ridingVehicle() || s.cast != nil || s.cannotAct() || s.evolutionGrant != 0 {
+	if s.ridingVehicle() || s.cast != nil || s.cannotAct() || s.activeForm().kind == proto.FormEvolution {
 		s.log.Printf("GX Server World rejected skill use (mounted, casting, stunned or asleep) character_id=%d", ch.ID)
 		if k, _, ok := s.knownSkill(number); ok {
 			s.sendSkillMessage(k.SkillID, proto.MsgCannotUseSkill)
@@ -4008,7 +4008,7 @@ func (s *Session) handleUseSkill(op packet.Opcode, p []byte) {
 		s.log.Printf("GX Server World rejected skill use: no skill in slot number=%d", number)
 		return
 	}
-	s.beginSkill(op, k, def, target, 0, p)
+	s.beginSkill(op, k, def, target, p)
 }
 ```
 
@@ -4029,9 +4029,9 @@ case packet.CharacterMobAutoAttack, packet.CharacterUserAutoAttack, packet.Skill
 
 </details>
 
-<details><summary>dispatch — server/internal/world/dispatch.go:273</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:271</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L273)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L271)
 
 ```go
 case packet.SkillUse, packet.SkillUseNoTarget:
@@ -4131,9 +4131,9 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 
 </details>
 
-<details><summary>confirmedEffects — internal/app/skill_effects.go:55</summary>
+<details><summary>confirmedEffects — internal/app/skill_effects.go:59</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L55)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L59)
 
 ```go
 case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMobDrain:
@@ -4298,9 +4298,9 @@ Declarations: [proto.SkillUserDrain](https://github.com/Spelunkern/Shaiya-GX/blo
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildDrainPacket (server/internal/world/skillattack.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L301)
+**S→C serializers:** [buildDrainPacket (server/internal/world/skillattack.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L306)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L953), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L159), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L87), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L55), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L220), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L247)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L953), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L159), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L87), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L59), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L220), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L247)
 
 ### Wire layouts and validation
 
@@ -4308,7 +4308,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildDrainPacket — server/internal/world/skillattack.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L301)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L306)
 
 **Field operations in source order** — `w.U8(result)` → `w.U32(sender)` → `w.U32(target)` → `w.U16(skillID)` → `w.U8(level)` → `w.U16(v)` → `w.U16(v)`.
 
@@ -4485,9 +4485,9 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 
 </details>
 
-<details><summary>confirmedEffects — internal/app/skill_effects.go:55</summary>
+<details><summary>confirmedEffects — internal/app/skill_effects.go:59</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L55)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L59)
 
 ```go
 case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMobDrain:
@@ -4654,7 +4654,7 @@ Declarations: [packet.SkillPartyMember](https://github.com/Spelunkern/Shaiya-GX/
 
 **S→C serializers:** [buildSkillUseResult (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L127)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L953), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L60), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L220)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L953), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L64), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L220)
 
 ### Wire layouts and validation
 
@@ -4760,9 +4760,9 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 
 </details>
 
-<details><summary>confirmedEffects — internal/app/skill_effects.go:60</summary>
+<details><summary>confirmedEffects — internal/app/skill_effects.go:64</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L60)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L64)
 
 ```go
 case proto.SkillPartyMember, proto.SkillMobOther:
@@ -4910,7 +4910,7 @@ Declarations: [proto.SkillUserExtraDamage](https://github.com/Spelunkern/Shaiya-
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildUserSkillExtra (server/internal/world/pvpskill.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L329)
+**S→C serializers:** [buildUserSkillExtra (server/internal/world/pvpskill.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L340)
 
 **Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L959), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L65), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L299)
 
@@ -4920,7 +4920,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildUserSkillExtra — server/internal/world/pvpskill.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L329)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvpskill.go#L340)
 
 **Field operations in source order** — `w.U32(caster)` → `w.U32(target)` → `w.U16(skillID)` → `w.U8(level)` → `w.U16(uint16(v))`.
 
@@ -5025,7 +5025,7 @@ Declarations: [proto.SkillUserReflectedDamage](https://github.com/Spelunkern/Sha
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [applyUserHit (server/internal/world/pvp.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L189)
+**S→C serializers:** [applyUserHit (server/internal/world/pvp.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L190)
 
 **Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L965), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L68)
 
@@ -5035,7 +5035,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>applyUserHit — server/internal/world/pvp.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L189)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/pvp.go#L190)
 
 **Field operations in source order** — `w.U32(h.AttackerID)` → `w.U32(ch.ID)` → `w.U16(uint16(min(v, 65535)))`.
 
@@ -5091,11 +5091,15 @@ func (s *Session) applyUserHit(h pendingUserHit) bool {
 	}
 	duelHitBy(s.player, h.AttackerID) // PvPChkLeaveByAttack
 	mirrored := s.reflects(h.Kind, nil)
+	if !mirrored {
+		s.interruptCastOnHit(time.Now())
+	}
 	value, crit := userDamage(&h.Stats, &stats, h.Kind)
 	damage := uint32(max(value, 0))
 	if stats.Absorption > 0 {
 		damage = max(satSub(damage, stats.Absorption), 1)
 	}
+	damage = closeRangedDamage(damage, h.Kind == attackRanged && DistanceXZ(h.X, h.Z, ch.PosX, ch.PosZ) <= closeRangeDistance)
 	code := uint8(attackSuccessNormal)
 	if crit {
 		code = attackResultCritical
@@ -5192,11 +5196,11 @@ Requests a targeted skill and broadcasts the outcome with target and combat data
 
 Declarations: [packet.SkillUse](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L199), [proto.SkillUse](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L185).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L25), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L273)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L25), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L271)
 
 **S→C serializers:** [buildSkillUseResult (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L127)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L953), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L159), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L87), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L55), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L220), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L247)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L953), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L159), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L87), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L59), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L220), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L247)
 
 ### Wire layouts and validation
 
@@ -5886,7 +5890,7 @@ func (s *Session) handleUseSkill(op packet.Opcode, p []byte) {
 	target, _ := packet.U32(p[3:])
 	s.pendingSkill = nil
 	s.cancelVehicleCast()
-	if s.ridingVehicle() || s.cast != nil || s.cannotAct() || s.evolutionGrant != 0 {
+	if s.ridingVehicle() || s.cast != nil || s.cannotAct() || s.activeForm().kind == proto.FormEvolution {
 		s.log.Printf("GX Server World rejected skill use (mounted, casting, stunned or asleep) character_id=%d", ch.ID)
 		if k, _, ok := s.knownSkill(number); ok {
 			s.sendSkillMessage(k.SkillID, proto.MsgCannotUseSkill)
@@ -5898,7 +5902,7 @@ func (s *Session) handleUseSkill(op packet.Opcode, p []byte) {
 		s.log.Printf("GX Server World rejected skill use: no skill in slot number=%d", number)
 		return
 	}
-	s.beginSkill(op, k, def, target, 0, p)
+	s.beginSkill(op, k, def, target, p)
 }
 ```
 
@@ -5919,9 +5923,9 @@ case packet.CharacterMobAutoAttack, packet.CharacterUserAutoAttack, packet.Skill
 
 </details>
 
-<details><summary>dispatch — server/internal/world/dispatch.go:273</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:271</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L273)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L271)
 
 ```go
 case packet.SkillUse, packet.SkillUseNoTarget:
@@ -6021,9 +6025,9 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 
 </details>
 
-<details><summary>confirmedEffects — internal/app/skill_effects.go:55</summary>
+<details><summary>confirmedEffects — internal/app/skill_effects.go:59</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L55)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L59)
 
 ```go
 case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMobDrain:
@@ -6188,9 +6192,9 @@ Declarations: [proto.SkillMobDrain](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildDrainPacket (server/internal/world/skillattack.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L301)
+**S→C serializers:** [buildDrainPacket (server/internal/world/skillattack.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L306)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L953), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L159), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L87), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L55), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L220), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L247)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L953), [confirmedSound (internal/app/audio.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/audio.go#L159), [confirmedAnimation (internal/app/combat_animation.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/combat_animation.go#L87), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L59), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L220), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L247)
 
 ### Wire layouts and validation
 
@@ -6198,7 +6202,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildDrainPacket — server/internal/world/skillattack.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L301)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillattack.go#L306)
 
 **Field operations in source order** — `w.U8(result)` → `w.U32(sender)` → `w.U32(target)` → `w.U16(skillID)` → `w.U8(level)` → `w.U16(v)` → `w.U16(v)`.
 
@@ -6375,9 +6379,9 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 
 </details>
 
-<details><summary>confirmedEffects — internal/app/skill_effects.go:55</summary>
+<details><summary>confirmedEffects — internal/app/skill_effects.go:59</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L55)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L59)
 
 ```go
 case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMobDrain:
@@ -6544,7 +6548,7 @@ Declarations: [proto.SkillMobOther](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **S→C serializers:** [buildSkillUseResult (server/internal/world/skillcast.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillcast.go#L127)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L953), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L60), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L220)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L953), [confirmedEffects (internal/app/skill_effects.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L64), [confirmedSkillFeedback (internal/app/skill_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_feedback.go#L31), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L220)
 
 ### Wire layouts and validation
 
@@ -6650,9 +6654,9 @@ case proto.SkillUse, proto.SkillUseNoTarget, proto.SkillUserDrain, proto.SkillMo
 
 </details>
 
-<details><summary>confirmedEffects — internal/app/skill_effects.go:60</summary>
+<details><summary>confirmedEffects — internal/app/skill_effects.go:64</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L60)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/skill_effects.go#L64)
 
 ```go
 case proto.SkillPartyMember, proto.SkillMobOther:
@@ -6841,12 +6845,16 @@ func (s *Session) skillHit(target uint32, def *db.SkillDef, k db.CharacterSkill,
 		s.addHitAggro(ch.MapID, target, 0)
 	}
 	s.lastCombatAt = time.Now()
+	closeRanged := def.Kind == attackRanged && DistanceXZ(ch.PosX, ch.PosZ, mob.PosX, mob.PosZ) <= closeRangeDistance
 	var r MobDamageResult
 	var damage [3]int32
 	var crit bool
 	miss := mob.returningHome || !playerSkillHits(&stats, &mc, md, def)
 	if !miss {
 		damage, crit = playerSkillDamage(&stats, &mc, def, damagePools{mob.CurrentHP}, damagePools{mob.MaxHP})
+		for i, amount := range damage {
+			damage[i] = int32(closeRangedDamage(uint32(max(amount, 0)), closeRanged))
+		}
 		r, ok = DamageMobFrom(ch.MapID, target, uint32(max(damage[0], 0)), ch.ID)
 		miss = r.Mob.returningHome
 	}
@@ -6897,6 +6905,7 @@ func (s *Session) skillHit(target uint32, def *db.SkillDef, k db.CharacterSkill,
 	alive := s.resolveMobDamage(&r)
 	if alive && !drain && def.AddDamageHP != 0 {
 		add := extraSkillDamage(def, 100-mobLevelPenalty(stats.Level, mc.Level))
+		add[0] = closeRangedDamage(add[0], closeRanged)
 		if x, ok := DamageMobFrom(ch.MapID, target, add[0], ch.ID); ok {
 			w := packet.New(packet.SkillExtraDamage)
 			w.U32(ch.ID)
@@ -7344,7 +7353,7 @@ Declarations: [packet.LevelUpOther](https://github.com/Spelunkern/Shaiya-GX/blob
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
-**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L651)
+**S→C serializers:** [buildLevelUp (server/internal/world/combat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L658)
 
 **Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L985), [confirmedPlayerFeedback (internal/app/player_feedback.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/player_feedback.go#L43), [confirmedSystemChat (internal/app/system_chat.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/system_chat.go#L159)
 
@@ -7354,7 +7363,7 @@ These are the exact source serializers/decoders. Parameter names and assignments
 
 <details><summary>buildLevelUp — server/internal/world/combat.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L651)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/combat.go#L658)
 
 **Field operations in source order** — `w.U32(ch.ID)` → `w.U16(ch.Level)` → `w.U16(ch.StatPoint)` → `w.U16(ch.SkillPoint)` → `w.U32(prev)` → `w.U32(next)`.
 
@@ -8403,7 +8412,7 @@ Requests the applicable resurrection action from the world.
 
 Declarations: [packet.ResurrectRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L152), [proto.ResurrectRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L141).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L242)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L240)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -8459,9 +8468,9 @@ func (s *Session) handleResurrect(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:242</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:240</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L242)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L240)
 
 ```go
 case packet.ResurrectRequest:
@@ -8478,7 +8487,7 @@ Carries the legacy repair request and response. GX ignores repair requests becau
 
 Declarations: [packet.ItemRepair](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L153), [proto.ItemRepair](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L142).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L244)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L242)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -8519,9 +8528,9 @@ type ItemRepairResult struct {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:244</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:242</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L244)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L242)
 
 ```go
 case packet.ItemRepair:
@@ -8563,7 +8572,7 @@ An opcode-only return-to-town request schedules a living character's bind-point 
 
 Declarations: [packet.ReturnToTown](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L154), [proto.ReturnToTown](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L143).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L25), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L246)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L25), [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L244)
 
 **S→C serializers:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -8612,9 +8621,9 @@ case packet.CharacterMobAutoAttack, packet.CharacterUserAutoAttack, packet.Skill
 
 </details>
 
-<details><summary>dispatch — server/internal/world/dispatch.go:246</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:244</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L246)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L244)
 
 ```go
 case packet.ReturnToTown:
@@ -8635,7 +8644,7 @@ Declarations: [packet.SkillDetectInfo](https://github.com/Spelunkern/Shaiya-GX/b
 
 **S→C serializers:** [buildDetectInfo (server/internal/world/skillonce.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skillonce.go#L110)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L947), [applyWorldPresentation (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L331)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L947), [applyWorldPresentation (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L337)
 
 ### Wire layouts and validation
 
@@ -8700,9 +8709,9 @@ case proto.SkillDetectInfo:
 
 </details>
 
-<details><summary>applyWorldPresentation — internal/app/world_packets.go:331</summary>
+<details><summary>applyWorldPresentation — internal/app/world_packets.go:337</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L331)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L337)
 
 ```go
 if op == proto.SkillDetectInfo {

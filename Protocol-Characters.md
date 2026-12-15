@@ -197,7 +197,7 @@ Creates a character in an account slot and returns the creation result.
 
 Declarations: [packet.CreateCharacter](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L22), [proto.CreateCharacter](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L10).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L56)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L54)
 
 **S→C serializers:** [buildCreateCharacterResult (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L41)
 
@@ -267,7 +267,7 @@ func DecodeU8(p []byte) (uint8, error) { r := NewReader(p); v := r.U8(); return 
 
 <details><summary>handleCreateCharacter — server/internal/world/session.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L736)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L750)
 
 ```go
 func (s *Session) handleCreateCharacter(p []byte) {
@@ -284,9 +284,9 @@ func (s *Session) handleCreateCharacter(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:56</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:54</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L56)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L54)
 
 ```go
 case packet.CreateCharacter:
@@ -342,7 +342,7 @@ Declarations: [packet.DeleteCharacter](https://github.com/Spelunkern/Shaiya-GX/b
 
 Source notes: Request charId:u32; response result:u8 (0=ok), charId:u32. Soft delete, restorable for 2 hours.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L58)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L56)
 
 **S→C serializers:** [buildCharResult (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L47)
 
@@ -420,9 +420,9 @@ func DeleteCharacterPacket(id uint32) []byte { return idPacket(DeleteCharacter, 
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:58</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:56</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L58)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L56)
 
 ```go
 case packet.DeleteCharacter:
@@ -495,7 +495,7 @@ Selects an account character, then starts the world-entry sequence on success.
 
 Declarations: [packet.SelectCharacter](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L26), [proto.SelectCharacter](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L12).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L74)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L72)
 
 **S→C serializers:** [buildCharResult (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L47)
 
@@ -563,9 +563,9 @@ type IDResult struct {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:74</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:72</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L74)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L72)
 
 ```go
 case packet.SelectCharacter:
@@ -947,11 +947,11 @@ Leaves the current character session and returns the client to character selecti
 
 Declarations: [packet.Logout](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L33), [proto.Logout](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L17).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L303)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L301)
 
 **S→C serializers:** [buildLeaveWorldAck (server/internal/world/character.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/character.go#L543)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1329), [confirmedBlessing (internal/app/blessing.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/blessing.go#L10), [applyWorldPacket (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L178)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1329), [confirmedBlessing (internal/app/blessing.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/blessing.go#L10), [applyWorldPacket (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L184)
 
 ### Wire layouts and validation
 
@@ -985,9 +985,9 @@ func LogoutPacket() []byte    { return NewWriter(Logout).Bytes() }
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:303</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:301</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L303)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L301)
 
 ```go
 case packet.Logout:
@@ -1035,9 +1035,9 @@ if op == proto.Logout {
 
 </details>
 
-<details><summary>applyWorldPacket — internal/app/world_packets.go:178</summary>
+<details><summary>applyWorldPacket — internal/app/world_packets.go:184</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L178)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L184)
 
 ```go
 if ev.Op == proto.Logout && a.state.Phase == game.PhaseCharSelect {
@@ -1188,11 +1188,11 @@ Sends the account faction during character selection. The request body contains 
 
 Declarations: [packet.AccountFaction](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L35), [proto.AccountFaction](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L19).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L43)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41)
 
 **S→C serializers:** [buildAccountFaction (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L24)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1132), [applyWorldPacket (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L196)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L1132), [applyWorldPacket (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L202)
 
 ### Wire layouts and validation
 
@@ -1254,9 +1254,9 @@ type Faction struct{ Faction uint8 }
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:43</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:41</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L43)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L41)
 
 ```go
 case packet.AccountFaction:
@@ -1297,9 +1297,9 @@ case proto.AccountFaction:
 
 </details>
 
-<details><summary>applyWorldPacket — internal/app/world_packets.go:196</summary>
+<details><summary>applyWorldPacket — internal/app/world_packets.go:202</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L196)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L202)
 
 ```go
 if ev.Op == proto.AccountFaction && a.factionUI != nil {
@@ -1434,11 +1434,11 @@ Loads the saved skill bar and accepts updates to its bindings.
 
 Declarations: [packet.CharacterSkillBar](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L37), [proto.CharacterSkillBar](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L21).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L234)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L232)
 
 **S→C serializers:** [buildCharacterSkillBar (server/internal/world/skills.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/skills.go#L65)
 
-**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L788), [applyWorldPacket (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L275)
+**Client receive paths:** [Apply (internal/game/state.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/game/state.go#L788), [applyWorldPacket (internal/app/world_packets.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L281)
 
 ### Wire layouts and validation
 
@@ -1565,9 +1565,9 @@ func (s *Session) handleSkillBar(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:234</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:232</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L234)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L232)
 
 ```go
 case packet.CharacterSkillBar:
@@ -1593,9 +1593,9 @@ case proto.CharacterSkillBar:
 
 </details>
 
-<details><summary>applyWorldPacket — internal/app/world_packets.go:275</summary>
+<details><summary>applyWorldPacket — internal/app/world_packets.go:281</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L275)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/app/world_packets.go#L281)
 
 ```go
 if proto.Op(p) == proto.CharacterSkillBar && a.screen == screenWorld {
@@ -1615,7 +1615,7 @@ Declarations: [packet.RenameCharacter](https://github.com/Spelunkern/Shaiya-GX/b
 
 Source notes: Request charId:u32, newName; response result:u8 with 1 = ok, 0 = fail.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L72)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L70)
 
 **S→C serializers:** [buildRenameResult (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L63)
 
@@ -1660,7 +1660,7 @@ func RenameCharacterPacket(id uint32, name string) []byte {
 
 <details><summary>handleRename — server/internal/world/session.go</summary>
 
-[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L791)
+[Source definition](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L805)
 
 **Field operations in source order** — `packet.U32(p[2:])`.
 
@@ -1701,9 +1701,9 @@ func (s *Session) handleRename(p []byte) {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:72</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:70</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L72)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L70)
 
 ```go
 case packet.RenameCharacter:
@@ -1722,7 +1722,7 @@ Declarations: [packet.RestoreCharacter](https://github.com/Spelunkern/Shaiya-GX/
 
 Source notes: Same shape as DeleteCharacter.
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L65)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L63)
 
 **S→C serializers:** [buildCharResult (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L47)
 
@@ -1800,9 +1800,9 @@ func RestoreCharacterPacket(id uint32) []byte { return idPacket(RestoreCharacter
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:65</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:63</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L65)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L63)
 
 ```go
 case packet.RestoreCharacter:

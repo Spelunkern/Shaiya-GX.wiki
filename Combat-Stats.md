@@ -39,10 +39,18 @@ Physical defense includes REC, equipment defense and existing melee defense
 bonuses. All of it also protects against ranged hits. A ranged-only defense
 bonus adds protection against ranged attacks. Magic resistance includes WIS,
 equipment resistance and magic defense bonuses. Every point of the applicable
-defense removes one point before element and critical multipliers. Bows use
-the same damage formula at every valid attack distance.
+defense removes one point before element and critical multipliers.
 
-**Worked example.** The attack roll is 1,200, including the weapon. The skill
+Ranged attacks within 3 world units deal 70% of their final calculated damage
+to monsters and players. The reduction is applied once, including for critical
+hits, after defense, elemental and level adjustments, the damage cap and any
+flat absorption. The result is rounded to the nearest whole point, with halves
+rounded up and nonzero hits dealing at least 1 damage. It applies to direct
+ranged skill damage, including fixed and resource-based damage and additional
+hits. Periodic effects use their own damage rules. No passive removes the
+penalty.
+
+**Worked example.** At a distance above 3 units, the attack roll is 1,200, including the weapon. The skill
 adds 200 and the target has 500 defense. Fire I against Wind I gives ×1.4.
 The hit deals **(1,200 + 200 − 500) × 1.4 = 1,260**. A critical deals
 **1,890**. With 30 absorption, the defender loses **1,230** or **1,860** HP,
@@ -54,6 +62,15 @@ damage multiplier also apply that multiplier before the cap. Fixed and
 resource-based skills use their listed amounts or resource percentages.
 These immediate hits still use the hit check and any applicable PvE level
 adjustment. See [the element table and damage modes](Elements).
+
+## Cast interruption
+
+A landed direct hostile attack or skill interrupts a spell being prepared,
+including an accepted debuff that deals no immediate damage. Misses, blocked
+or reflected hits, invulnerability, periodic damage, field traps and thorns
+do not interrupt a cast. A direct hit within 250 ms of the release deadline
+leaves that spell committed, including if the hit applies an action-blocking
+debuff. Death and voluntary movement retain their usual effects on casting.
 
 ## Critical chance
 
@@ -210,12 +227,9 @@ a template in range at the caster’s level or lower and end on combat or expiry
 The real character ID, equipment and faction continue to govern game rules.
 
 Evolution uses `ChangeLevel` for the monster on each side. The client selects
-the model from its player skill catalog. The server selects the NPC skills from
-the monster's three attack slots, skipping basic attacks and unused slots. The
-recipient retains its stats and basic attack, and uses the temporary NPC skills
-by clicking the bar above quick potions. An empty slot stays empty. The NPC
-skill uses its catalog’s damage, effects, range and reuse. The grant expires
-with the form, and recasting the buff does not reset an active reuse timer.
+the model from its player skill catalog. While the effect lasts, the player
+can use basic attacks and gains the monster's physical attack, physical defense
+and magical defense as bonuses. These bonuses are removed when the effect ends.
 
 ### Doubling poison
 

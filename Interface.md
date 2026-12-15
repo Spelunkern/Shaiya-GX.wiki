@@ -43,6 +43,7 @@ Press **H** to toggle white catalog IDs. Monster IDs appear on nameplates alread
 - Inventory preview: 136×217 opening at `(54,33)`, 34-degree FOV and height-based framing. Bind-pose arm span no longer shrinks the idle actor. This framing is calibrated against the reference composition; the complete native camera matrix has not been recovered.
 - Inventory gold: native comma grouping (`0x4ce790`/`0x4cb420`) and the `0x4cb4a0` colour table. Boundaries are 1,000 (`80FFFF`), 10,000 (`0080FF`), 100,000 (`00FF40`), 1,000,000 (`FFFF00`), 10,000,000 (`FF8000`), 100,000,000 (`FF00FF`) and 1,000,000,000 (`B673FF`); smaller balances are white. GX lightens the top violet tier.
 - Minimap: native frame, button angles −45/−27/40 degrees and a 150×40 information plate at `(9,157)`. Full-map close uses the shared 22px control. The compact view uses the original normalized zoom factor, 1 by default and bounded to 0.5–1.5. The default GX circle shows 136/512 of each calibrated map axis (EP5.4 initialization at `0x4c6b08` and UV scale at `0x4c7860`).
+- Minimap clock: the tab above the plate closes it (up arrow) and reopens it (down arrow), as in Game.exe. It starts open. It needs `interface/main_servertime_button.png`; without it the clock stays fixed.
 - The compact minimap pulses when an opposing-faction character is visible to the client. Maps 40–42 suppress new pulses.
 - NPC nameplates can show a cyan category caption above the yellow name. The nameplate clears the model crown when the authored anchor would sit inside the model, with the authored dead NPC placement preserved.
 - On the bottom bar, atlas slot 5 opens Quest (U). Slot 6 opens the social window (G), which contains Guild, Buddy, Block and Search Party. Both buttons reflect their window's open state. Mouse and keyboard share the same toggle path.
@@ -271,11 +272,49 @@ half/three-quarter/full view and fog ranges; this scaling is an implementation
 adaptation, not a claim that the entire native distance pipeline is recovered.
 The Etc. Option area lists two options per row: Own/Other Shadows, Own Cape
 and Other Capes, Own/Other Helmets, Own/Other Skill FX and Own/Other Enchant,
-then Map Effects, Water Surface, Mob Effects, Dynamic Shadows and Anti Aliasing. Own
+then Map Effects, Water Surface, Mob Effects and Anti Aliasing, followed by six
+unlabeled reserve checkboxes that are saved but have no effect yet. Own
 covers your character; Other covers other players, and effects without an
 owner such as fireworks or NPC quest markers. Checked Cape/Helmet boxes mean visible; the
 stored hide flags remain compatible with existing settings. Changes preview live, Cancel restores them, Reset restores defaults, and OK
 persists them. Opening Options remains nonmodal.
+
+The **GX Effects** button of the options window opens the custom graphics, all
+off by default: Dynamic Shadows, Realistic Water, Ambient Occlusion, Rich
+Terrain, Better Weather, Better Skies, Volumetric Fog and Better Illumination.
+
+Better Skies paints outdoor skies and lights the map for morning, afternoon,
+sunset, dusk or night, following the computer's clock. Game masters can pick one
+with `/day 1` to `/day 5`; `/day 0` follows the clock again. A badge at the lower left of the minimap shows the
+time of day in force. At night, and faintly at dusk, map effects and weapon
+enchantments light their surroundings with their own colour. Skill and monster
+effects do not. Character selection is a map and takes these effects too; the
+login, server and creation screens keep the original look.
+
+**Dungeon Environments** keeps dungeons dim and cool, whatever the hour: map
+effects, weapon enchantments and a soft light over your character light the way.
+
+Volumetric Fog lays a light mist over the distance on outdoor maps, drifting
+slowly; it takes the colour of the map's fog or painted sky.
+
+Better Illumination needs Better Skies: it casts shafts of light from the
+painted sun or moon, cut by trees, buildings and characters.
+
+Better Weather replaces the rain and snow particles with curtains drawn by a
+shader that scenery hides. Rain wets the ground, leaves puddles and ripples and
+brings lightning; snow settles on the ground and roofs and melts afterwards.
+
+Realistic Water (off by default) colours the water by its depth, keeping each
+map's own hue, with moving ripples, a clear shoreline, the sun's glint and, with
+Water Surface on, the reflection.
+
+Ambient Occlusion (off by default) darkens creases and the foot of objects on
+the login, character and world screens, not the interface. Characters and mobs
+receive much less of it than the scenery. It is computed at half resolution.
+
+Rich Terrain (off by default) redraws the ground from its own textures: sharper
+at shallow angles, with large-scale variation that hides tiling, relief near the
+camera and layers that meet along their detail.
 
 Dynamic Shadows (off by default) casts shadows from the sun over outdoor maps:
 map objects, characters and monsters cast them; the ground, objects and actors
@@ -592,7 +631,9 @@ clears stale selections without sending requests. Repair actions and durability
 information are removed.
 
 In Link Lapis, right-click compatible equipment, a hammer or a lapis in the inventory
-to place it in the corresponding slot. Dropping a lapis on any socket stages it
+to place it in the corresponding slot. In Recreation, right-click places the
+equipment or the recreation rune the same way, and in Enchant the equipment
+(worn or carried), the lapisia and its material. Dropping a lapis on any socket stages it
 for the first free socket. An equipment piece cannot link another copy of a
 lapis it already contains.
 
