@@ -67,6 +67,7 @@ These pages follow the current development branch. See the [binary update instru
 - [Item effects](Item-Effects): passive stats, triggered gem skills, recovery,
   healing, cooldown groups, utility items, elements, native field overloading and
   compatible-target tooltips.
+- [Transfer Cube](Transfer-Cube): moving lapis, recreation and enchant.
 - [Chaotic Square](Chaotic-Square): synthesis window, hammers, Fortune Money
   and the recipe file.
 - [Recreation and world loot](Recreation-and-Loot): rune requirements, valid
