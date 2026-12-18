@@ -46,6 +46,7 @@
 - [Item Data](Item-Data)
 - [Recreation and Loot](Recreation-and-Loot)
 - [Quickstart](Quickstart)
+- [Item Sets](Item-Sets)
 - [Mounts](Mounts)
 - [Item Mall](Item-Mall)
 - [Server Operations](Server-Operations)
