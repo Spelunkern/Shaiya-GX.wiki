@@ -24,7 +24,7 @@ Client codecs operate on opcode + body; server packet.Writer emits length + opco
 
 Starts login negotiation and exchanges the handshake fields used to establish login encryption.
 
-Declarations: [packet.LoginHandshake](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L210), [proto.LoginHandshake](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L197).
+Declarations: [packet.LoginHandshake](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L211), [proto.LoginHandshake](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L197).
 
 **C→S receive adapters:** [frame (server/cmd/gx_login/main.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/cmd/gx_login/main.go#L200)
 
@@ -110,7 +110,7 @@ type LoginHello struct {
 
 Authenticates the account via the fixed-width credential route. The request carries a 32-byte username and 16-byte password field. The same response opcode also answers the GX credential envelope.
 
-Declarations: [packet.LoginRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L211), [proto.LoginRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L198).
+Declarations: [packet.LoginRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L212), [proto.LoginRequest](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L198).
 
 **C→S receive adapters:** [frame (server/cmd/gx_login/main.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/cmd/gx_login/main.go#L226)
 
@@ -281,7 +281,7 @@ The source inventory contains a declaration without a mapped payload codec or en
 
 Sends the available world servers after successful login.
 
-Declarations: [packet.ServerList](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L212), [proto.ServerList](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L199).
+Declarations: [packet.ServerList](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L213), [proto.ServerList](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L199).
 
 **C→S receive adapters:** no direct mapping found; inspect source before assuming support or direction.
 
@@ -350,7 +350,7 @@ type Server struct {
 
 Selects a world by server ID and client revision. On success the reply contains the status and IPv4 address. The earlier [0xA102](Protocol-Authentication#opcode-a102) reply already supplied the handoff token.
 
-Declarations: [packet.SelectServer](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L213), [proto.SelectServer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L200).
+Declarations: [packet.SelectServer](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L214), [proto.SelectServer](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L200).
 
 **C→S receive adapters:** [frame (server/cmd/gx_login/main.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/cmd/gx_login/main.go#L282)
 
@@ -452,9 +452,9 @@ case packet.SelectServer:
 
 Presents the login handoff to the world server and negotiates the world session state.
 
-Declarations: [packet.GameHandshake](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L214), [proto.GameHandshake](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L201).
+Declarations: [packet.GameHandshake](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L215), [proto.GameHandshake](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L201).
 
-**C→S receive adapters:** [frame (server/internal/world/session.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L655)
+**C→S receive adapters:** [frame (server/internal/world/session.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/session.go#L657)
 
 **S→C serializers:** [buildWorldHandshake (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L16)
 
@@ -531,9 +531,9 @@ type WorldHandshake struct {
 
 Requests a world keepalive. The world answers with opcode [0xA303](Protocol-Authentication#opcode-a303) and a zero uint16 body.
 
-Declarations: [packet.Ping](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L215), [proto.Ping](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L202).
+Declarations: [packet.Ping](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/packet/packet.go#L216), [proto.Ping](https://github.com/Spelunkern/Shaiya-GX/blob/main/internal/proto/opcodes.go#L202).
 
-**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L299)
+**C→S receive adapters:** [dispatch (server/internal/world/dispatch.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L309)
 
 **S→C serializers:** [buildPing (server/internal/world/protocol.go)](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/protocol.go#L109)
 
@@ -561,9 +561,9 @@ func buildPing() []byte {
 
 ### Dispatch and client processing
 
-<details><summary>dispatch — server/internal/world/dispatch.go:299</summary>
+<details><summary>dispatch — server/internal/world/dispatch.go:309</summary>
 
-[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L299)
+[Source branch](https://github.com/Spelunkern/Shaiya-GX/blob/main/server/internal/world/dispatch.go#L309)
 
 ```go
 case packet.Ping:

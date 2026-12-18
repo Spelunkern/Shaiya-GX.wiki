@@ -125,6 +125,10 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x0806` | [ItemCompose](Protocol-Services#opcode-0806) | yes | yes | yes |
 | `0x0809` | [GemAddPossibility](Protocol-Services#opcode-0809) | — | — | — |
 | `0x080A` | [GemRemovePossibility](Protocol-Services#opcode-080a) | — | — | — |
+| `0x0811` | [ItemTransfer](Protocol-Services#opcode-0811) | yes | yes | yes |
+| `0x0830` | [ChaosList](Protocol-Services#opcode-0830) | yes | yes | yes |
+| `0x0831` | [ChaosRecipe](Protocol-Services#opcode-0831) | yes | yes | yes |
+| `0x0832` | [ChaosSynthesis](Protocol-Services#opcode-0832) | yes | yes | yes |
 | `0x0901` | [QuestList](Protocol-Quests#opcode-0901) | — | yes | yes |
 | `0x0902` | [QuestStart](Protocol-Quests#opcode-0902) | yes | yes | yes |
 | `0x0903` | [QuestEnd](Protocol-Quests#opcode-0903) | yes | yes | yes |
@@ -334,6 +338,8 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0x7F31` | [GXCompulsion](Protocol-Extensions#opcode-7f31) | — | yes | yes |
 | `0x7F32` | [GXForcedTarget](Protocol-Extensions#opcode-7f32) | — | yes | yes |
 | `0x7F33` | [GXLoading](Protocol-Extensions#opcode-7f33) | yes | — | — |
+| `0x7F34` | [GXSelectEnchants](Protocol-Extensions#opcode-7f34) | — | yes | yes |
+| `0x7F35` | [GXMallHistory](Protocol-Extensions#opcode-7f35) | yes | yes | yes |
 | `0xA101` | [LoginHandshake](Protocol-Authentication#opcode-a101) | yes | yes | yes |
 | `0xA102` | [LoginRequest](Protocol-Authentication#opcode-a102) | yes | yes | yes |
 | `0xA106` | [LoginRequestEx](Protocol-Authentication#opcode-a106) | — | — | — |
@@ -347,6 +353,6 @@ Read [wire conventions and session phases](Server-Protocol) first. The family pa
 | `0xF501` | [GmCommandError](Protocol-Chat#opcode-f501) | — | — | — |
 | `0xF702` | [GmCommandGetItem](Protocol-Chat#opcode-f702) | — | — | — |
 
-Inventory: **336 numeric opcodes**, **548 typed declarations**, **15 families**.
+Inventory: **342 numeric opcodes**, **554 typed declarations**, **15 families**.
 
 Maintainers regenerate these pages with the local server reference tool. The generator parses source for both operating systems and tests are excluded from implementation evidence. Source links track main; use Git history when comparing older binaries.
