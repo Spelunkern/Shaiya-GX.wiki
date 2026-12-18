@@ -45,6 +45,7 @@
 - [GM Commands](GM-Commands)
 - [Item Data](Item-Data)
 - [Recreation and Loot](Recreation-and-Loot)
+- [Chaotic Square](Chaotic-Square)
 - [Quickstart](Quickstart)
 - [Item Sets](Item-Sets)
 - [Mounts](Mounts)
