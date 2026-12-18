@@ -2,9 +2,7 @@
 
 [Format catalog](Data-Formats) · [Runtime data and import](Data-Formats)
 
-![GX gameplay with the minimap, interface icons and text shown over the 3D scene](https://raw.githubusercontent.com/Spelunkern/Shaiya-GX/main/screenshot.png)
-
-*GX gameplay capture. The interface and minimap are PNG resources, text is rasterized from the font pack, and the world textures are loaded from their own materials.*
+[Watch Shaiya GX gameplay](https://www.youtube.com/watch?v=aVCgVkLTAy0). The interface and minimap are PNG resources, text is rasterized from the font pack, and the world textures are loaded from their own materials.
 
 [PNG](#png) · [DDS](#dds) · [TGA](#tga) · [BMP](#bmp) · [JPEG](#jpeg) · [CUR](#cur) · [Ogg Vorbis](#ogg-vorbis) · [WAV](#wav) · [TTF](#ttf) · [OTF](#otf) · [SAH](#sah) · [SAF](#saf)
 

@@ -281,13 +281,19 @@ persists them. Opening Options remains nonmodal.
 
 The **GX Effects** button of the options window opens the custom graphics, all
 off by default: Dynamic Shadows, Realistic Water, Ambient Occlusion, Rich
-Terrain, Better Weather, Better Skies, Volumetric Fog and Better Illumination.
+Terrain, Better Weather, Better Skies, Volumetric Fog, Better Illumination,
+Dungeon Environments and Wind. Wind sways tree crowns, cut-out foliage and grass
+slightly, and faster and stronger in storms.
 
-Better Skies paints outdoor skies and lights the map for morning, afternoon,
+Better Skies paints outdoor skies and lights the map for morning, midday, afternoon,
 sunset, dusk or night, following the computer's clock. Game masters can pick one
-with `/day 1` to `/day 5`; `/day 0` follows the clock again. A badge at the lower left of the minimap shows the
+with `/day 1` to `/day 7`; `/day 0` follows the clock again. `/day 7` shows the aurora, a night sky of
+northern lights that the clock never picks. Its green curtains drift in layers,
+with fine vertical rays in several parts of the sky. As the curtains shift
+from green to violet, their colour subtly tints the landscape. A badge at the lower left of the minimap shows the
 time of day in force. At night, and faintly at dusk, map effects and weapon
-enchantments light their surroundings with their own colour. Skill and monster
+enchantments light their surroundings with their own colour. At full night their
+lights reach 16% farther and cast 24% more light. Skill and monster
 effects do not. Character selection is a map and takes these effects too; the
 login, server and creation screens keep the original look.
 
@@ -318,7 +324,8 @@ camera and layers that meet along their detail.
 
 Dynamic Shadows (off by default) casts shadows from the sun over outdoor maps:
 map objects, characters and monsters cast them; the ground, objects and actors
-receive them. It covers 120 units around the player and replaces Own and Other
+receive them. On actors, the shadow dims direct sunlight while keeping ambient
+light. It covers 120 units around the player and replaces Own and Other
 Shadows while active. Dungeons keep the original shadows. It needs about 100
 MiB of extra video memory and some frame time.
 
@@ -479,6 +486,10 @@ Sound options include the original third Environment Sound slider at y=206,
 with its own persisted Ambient value. Music, effects and ambience apply
 independently to active playback; Cancel, Reset and older settings retain their
 expected behaviour. Older settings default the newly added channel to full volume.
+Minimizing the window pauses music and ambience, and stops sound effects. Music
+and ambience resume when the window is restored. The choice of sky does not
+start ambient loops. Rain keeps its weather ambience. Birds, insects and faction sound beds play within the map’s authored sound
+zones or emitter radii. Water and wind fade in as you approach their emitters.
 
 
 ## Loading and character-screen options
@@ -862,3 +873,5 @@ The Guild Manager and Etin Manager use the purchase price, reserved upkeep
 and service levels and upgrade costs supplied by World. The client can start
 and use both windows without Npc/GuildHouse.SData. Use matching GX client
 and World builds. The warehouse in the guild house keeps its own rules.
+
+The Item Mall has the original **History** button next to the gift box. It swaps the product list for the account's last 50 purchases, gifts and AP card credits: one line each, newest first, with the product's icon, its name, the date, the points used and the balance left. The list scrolls with the wheel and the same slider as the products; picking a category tab returns to them.
