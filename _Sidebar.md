@@ -2,6 +2,8 @@
 
 [Home](Home)
 
+[Public test server](Public-Test-Server)
+
 ### File formats
 
 - [All data formats](Data-Formats)
