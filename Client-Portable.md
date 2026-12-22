@@ -1,8 +1,8 @@
 # Shaiya GX portable client and server
 
-## [Download the complete portable — Client + Server + Data](https://drive.google.com/file/d/169qNW13Ic1cB1Vd3g8en7C-UzL55zayI/view?usp=sharing)
+## [Download the complete portable — Client + Server + Data](https://drive.google.com/file/d/1-kMm5-jT4aPcxJ7bBM-xAcdWufSK-cMg/view?usp=sharing)
 
-**gx-v0.1.39 for Windows and Linux.** This
+**gx-v0.1.42 for Windows and Linux.** This
 Google Drive package includes the clients, GX Server, GX Studio, client game
 data, fonts and the development database.
 **Everything is included; no separate data download is needed.**
@@ -19,13 +19,13 @@ Shaiya GX Portable/
     data/
     Start GX Server.sh / .bat
   GX Studio/
-    linux-x64/
-    windows-x64/
+    Linux/
+    Windows/
   Start GX Studio.sh / .bat
 ```
 
-Start the server with `Server/Start GX Server.bat` on Windows,
-or `Server/Start GX Server.sh` on Linux,
+Start the server with `Server/Start GX Server.bat` on Windows or
+`Server/Start GX Server.sh` on Linux,
 then enter `start server` in the console. Open the client for your system in `Client/`.
 Keep `Client/data/` beside the clients.
 
@@ -40,9 +40,11 @@ development seed and the offline mount-definition migration tool.
 
 The [GitHub combined binary portable](https://github.com/Spelunkern/Shaiya-GX/releases/latest/download/gx-portable-linux-windows.zip)
 has the same `Client/` and `Server/` layout, with fonts, server maps and the development seed.
-The client renders with Vulkan 1.3. Older `RENDERER` entries in `CONFIG.INI`
-are ignored.
-The active API appears below the metrics.
+The client renders with Vulkan 1.3 and falls back to an OpenGL 3.3 compatibility
+mode, with the GX Effects, when Vulkan cannot start. `RENDERER=AUTO`, `VULKAN` or
+`OPENGL` under `[GX]` in `CONFIG.INI`, the Graphics API option or `-renderer`
+chooses it. On a new installation the compatibility mode starts with Anti Aliasing
+and Water Surface off. The active API appears below the metrics.
 The executable includes its shaders. Linux also needs ALSA and X11/Wayland runtime libraries. The published Linux build targets Ubuntu 24.04 (glibc 2.39); a local build may have different requirements. If extraction loses execute permissions, run `chmod +x 'Shaiya GX'`.
 
 The executable discovers adjacent data independently of the working directory. For development, `-data PATH` or `SHAIYA_DATA` overrides it. Compatible data uses PNG interface images and cursors, Ogg Vorbis audio, and an EP5 `Character/Skill.SData`. Legacy SAH/SAF archives do not load directly.

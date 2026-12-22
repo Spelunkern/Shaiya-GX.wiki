@@ -28,6 +28,12 @@ The interface is being reconstructed incrementally from original EP5 artwork and
 
 Press **H** to toggle white catalog IDs. Monster IDs appear on nameplates already shown by the current selection and name settings. Every visible NPC displays its type and ID, for example `6 1`. Item tooltips use the same two-number format, for example `100 120`. The toggle starts off each time the client launches.
 
+## Latency meter
+
+The world shows the round trip to the server as `Ping: N ms`, measured once a
+second. It starts under the minimap clock; drag it to move it and the position
+is remembered.
+
 ## Recent recovered parameters
 
 - Press **L** in game to toggle the local character's light. It brightens the character in fields and dungeons and projects a warm halo at their feet on field terrain. An explicit hotkey assignment to **L** takes precedence.
@@ -77,7 +83,8 @@ Choose **Inspect** from an ally's context menu. The inspection requires three
 units of 3D distance and closes when the player leaves that range or disappears.
 The panel uses `interface/inspect.png` from the loose data pack, displays a
 full-body preview and shows the original equipment slots 0–12. Their tooltips
-use the server-confirmed item quality, linked lapis, recreation and enchantment.
+use the server-confirmed item quality, recreation and enchantment. Linked lapis
+is hidden, as in the original client.
 World validates the faction, map instance, target and distance. Allied GMs
 can inspect one another. The inspection
 request uses native `0x0307`. GX adds the target ID after the native response
@@ -91,7 +98,7 @@ The CPU solver reproduces native directed springs, masses, forces, Euler integra
 
 Attacking or using a targeted skill turns toward the current target immediately and publishes the heading before the action packet. Targets outside weapon or skill range start an approach that updates as they move. A double click keeps the basic attack queued until it can be requested in range. Monster picking uses the original EP5 camera-facing rectangle, sized by Monster.SData Size and scaled MON height. Movement keys and clicks on walkable ground stop repeated basic attacks and end the chase while keeping the target selected. A confirmed swing keeps playing during the server movement pause. Held movement resumes once the pause ends, and the swing blends into locomotion after its last frame. While seated, only keyboard movement can stand the character for travel. Ground clicks leave the character seated. Changing targets or issuing a new action also replaces the current request. This uses existing movement collision handling rather than a new pathfinding system. Results and resource changes remain server-owned.
 
-Floating numbers use `count.tga` digit cells of 26×32, the Critical region at `(260,0,156,32)` and Miss at `(416,0,96,32)`. Phoenix parameters are a one-second lifetime, 0.3-unit rise per second, 0.2-unit digit width and 1.1875 height ratio. Critical digits are 1.5 times wider; healing is native RGB `00FF00` (digit renderer `004274ff`). Numbers detach from the target's displayed position, retain world scale under camera movement and expire from a queue capped at 128 entries. Attack, skill, drain and periodic result packets supply the displayed values; ordinary HP snapshots do not invent healing events. As in the original client, a death announced while the lethal blow is still in the air starts at the next weapon or missile contact, and immediately otherwise. A monster felled by a melee contact turns to its killer. Basic attacks with two contact markers present each damage number at its own marker.
+Floating numbers use `count.tga` digit cells of 26×32, the Critical region at `(260,0,156,32)` and Miss at `(416,0,96,32)`. Phoenix parameters are a one-second lifetime, 0.3-unit rise per second, 0.2-unit digit width and 1.1875 height ratio. Critical digits are 1.5 times wider; healing is native RGB `00FF00` (digit renderer `004274ff`). Numbers detach from the target's displayed position, retain world scale under camera movement and expire from a queue capped at 128 entries. Attack, skill, drain and periodic result packets supply the displayed values, for every fighter in view, as in the original client: whether the player, their target or their party is involved only decides the chat line (`0x418030`); ordinary HP snapshots do not invent healing events. As in the original client, a death announced while the lethal blow is still in the air starts at the next weapon or missile contact, and immediately otherwise. A monster felled by a melee contact turns to its killer. Basic attacks with two contact markers present each damage number at its own marker.
 
 Drain results (0x0512, 0x0518, 0x060C) show the actual resources gained above the caster using the healing-number animation. HP uses native recovery green `#00FF00`, SP uses the original gauge yellow `#F9BD0F`, and MP uses the original gauge blue `#00AFE5`. The examined EP4/EP5 digit renderer draws all three recovery types green. GX uses the tones from `main_stats_bar` to distinguish SP and MP.
 
@@ -142,7 +149,7 @@ client to load your rules. Add one `Word=` line per word or phrase under
 starts with no rules, and the checkbox starts off. Matching is case-insensitive and treats each rule as literal text.
 The local bundle builder preserves an existing Filter.INI alongside Tip.INI.
 
-Golden frames, Alpha/filter/help panels and the separate native whisper-recipient row remain retired under the chosen flat presentation. Histories retain a shared 300-message buffer and independent scroll anchors. Settings preserve row sizes. Chat starts in Normal on each login, and channel changes apply to the current session. Whisper accepts the existing recipient syntax, including `!name message` and `/w name message`. Raid is outside the six-channel picker.
+Golden frames, Alpha/filter/help panels remain retired under the chosen flat presentation. The whisper row, mode list and recent names follow the original. Histories retain a shared 300-message buffer and independent scroll anchors. Settings preserve row sizes. Chat starts in Normal on each login, and channel changes apply to the current session. The composer opens with the current channel prefix, as in the original: commands typed after it are sent as chat, except GM commands, which GX still runs. A prefix with no message sends nothing. Whisper accepts the existing recipient syntax, including `!name message` and `/w name message`. Raid is outside the six-channel picker.
 
 | Channel | Native RGB |
 |---|---|
@@ -292,13 +299,17 @@ northern lights that the clock never picks. Its green curtains drift in layers,
 with fine vertical rays in several parts of the sky. As the curtains shift
 from green to violet, their colour subtly tints the landscape. A badge at the lower left of the minimap shows the
 time of day in force. At night, and faintly at dusk, map effects and weapon
-enchantments light their surroundings with their own colour. At full night their
-lights reach 16% farther and cast 24% more light. Skill and monster
-effects do not. Character selection is a map and takes these effects too; the
-login, server and creation screens keep the original look.
+enchantments light their surroundings with their own colour. Dust, smoke, steam,
+fog and mist map effects do not. At full night their lights reach 16% farther and
+cast 24% more light. Skill and monster effects do not. Character selection is a
+map and takes these effects too; the login, server and creation screens keep
+the original look.
 
 **Dungeon Environments** keeps dungeons dim and cool, whatever the hour: map
 effects, weapon enchantments and a soft light over your character light the way.
+With it on, dungeon lights use the same short pool and glow as the wall
+torches, and mist and steam screens do not cast light. With it off, map effects
+keep their original brightness.
 
 Volumetric Fog lays a light mist over the distance on outdoor maps, drifting
 slowly; it takes the colour of the map's fog or painted sky.
@@ -354,7 +365,7 @@ three seconds; membership changes follow ACKs.
 
 Open **Sub Skill** with **B** and choose **Setup Market**. This action can also be assigned to a shortcut. Drag items from a bag into any of the 20 listing slots and enter a gold price per unit. Select an existing listing to change its price or remove it. Enter a market message and choose **Open Market**. The seller sits and the message appears above the character. **Stop selling** returns to setup with unsold offers available for editing. Standing, moving, dying, changing maps or logging out closes the market. The last sale closes an empty market.
 
-Left-click a seller, then select **View markets** in the player menu to open their market. If they are out of reach, the character approaches after the menu selection. Clicking nearby ground only moves the character. Listing tooltips show the price per unit and the full stack total. When buying a stack, the quantity selector shows the live cost and caps the quantity at what the buyer can afford. The server updates both inventories and balances in one SQLite transaction, then updates the visible stock. Available space, both gold balances, the original item's identity and the buyer's distance are checked on purchase. The closing notice also dismisses the purchase dialog if a seller stops while someone is browsing.
+Left-click or right-click a seller, then select **View markets** in the player menu to open their market. If they are out of reach, the character approaches after the menu selection. Clicking nearby ground only moves the character. Listing tooltips show the price per unit and the full stack total. As a GX addition, double-clicking a listing opens the movable auction details window with its lapis. When buying a stack, the quantity selector shows the live cost and caps the quantity at what the buyer can afford. The server updates both inventories and balances in one SQLite transaction, then updates the visible stock. Available space, both gold balances, the original item's identity and the buyer's distance are checked on purchase. The closing notice also dismisses the purchase dialog if a seller stops while someone is browsing.
 
 Markets can be opened in maps 35, 36 and 42. Buyers must be within ten world units of the seller. Map 42 allows buyers from either faction. A market has up to 16 active browsers.
 
@@ -385,8 +396,15 @@ and maximized state. Both settings apply on OK, Cancel discards them, and
 explicit `-w`/`-h` arguments force a window. The choice is saved as
 `SCREEN_MODE` in the `VIDEO` section of CONFIG.INI. VSync and
 FPS Cap (120) are stacked checkboxes in the same panel; the cap is saved as `FPS_LIMIT`
-(0 or 120) under `[GX]`. The graphics API is chosen only in CONFIG.INI
-(`RENDERER`, Windows) or automatically.
+(0 or 120) under `[GX]`. The Graphics API selector under Screen in the Display panel
+(Vulkan or OpenGL) edits `RENDERER` under `[GX]` in CONFIG.INI; it applies on
+OK, and a chat notice says the game must be restarted for it to take effect.
+Without a saved choice the client picks the API automatically.
+
+An invalid entry in CONFIG.INI falls back to its own default and is reported in
+the log; every other option is kept. The file may be UTF-8 or UTF-16, with or
+without a byte order mark. If it exists but cannot be read, closing the game
+leaves it untouched.
 
 The options menu has no Help page.
 Validation covers the mode transitions on GLFW's headless platform and settings
@@ -439,6 +457,8 @@ Player names with PvP kills show the original kill rank icon from `grade2.tga`
 (31 ranks, from 1 to 1,000,000 kills; ranks 1-16 in the left column, 17-31 in
 the right) 1px to the right of the name and 3px above it. The name stays centred;
 the native temporary -6px offset is compensated before its final draw.
+The party icon always sits 17px left of the name, the native spacing for
+ranked players (11px otherwise), so the larger name font does not run under it.
 Own kills come from 0x020E/0x0105. Other players receive the total in the initial 0x0303 appearance and subsequent 0x0522 updates. A character
 without kills shows no icon.
 

@@ -20,6 +20,12 @@ access during travel and rechecks saved locations on login. A GM can bypass
 the range. A player who exceeds the range by leveling is transferred to their
 racial birth position.
 
+Entering a map with a maximum level removes active buffs whose skill rank
+requires a higher level, and such buffs cannot be applied inside. Buffs at or
+below the limit, buffs with no level requirement (remedies and other item
+effects) and debuffs stay. The rule compares the skill's `ReqLevel` with the
+map's `MAXLEVEL`; it also applies on login, and GMs are exempt.
+
 Respawn uses the faction's configured destination or the nearest eligible
 SVMAP respawn group. If neither provides an eligible destination, the character
 returns to their racial birth position. Instance schedules remain part of the
@@ -36,10 +42,13 @@ See the locomotion guide.
 
 ## Portal volumes
 
-GX World includes 248 original trigger volumes matched to the SVMAP routes.
+GX World includes 252 trigger volumes matched to the SVMAP routes.
 While a character moves, World detects those portals using the original
 boxes. Other routes keep the SVMAP point trigger. In Cloron's Lair, C2 → C1
 uses the original trigger volume and C2 → C3 lands in the upper entry corridor.
+On the second floor of Caelum Greendieta the original splits the visible portals
+to the first and third floors into one half per faction. GX accepts either
+faction anywhere on them and sends each through its own portal.
 Custom installations can replace the built-in catalog with
 `data/game/PortalBounds.json`.
 
